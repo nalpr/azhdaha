@@ -1,0 +1,35 @@
+{
+  "name": "final-beast",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun server/main.ts",
+    "build": "bun build ./index.html --target=browser --outdir=\"${FINAL_BEAST_DIST:-./dist}\" --minify --splitting && bun build ./examples/naval/index.html --target=browser --outdir=\"${FINAL_BEAST_DIST:-./dist}/naval\" --minify --splitting",
+    "typecheck": "effect-tsgo tsc -p tsconfig.json --noEmit",
+    "lint": "effect-tsgo oxlint --type-aware src server test examples",
+    "format": "oxfmt src server test examples index.html package.json tsconfig.json opencode.json .oxlintrc.json",
+    "format:check": "oxfmt --check src server test examples index.html package.json tsconfig.json opencode.json .oxlintrc.json",
+    "verify": "bun run typecheck && bun run verify:boundaries && bun test && bun run lint && bun run format:check && bun run build",
+    "verify:collision": "bun src/verify-collision.ts",
+    "typecheck:tsrs": "effect-tsgo tsrs -p tsconfig.json --noEmit",
+    "verify:boundaries": "bun src/verify-boundaries.ts"
+  },
+  "dependencies": {
+    "@newkrok/nape-js": "3.43.5",
+    "@xstate/effect": "1.0.0-beta.4",
+    "effect": "4.2.0",
+    "howler": "2.2.4",
+    "pixi.js": "8.23.0",
+    "xstate": "6.0.0-beta.8"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "0.74.4",
+    "@types/bun": "1.4.5",
+    "@types/howler": "2.2.13",
+    "@xstate/test": "2.0.0-beta.5",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "tsrs": "7.1.0-beta.tsrs8"
+  },
+  "packageManager": "bun@1.4.5"
+}

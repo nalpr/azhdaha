@@ -1,0 +1,26 @@
+{
+  "name": "azhdaha",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun ./tools/build.ts",
+    "catalog": "bun ./tools/catalog.ts",
+    "dev": "bun ./tools/build.ts && python3 -m http.server -d docs 3720",
+    "proof": "bun ./tools/build.ts && node tools/proof.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test ./src/models",
+    "verify:catalog": "bun ./tools/catalog.ts --check",
+    "verify": "bun run typecheck && bun run test && bun run verify:catalog && bun run build && bun ./tools/verify-final-beast.ts"
+  },
+  "dependencies": {
+    "@newkrok/nape-js": "3.43.5",
+    "@xstate/effect": "1.0.0-beta.4",
+    "effect": "4.2.0",
+    "pixi.js": "8.23.0",
+    "xstate": "6.0.0-beta.8"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "typescript": "7.0.2"
+  }
+}

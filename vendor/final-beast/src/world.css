@@ -1,0 +1,330 @@
+/*
+ * Core surface styles. Every color, radius, space and duration comes from
+ * src/style/tokens.ts via custom properties; this file declares no palette.
+ */
+
+:root {
+  color-scheme: dark;
+  background: var(--canvas, Canvas);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--canvas, Canvas);
+  color: var(--body);
+  font: var(--type-body, 400 16px/26px ui-monospace, monospace);
+  -webkit-font-smoothing: antialiased;
+}
+
+.world {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, rgb(255 255 255 / 3%) 0%, transparent 62%), var(--canvas);
+}
+
+.canvas-host {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+.canvas-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Native HTML hosted in World coordinates keeps its own layer above Pixi. */
+.spatial-html {
+  z-index: 2;
+}
+
+.world-tools {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-4);
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  pointer-events: none;
+}
+
+.world-tools > * {
+  pointer-events: auto;
+}
+
+.world-name {
+  font: var(--type-label, 500 13px/18px ui-monospace, monospace);
+  color: var(--heading);
+}
+
+.world-state {
+  margin-right: 0;
+  color: var(--secondary);
+  font: var(--type-caption, 600 11px/16px ui-monospace, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.world-state[data-saved="false"] {
+  color: var(--label-attention);
+}
+
+.tool,
+.return-chip,
+.context-card button {
+  border: var(--stroke-hairline) solid var(--line);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--raised) 88%, transparent);
+  color: var(--body);
+  font: var(--type-caption, 600 11px/16px ui-monospace, monospace);
+  letter-spacing: 0.04em;
+  padding: var(--space-2) var(--space-3);
+  min-height: var(--target);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-instant) var(--ease-out),
+    color var(--dur-instant) var(--ease-out),
+    background var(--dur-instant) var(--ease-out);
+}
+
+.tool:hover,
+.return-chip:hover,
+.context-card button:hover {
+  border-color: var(--line-strong);
+  color: var(--heading);
+}
+
+.tool:focus-visible,
+.return-chip:focus-visible,
+.context-card button:focus-visible,
+.tool.on:focus-visible {
+  outline: var(--stroke-focus) solid var(--label-focus);
+  outline-offset: 2px;
+}
+
+.tool.on {
+  border-color: var(--label-focus);
+  color: var(--heading);
+}
+
+.world-xray {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-3);
+  z-index: 4;
+  padding: var(--space-1) var(--space-2);
+  background: color-mix(in srgb, var(--sunken) 88%, transparent);
+  color: var(--secondary);
+  font: var(--type-caption, 600 11px/16px ui-monospace, monospace);
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+.world-xray [data-xray-preview],
+.world-xray [data-xray-draft] {
+  color: var(--label-attention);
+}
+
+.return-chip {
+  position: absolute;
+  top: calc(var(--space-3) + var(--space-10));
+  left: var(--space-4);
+  z-index: 5;
+}
+
+.context-card,
+.review-card {
+  position: absolute;
+  z-index: 6;
+  width: min(320px, calc(100vw - var(--space-8)));
+  padding: var(--space-3) var(--space-4);
+  border: var(--stroke-hairline) solid var(--line);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--raised) 97%, transparent);
+  color: var(--body);
+  box-shadow: var(--elevation-card);
+}
+
+.context-card {
+  animation: rise var(--dur-base) var(--ease-out);
+  max-height: max(72px, calc(100% - 76px));
+  overflow: auto;
+  /* The card is an overlay, not a modal: its surface must not steal a grab
+     from a panel beneath it. Only the actions accept pointer input. */
+  pointer-events: none;
+}
+
+.context-card button {
+  pointer-events: auto;
+}
+
+.source-link {
+  pointer-events: auto;
+  margin-left: var(--space-2);
+  color: var(--label-verified);
+  font: var(--type-caption, 600 11px/16px ui-monospace, monospace);
+}
+
+.composer {
+  pointer-events: auto;
+  margin-top: var(--space-3);
+}
+
+.composer textarea {
+  width: 100%;
+  min-height: 76px;
+  resize: vertical;
+  border: var(--stroke-hairline) solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--sunken);
+  color: var(--body);
+  padding: var(--space-2);
+  font: var(--type-label, 500 13px/18px ui-monospace, monospace);
+}
+
+.composer textarea:focus {
+  outline: var(--stroke-focus) solid var(--label-focus);
+  outline-offset: 1px;
+}
+
+.context-card strong,
+.review-card strong {
+  font: var(--type-label, 500 13px/18px ui-monospace, monospace);
+  color: var(--heading);
+  letter-spacing: 0.01em;
+}
+
+.review-card {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(380px, calc(100vw - var(--space-8)));
+  border-left: var(--stroke-marker) solid var(--label-focus);
+  box-shadow: var(--elevation-popover);
+  z-index: 9;
+}
+
+.review-card p {
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+.muted {
+  color: var(--secondary);
+  font-size: var(--type-label, 13px);
+}
+
+.context-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.context-actions button {
+  min-height: var(--target);
+  padding: var(--space-1) var(--space-3);
+}
+
+.world-status {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-3);
+  z-index: 5;
+  margin: 0;
+  color: var(--secondary);
+  font: var(--type-caption, 600 11px/16px ui-monospace, monospace);
+  letter-spacing: 0.04em;
+}
+
+.world-message {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 34rem;
+  color: var(--secondary);
+  font: var(--type-body, 400 16px/26px ui-monospace, monospace);
+  text-align: center;
+}
+
+/* Keyboard projection for canvas presentations: visible to assistive tech and
+   focusable, without painting a second surface. */
+.presentation-a11y {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.presentation-a11y:focus-within {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-3);
+  width: auto;
+  height: auto;
+  clip: none;
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: var(--stroke-hairline) solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--raised);
+  z-index: 10;
+}
+
+.world-loading {
+  display: grid;
+  place-items: center;
+}
+
+.world-loading .world-message {
+  position: static;
+  transform: none;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .world-tools {
+    gap: var(--space-2);
+  }
+
+  .world-state {
+    display: none;
+  }
+}

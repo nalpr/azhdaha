@@ -1,0 +1,9114 @@
+{
+ "engine": "nalpr/final-beast@a0b996f",
+ "totals": {
+  "exports": 897,
+  "used": 49,
+  "partly": 5,
+  "unused": 843
+ },
+ "values": {
+  "exports": 493,
+  "used": 38,
+  "partly": 4,
+  "unused": 451
+ },
+ "demos": {
+  "exports": 14,
+  "used": 0,
+  "partly": 0,
+  "unused": 14
+ },
+ "modules": [
+  {
+   "module": "areas",
+   "demo": false,
+   "exports": [
+    {
+     "name": "AreaShapeSchema",
+     "kind": "const",
+     "line": 6,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AreaSchema",
+     "kind": "const",
+     "line": 22,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AreaPolicySchema",
+     "kind": "const",
+     "line": 29,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AreaShape",
+     "kind": "type",
+     "line": 30,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Area",
+     "kind": "type",
+     "line": 31,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AreaPolicy",
+     "kind": "type",
+     "line": 32,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AreaReading",
+     "kind": "type",
+     "line": 34,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "areaContains",
+     "kind": "function",
+     "line": 44,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "evaluateArea",
+     "kind": "function",
+     "line": 63,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "evaluateMembers",
+     "kind": "function",
+     "line": 88,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "attachment-tool",
+   "demo": false,
+   "exports": [
+    {
+     "name": "AttachmentTargetsSchema",
+     "kind": "const",
+     "line": 12,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AttachmentTargets",
+     "kind": "type",
+     "line": 21,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AnchorTarget",
+     "kind": "type",
+     "line": 22,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AnchorHit",
+     "kind": "type",
+     "line": 23,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "hitAttachmentAnchor",
+     "kind": "function",
+     "line": 33,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "openAttachmentTool",
+     "kind": "function",
+     "line": 43,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "attachment",
+   "demo": false,
+   "exports": [
+    {
+     "name": "Anchor",
+     "kind": "type",
+     "line": 13,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Arrangement",
+     "kind": "type",
+     "line": 14,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AlignmentAxis",
+     "kind": "type",
+     "line": 15,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Distribution",
+     "kind": "type",
+     "line": 16,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "EdgeDescription",
+     "kind": "type",
+     "line": 17,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Attachments",
+     "kind": "class",
+     "line": 20,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "authoring-grant",
+   "demo": false,
+   "exports": [
+    {
+     "name": "GrantSchema",
+     "kind": "const",
+     "line": 6,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Grant",
+     "kind": "type",
+     "line": 12,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "grant",
+     "kind": "function",
+     "line": 15,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/bind.ts",
+       "line": 35
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 38
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 48
+      },
+      {
+       "file": "src/models/vein.ts",
+       "line": 48
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "fixedGrant",
+     "kind": "function",
+     "line": 29,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "authorizeFootprint",
+     "kind": "function",
+     "line": 38,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "authoring-review",
+   "demo": false,
+   "exports": [
+    {
+     "name": "openReview",
+     "kind": "function",
+     "line": 8,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "openWorldReview",
+     "kind": "function",
+     "line": 95,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldReviewProposal",
+     "kind": "type",
+     "line": 116,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ReviewedConstruction",
+     "kind": "type",
+     "line": 124,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ReviewedWorlds",
+     "kind": "type",
+     "line": 129,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "authoring",
+   "demo": false,
+   "exports": [
+    {
+     "name": "OperationDefinitionSchema",
+     "kind": "const",
+     "line": 70,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationValuesSchema",
+     "kind": "const",
+     "line": 75,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "StructuralCommandSchema",
+     "kind": "const",
+     "line": 80,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationDefinition",
+     "kind": "type",
+     "line": 85,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationSource",
+     "kind": "type",
+     "line": 86,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationValues",
+     "kind": "type",
+     "line": 87,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationInput",
+     "kind": "type",
+     "line": 88,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "StructuralCommand",
+     "kind": "type",
+     "line": 89,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Invocation",
+     "kind": "class",
+     "line": 92,
+     "members": [
+      {
+       "name": "intent",
+       "used": true
+      },
+      {
+       "name": "changed",
+       "used": false
+      },
+      {
+       "name": "indirect",
+       "used": false
+      },
+      {
+       "name": "world",
+       "used": true
+      },
+      {
+       "name": "instances",
+       "used": true
+      }
+     ],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "StepEffect",
+     "kind": "type",
+     "line": 101,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Candidate",
+     "kind": "type",
+     "line": 110,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CompiledOperation",
+     "kind": "type",
+     "line": 117,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ReviewedOperation",
+     "kind": "type",
+     "line": 120,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AuthoringWorldChange",
+     "kind": "type",
+     "line": 137,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldReviewView",
+     "kind": "type",
+     "line": 138,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Authoring",
+     "kind": "class",
+     "line": 302,
+     "members": [
+      {
+       "name": "reviewed",
+       "used": true
+      },
+      {
+       "name": "automation",
+       "used": false
+      },
+      {
+       "name": "reviewedWorlds",
+       "used": true
+      },
+      {
+       "name": "automationWorlds",
+       "used": false
+      },
+      {
+       "name": "compile",
+       "used": false
+      },
+      {
+       "name": "begin",
+       "used": false
+      },
+      {
+       "name": "stageEdits",
+       "used": true
+      },
+      {
+       "name": "stageStructural",
+       "used": false
+      },
+      {
+       "name": "commit",
+       "used": true
+      },
+      {
+       "name": "discard",
+       "used": false
+      },
+      {
+       "name": "perform",
+       "used": false
+      },
+      {
+       "name": "execute",
+       "used": false
+      }
+     ],
+     "uses": [
+      {
+       "file": "src/models/bind.ts",
+       "line": 35
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 47
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 48
+      },
+      {
+       "file": "src/models/vein.ts",
+       "line": 48
+      }
+     ],
+     "status": "partly"
+    },
+    {
+     "name": "ViewProposal",
+     "kind": "type",
+     "line": 768,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ReviewedAuthoring",
+     "kind": "type",
+     "line": 775,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OpenReview",
+     "kind": "type",
+     "line": 783,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ReviewPorts",
+     "kind": "type",
+     "line": 784,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DirectRequirements",
+     "kind": "type",
+     "line": 785,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Feasibility",
+     "kind": "type",
+     "line": 791,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ReviewedWorldAuthoring",
+     "kind": "type",
+     "line": 798,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldAutomation",
+     "kind": "type",
+     "line": 806,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Automation",
+     "kind": "type",
+     "line": 830,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "autonomy-contracts",
+   "demo": false,
+   "exports": [
+    {
+     "name": "AutonomyId",
+     "kind": "const",
+     "line": 7,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AutonomyTick",
+     "kind": "const",
+     "line": 8,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "FactValue",
+     "kind": "const",
+     "line": 12,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Fact",
+     "kind": "const",
+     "line": 13,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Fact",
+     "kind": "type",
+     "line": 14,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AutonomyScope",
+     "kind": "const",
+     "line": 15,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AutonomyBinding",
+     "kind": "const",
+     "line": 16,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PerceptionSource",
+     "kind": "const",
+     "line": 35,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PerceptionSource",
+     "kind": "type",
+     "line": 52,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalSample",
+     "kind": "const",
+     "line": 53,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalSample",
+     "kind": "type",
+     "line": 60,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Action",
+     "kind": "const",
+     "line": 61,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Action",
+     "kind": "type",
+     "line": 82,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Goal",
+     "kind": "const",
+     "line": 83,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Goal",
+     "kind": "type",
+     "line": 91,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Horizon",
+     "kind": "const",
+     "line": 92,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Horizon",
+     "kind": "type",
+     "line": 98,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "defaultHorizon",
+     "kind": "const",
+     "line": 99,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Adaptation",
+     "kind": "const",
+     "line": 105,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Uncertainty",
+     "kind": "const",
+     "line": 111,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AutonomousEntity",
+     "kind": "const",
+     "line": 115,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AutonomousEntity",
+     "kind": "type",
+     "line": 129,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Objective",
+     "kind": "type",
+     "line": 146,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AutonomyDefinition",
+     "kind": "const",
+     "line": 147,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AutonomyDefinition",
+     "kind": "type",
+     "line": 153,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AutonomyRejected",
+     "kind": "class",
+     "line": 155,
+     "members": [
+      {
+       "name": "reason",
+       "used": true
+      },
+      {
+       "name": "subject",
+       "used": false
+      }
+     ],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "rejectAutonomy",
+     "kind": "const",
+     "line": 170,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "decodeAutonomy",
+     "kind": "function",
+     "line": 173,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "autonomy-perception",
+   "demo": false,
+   "exports": [
+    {
+     "name": "ObservationEvidence",
+     "kind": "type",
+     "line": 18,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Belief",
+     "kind": "type",
+     "line": 33,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "openPerception",
+     "kind": "function",
+     "line": 165,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "reconcile",
+     "kind": "function",
+     "line": 200,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "autonomy-planning",
+   "demo": false,
+   "exports": [
+    {
+     "name": "KnownFacts",
+     "kind": "type",
+     "line": 10,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "StrategyInput",
+     "kind": "type",
+     "line": 11,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "StrategyResult",
+     "kind": "const",
+     "line": 22,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "StrategyResult",
+     "kind": "type",
+     "line": 28,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DecisionStrategy",
+     "kind": "type",
+     "line": 29,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "StrategyBinding",
+     "kind": "type",
+     "line": 30,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "compareId",
+     "kind": "function",
+     "line": 32,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "satisfies",
+     "kind": "const",
+     "line": 37,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "predict",
+     "kind": "function",
+     "line": 40,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "autonomyStrategies",
+     "kind": "const",
+     "line": 137,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "validStrategyResult",
+     "kind": "function",
+     "line": 148,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "autonomy",
+   "demo": false,
+   "exports": [
+    {
+     "name": "AutonomousOperations",
+     "kind": "type",
+     "line": 31,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "GoalOrigin",
+     "kind": "type",
+     "line": 97,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Approval",
+     "kind": "type",
+     "line": 121,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "openAutonomy",
+     "kind": "const",
+     "line": 1106,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AutonomySession",
+     "kind": "type",
+     "line": 1120,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "behavior",
+   "demo": false,
+   "exports": [
+    {
+     "name": "BehaviorDefinitionSchema",
+     "kind": "const",
+     "line": 43,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "BehaviorDefinition",
+     "kind": "type",
+     "line": 52,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "BehaviorRejected",
+     "kind": "error",
+     "line": 56,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Cue",
+     "kind": "type",
+     "line": 61,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CueOutcome",
+     "kind": "type",
+     "line": 63,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/heart.ts",
+       "line": 49
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "IndependentLane",
+     "kind": "type",
+     "line": 68,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "makeBehaviorTimeline",
+     "kind": "const",
+     "line": 134,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/heart.ts",
+       "line": 70
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "compileBehavior",
+     "kind": "function",
+     "line": 347,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/heart.ts",
+       "line": 37
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "startPlayback",
+     "kind": "const",
+     "line": 407,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/heart.ts",
+       "line": 71
+      }
+     ],
+     "status": "used"
+    }
+   ]
+  },
+  {
+   "module": "collective-intent",
+   "demo": false,
+   "exports": [
+    {
+     "name": "CollectiveIntentSchema",
+     "kind": "const",
+     "line": 13,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CollectiveIntent",
+     "kind": "type",
+     "line": 21,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CollectiveEditSchema",
+     "kind": "const",
+     "line": 23,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CollectiveEdit",
+     "kind": "type",
+     "line": 31,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "collectiveDisplacement",
+     "kind": "function",
+     "line": 57,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "collective-transform",
+   "demo": false,
+   "exports": [
+    {
+     "name": "CollectiveScope",
+     "kind": "type",
+     "line": 25,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CollectivePivotSchema",
+     "kind": "const",
+     "line": 27,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CollectivePivot",
+     "kind": "type",
+     "line": 31,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "defaultCollectivePivot",
+     "kind": "const",
+     "line": 32,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CollectiveCapture",
+     "kind": "type",
+     "line": 40,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CollectiveReference",
+     "kind": "type",
+     "line": 45,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticCollectiveCapture",
+     "kind": "type",
+     "line": 49,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "captureSemanticCollective",
+     "kind": "function",
+     "line": 53,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "captureCollective",
+     "kind": "function",
+     "line": 152,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "collectivePivot",
+     "kind": "function",
+     "line": 245,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "collectiveChanges",
+     "kind": "function",
+     "line": 273,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "collision-geometry",
+   "demo": false,
+   "exports": [
+    {
+     "name": "CollisionLimits",
+     "kind": "const",
+     "line": 8,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CollisionFilterSchema",
+     "kind": "const",
+     "line": 18,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CollisionFilter",
+     "kind": "type",
+     "line": 19,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ColliderDefinitionSchema",
+     "kind": "const",
+     "line": 37,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ColliderDefinition",
+     "kind": "type",
+     "line": 42,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CompiledColliders",
+     "kind": "type",
+     "line": 44,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CollisionRejected",
+     "kind": "error",
+     "line": 46,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PlacedCollider",
+     "kind": "type",
+     "line": 59,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "compileColliders",
+     "kind": "function",
+     "line": 72,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/vein.ts",
+       "line": 56
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "similarityOf",
+     "kind": "function",
+     "line": 101,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "collisionPointInRange",
+     "kind": "function",
+     "line": 109,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "colliderInRange",
+     "kind": "function",
+     "line": 114,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "resolveColliders",
+     "kind": "function",
+     "line": 133,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "allowsCollision",
+     "kind": "function",
+     "line": 186,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "collision-nape",
+   "demo": false,
+   "exports": [
+    {
+     "name": "napeCollisionBackend",
+     "kind": "function",
+     "line": 66,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "openNapeCollisionQueries",
+     "kind": "function",
+     "line": 308,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/vein.ts",
+       "line": 57
+      }
+     ],
+     "status": "used"
+    }
+   ]
+  },
+  {
+   "module": "collision-query",
+   "demo": false,
+   "exports": [
+    {
+     "name": "CollisionContact",
+     "kind": "type",
+     "line": 17,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CollisionSweep",
+     "kind": "type",
+     "line": 27,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CollisionRayHit",
+     "kind": "type",
+     "line": 36,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CollisionScene",
+     "kind": "type",
+     "line": 45,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CollisionQueries",
+     "kind": "type",
+     "line": 62,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CollisionBackend",
+     "kind": "type",
+     "line": 72,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "collisionQueries",
+     "kind": "function",
+     "line": 146,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "connected-surface",
+   "demo": false,
+   "exports": [
+    {
+     "name": "SharpShadow",
+     "kind": "type",
+     "line": 5,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "rectContour",
+     "kind": "const",
+     "line": 9,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "coverageSurface",
+     "kind": "function",
+     "line": 15,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "sharedShadow",
+     "kind": "const",
+     "line": 43,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "seamedSurface",
+     "kind": "function",
+     "line": 47,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "connection",
+   "demo": false,
+   "exports": [
+    {
+     "name": "ConnectionValueType",
+     "kind": "const",
+     "line": 7,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ConnectionUnit",
+     "kind": "const",
+     "line": 8,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CapabilityContractSchema",
+     "kind": "const",
+     "line": 11,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CapabilityContract",
+     "kind": "type",
+     "line": 17,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CapabilityDeclarationSchema",
+     "kind": "const",
+     "line": 19,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CapabilityDeclaration",
+     "kind": "type",
+     "line": 26,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ConnectionSchema",
+     "kind": "const",
+     "line": 28,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Connection",
+     "kind": "type",
+     "line": 33,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ConnectionGraphSchema",
+     "kind": "const",
+     "line": 35,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ConnectionGraph",
+     "kind": "type",
+     "line": 40,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ConnectionRejected",
+     "kind": "error",
+     "line": 42,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "decodeConnectionGraph",
+     "kind": "function",
+     "line": 59,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "validateConnectionGraph",
+     "kind": "function",
+     "line": 72,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "connectionTargets",
+     "kind": "function",
+     "line": 122,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "withConnection",
+     "kind": "function",
+     "line": 131,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "withoutConnection",
+     "kind": "function",
+     "line": 141,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CapabilityValue",
+     "kind": "type",
+     "line": 151,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ConnectionEvaluation",
+     "kind": "type",
+     "line": 157,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "capabilityValueIssue",
+     "kind": "function",
+     "line": 167,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "evaluateConnections",
+     "kind": "function",
+     "line": 187,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ReceiverResult",
+     "kind": "type",
+     "line": 221,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ConnectionOutcome",
+     "kind": "type",
+     "line": 225,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "EffectiveInput",
+     "kind": "type",
+     "line": 234,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ConnectionStatus",
+     "kind": "type",
+     "line": 243,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DisconnectedBinding",
+     "kind": "type",
+     "line": 259,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DeliveryReport",
+     "kind": "type",
+     "line": 265,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AcceptExpectation",
+     "kind": "type",
+     "line": 272,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ConnectionDelivery",
+     "kind": "type",
+     "line": 282,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AcceptGuard",
+     "kind": "type",
+     "line": 301,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "openConnectionDelivery",
+     "kind": "function",
+     "line": 354,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "constraints",
+   "demo": false,
+   "exports": [
+    {
+     "name": "SpatialNode",
+     "kind": "type",
+     "line": 21,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AnchorOf",
+     "kind": "type",
+     "line": 23,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DriverEditSchema",
+     "kind": "const",
+     "line": 25,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DriverEdit",
+     "kind": "type",
+     "line": 30,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AxisOf",
+     "kind": "type",
+     "line": 33,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DistributionSpacing",
+     "kind": "type",
+     "line": 36,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DistributionOf",
+     "kind": "type",
+     "line": 39,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ArrangementOf",
+     "kind": "type",
+     "line": 46,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "EdgeOf",
+     "kind": "type",
+     "line": 53,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "mapEdge",
+     "kind": "function",
+     "line": 66,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SolvePose",
+     "kind": "type",
+     "line": 77,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DerivedPose",
+     "kind": "type",
+     "line": 85,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SpatialPreview",
+     "kind": "type",
+     "line": 86,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AttachmentRejected",
+     "kind": "error",
+     "line": 98,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "within",
+     "kind": "function",
+     "line": 135,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "anchorsOf",
+     "kind": "const",
+     "line": 203,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "localFrame",
+     "kind": "const",
+     "line": 205,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "relationshipTargets",
+     "kind": "function",
+     "line": 209,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Constraints",
+     "kind": "class",
+     "line": 277,
+     "members": [
+      {
+       "name": "count",
+       "used": false
+      },
+      {
+       "name": "snapshotEdges",
+       "used": false
+      },
+      {
+       "name": "restoreEdges",
+       "used": false
+      },
+      {
+       "name": "appendRecorded",
+       "used": false
+      },
+      {
+       "name": "describe",
+       "used": false
+      },
+      {
+       "name": "edgeMembership",
+       "used": false
+      },
+      {
+       "name": "recordedFailures",
+       "used": false
+      },
+      {
+       "name": "checkRecorded",
+       "used": false
+      },
+      {
+       "name": "component",
+       "used": false
+      },
+      {
+       "name": "revise",
+       "used": false
+      },
+      {
+       "name": "resetComponent",
+       "used": false
+      },
+      {
+       "name": "point",
+       "used": true
+      },
+      {
+       "name": "matrix",
+       "used": true
+      },
+      {
+       "name": "attach",
+       "used": true
+      },
+      {
+       "name": "alignOnce",
+       "used": false
+      },
+      {
+       "name": "linkAlignment",
+       "used": false
+      },
+      {
+       "name": "distributeOnce",
+       "used": false
+      },
+      {
+       "name": "linkDistribution",
+       "used": false
+      },
+      {
+       "name": "arrange",
+       "used": false
+      },
+      {
+       "name": "unlink",
+       "used": false
+      },
+      {
+       "name": "transform",
+       "used": false
+      },
+      {
+       "name": "transformCollective",
+       "used": false
+      },
+      {
+       "name": "begin",
+       "used": false
+      },
+      {
+       "name": "beginReflow",
+       "used": false
+      },
+      {
+       "name": "checkHierarchy",
+       "used": false
+      },
+      {
+       "name": "forget",
+       "used": false
+      }
+     ],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "construction-parameters",
+   "demo": false,
+   "exports": [
+    {
+     "name": "ParameterExpression",
+     "kind": "const",
+     "line": 9,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ParameterType",
+     "kind": "const",
+     "line": 19,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ParameterOverrides",
+     "kind": "const",
+     "line": 23,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ParameterDefinition",
+     "kind": "const",
+     "line": 24,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ParameterDefinition",
+     "kind": "type",
+     "line": 45,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ParameterExpression",
+     "kind": "type",
+     "line": 46,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ParameterOverrides",
+     "kind": "type",
+     "line": 47,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ParameterRejected",
+     "kind": "error",
+     "line": 51,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "decodeParameterOverrides",
+     "kind": "const",
+     "line": 67,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CompiledParameters",
+     "kind": "type",
+     "line": 82,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "compileParameters",
+     "kind": "function",
+     "line": 93,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "construction-records",
+   "demo": false,
+   "exports": [
+    {
+     "name": "SpatialId",
+     "kind": "const",
+     "line": 6,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SpatialPosition",
+     "kind": "const",
+     "line": 7,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "axisSchema",
+     "kind": "const",
+     "line": 16,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AxisSchema",
+     "kind": "const",
+     "line": 25,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SpatialAnchor",
+     "kind": "const",
+     "line": 26,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SpacingSchema",
+     "kind": "const",
+     "line": 31,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ArrangementSchema",
+     "kind": "const",
+     "line": 38,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SpatialEdge",
+     "kind": "const",
+     "line": 53,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "structuralEdits",
+     "kind": "const",
+     "line": 75,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "StructuralEditSchema",
+     "kind": "const",
+     "line": 90,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "StructuralEdit",
+     "kind": "type",
+     "line": 91,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SpatialNode",
+     "kind": "const",
+     "line": 92,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SpatialPath",
+     "kind": "const",
+     "line": 98,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ConstructionRecords",
+     "kind": "const",
+     "line": 103,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "contracts",
+   "demo": false,
+   "exports": [
+    {
+     "name": "WorldId",
+     "kind": "const",
+     "line": 9,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "NodeId",
+     "kind": "const",
+     "line": 13,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "RelationshipId",
+     "kind": "const",
+     "line": 17,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DefinitionId",
+     "kind": "const",
+     "line": 21,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "InstanceId",
+     "kind": "const",
+     "line": 25,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AreaId",
+     "kind": "const",
+     "line": 29,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "EntranceId",
+     "kind": "const",
+     "line": 33,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DefinitionVersion",
+     "kind": "const",
+     "line": 37,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Revision",
+     "kind": "const",
+     "line": 41,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Allocation",
+     "kind": "const",
+     "line": 45,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationId",
+     "kind": "const",
+     "line": 49,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "RuntimeTick",
+     "kind": "const",
+     "line": 50,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DefinitionRef",
+     "kind": "class",
+     "line": 54,
+     "members": [
+      {
+       "name": "id",
+       "used": true
+      },
+      {
+       "name": "version",
+       "used": true
+      }
+     ],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldId",
+     "kind": "type",
+     "line": 61,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "NodeId",
+     "kind": "type",
+     "line": 62,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "RelationshipId",
+     "kind": "type",
+     "line": 63,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DefinitionId",
+     "kind": "type",
+     "line": 64,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "InstanceId",
+     "kind": "type",
+     "line": 65,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AreaId",
+     "kind": "type",
+     "line": 66,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "EntranceId",
+     "kind": "type",
+     "line": 67,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DefinitionVersion",
+     "kind": "type",
+     "line": 68,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Revision",
+     "kind": "type",
+     "line": 69,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Allocation",
+     "kind": "type",
+     "line": 70,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationId",
+     "kind": "type",
+     "line": 71,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "RuntimeTick",
+     "kind": "type",
+     "line": 72,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "worldId",
+     "kind": "const",
+     "line": 75,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 4
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 24
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "nodeId",
+     "kind": "const",
+     "line": 76,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 4
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 16
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 43
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 118
+      },
+      {
+       "file": "src/models/bind.ts",
+       "line": 36
+      },
+      {
+       "file": "src/models/lair.ts",
+       "line": 29
+      },
+      {
+       "file": "src/models/spine.ts",
+       "line": 44
+      },
+      {
+       "file": "src/models/spine.ts",
+       "line": 52
+      },
+      {
+       "file": "src/models/spine.ts",
+       "line": 56
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 25
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 26
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 33
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 59
+      },
+      {
+       "file": "src/models/vein.ts",
+       "line": 31
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "relationshipId",
+     "kind": "const",
+     "line": 77,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "definitionId",
+     "kind": "const",
+     "line": 78,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/unleash.ts",
+       "line": 20
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "instanceId",
+     "kind": "const",
+     "line": 79,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/unleash.ts",
+       "line": 38
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 48
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 56
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 57
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "reusableRootNode",
+     "kind": "const",
+     "line": 81,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "areaId",
+     "kind": "const",
+     "line": 82,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/spine.ts",
+       "line": 24
+      },
+      {
+       "file": "src/models/spine.ts",
+       "line": 31
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "entranceId",
+     "kind": "const",
+     "line": 83,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "definitionVersion",
+     "kind": "const",
+     "line": 84,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/unleash.ts",
+       "line": 21
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "definitionRef",
+     "kind": "const",
+     "line": 85,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "revision",
+     "kind": "const",
+     "line": 87,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "allocation",
+     "kind": "const",
+     "line": 88,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "operationId",
+     "kind": "const",
+     "line": 89,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "runtimeTick",
+     "kind": "const",
+     "line": 90,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldPermission",
+     "kind": "const",
+     "line": 92,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldPermission",
+     "kind": "type",
+     "line": 102,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "RejectionReason",
+     "kind": "const",
+     "line": 105,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "RejectionReason",
+     "kind": "type",
+     "line": 128,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "explain",
+     "kind": "function",
+     "line": 133,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "dependency-evaluation",
+   "demo": false,
+   "exports": [
+    {
+     "name": "DependencyDefinitionSchema",
+     "kind": "const",
+     "line": 11,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DependencyOperation",
+     "kind": "type",
+     "line": 16,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "FeedbackBoundary",
+     "kind": "type",
+     "line": 17,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DependencyEdge",
+     "kind": "type",
+     "line": 18,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DependencyRejected",
+     "kind": "error",
+     "line": 27,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DependencyEvaluation",
+     "kind": "type",
+     "line": 47,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "compileDependencyEvaluation",
+     "kind": "const",
+     "line": 81,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DependencyValues",
+     "kind": "type",
+     "line": 206,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DependencyProgram",
+     "kind": "type",
+     "line": 207,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "evaluateDependencies",
+     "kind": "function",
+     "line": 214,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "feedback",
+   "demo": false,
+   "exports": [
+    {
+     "name": "ConvergencePreview",
+     "kind": "type",
+     "line": 4,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "FeedbackRejected",
+     "kind": "error",
+     "line": 11,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "FeedbackSnapshot",
+     "kind": "type",
+     "line": 62,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DiscreteFeedback",
+     "kind": "type",
+     "line": 64,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "openDiscreteFeedback",
+     "kind": "const",
+     "line": 75,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "FeedbackTime",
+     "kind": "type",
+     "line": 106,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "openTemporalFeedback",
+     "kind": "const",
+     "line": 121,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ConvergenceLimitsSchema",
+     "kind": "const",
+     "line": 174,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Convergence",
+     "kind": "type",
+     "line": 181,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Converged",
+     "kind": "type",
+     "line": 194,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "runConvergence",
+     "kind": "const",
+     "line": 210,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "gesture",
+   "demo": false,
+   "exports": [
+    {
+     "name": "Mode",
+     "kind": "type",
+     "line": 4,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Press",
+     "kind": "type",
+     "line": 5,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Release",
+     "kind": "type",
+     "line": 11,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Ending",
+     "kind": "type",
+     "line": 16,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "GestureRejected",
+     "kind": "error",
+     "line": 18,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ActiveLease",
+     "kind": "interface",
+     "line": 23,
+     "members": [
+      {
+       "name": "finish",
+       "used": false
+      }
+     ],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "GesturePort",
+     "kind": "interface",
+     "line": 28,
+     "members": [
+      {
+       "name": "begin",
+       "used": false
+      }
+     ],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "grab-feedback",
+   "demo": false,
+   "exports": [
+    {
+     "name": "grabFeedback",
+     "kind": "function",
+     "line": 6,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "grid-occupancy",
+   "demo": false,
+   "exports": [
+    {
+     "name": "Cell",
+     "kind": "type",
+     "line": 3,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OccupancyRejected",
+     "kind": "error",
+     "line": 6,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "gridOccupancy",
+     "kind": "function",
+     "line": 14,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "lens",
+   "demo": false,
+   "exports": [
+    {
+     "name": "Lens",
+     "kind": "type",
+     "line": 5,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/levels/lair.ts",
+       "line": 25
+      },
+      {
+       "file": "src/levels/lair.ts",
+       "line": 26
+      },
+      {
+       "file": "src/levels/lair.ts",
+       "line": 108
+      },
+      {
+       "file": "src/levels/lair.ts",
+       "line": 140
+      },
+      {
+       "file": "src/levels/lair.ts",
+       "line": 141
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "Viewport",
+     "kind": "type",
+     "line": 6,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "FocusBounds",
+     "kind": "type",
+     "line": 7,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ZoomRange",
+     "kind": "type",
+     "line": 8,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PanDirection",
+     "kind": "const",
+     "line": 10,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PanDirection",
+     "kind": "type",
+     "line": 11,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "LensPanPolicy",
+     "kind": "const",
+     "line": 13,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "LensPanPolicy",
+     "kind": "type",
+     "line": 31,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "panDirection",
+     "kind": "function",
+     "line": 34,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "panLens",
+     "kind": "function",
+     "line": 47,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "fitLens",
+     "kind": "function",
+     "line": 56,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/levels/lair.ts",
+       "line": 130
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "projectLens",
+     "kind": "function",
+     "line": 83,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/levels/lair.ts",
+       "line": 173
+      },
+      {
+       "file": "src/levels/lair.ts",
+       "line": 189
+      },
+      {
+       "file": "src/levels/lair.ts",
+       "line": 190
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "unprojectLens",
+     "kind": "function",
+     "line": 90,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/levels/lair.ts",
+       "line": 112
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "lensAt",
+     "kind": "function",
+     "line": 105,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "motion-blocking",
+   "demo": false,
+   "exports": [
+    {
+     "name": "BlockingMotion",
+     "kind": "type",
+     "line": 21,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MotionCollisionRejected",
+     "kind": "error",
+     "line": 35,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "validateBlockingMotion",
+     "kind": "function",
+     "line": 102,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "checkBlockingTranslation",
+     "kind": "function",
+     "line": 113,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "stageBlockingMove",
+     "kind": "function",
+     "line": 134,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "motion",
+   "demo": false,
+   "exports": [
+    {
+     "name": "MotionDefinitionSchema",
+     "kind": "const",
+     "line": 37,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MotionDefinition",
+     "kind": "type",
+     "line": 42,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MotionIntentSchema",
+     "kind": "const",
+     "line": 43,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MotionIntent",
+     "kind": "type",
+     "line": 48,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MotionRejected",
+     "kind": "alias",
+     "line": 50,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CompiledMotion",
+     "kind": "type",
+     "line": 53,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MotionBodies",
+     "kind": "type",
+     "line": 58,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MotionOutcome",
+     "kind": "type",
+     "line": 64,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MotionState",
+     "kind": "type",
+     "line": 72,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "compileMotion",
+     "kind": "function",
+     "line": 106,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MotionProgram",
+     "kind": "type",
+     "line": 134,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "createMotionProgram",
+     "kind": "function",
+     "line": 137,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "motionBinding",
+     "kind": "function",
+     "line": 252,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "compileMotionSimulation",
+     "kind": "function",
+     "line": 264,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "navigation-chart",
+   "demo": false,
+   "exports": [
+    {
+     "name": "NavigationHandoff",
+     "kind": "type",
+     "line": 3,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "navigationMachine",
+     "kind": "function",
+     "line": 18,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "createNavigation",
+     "kind": "const",
+     "line": 77,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "NavigationActor",
+     "kind": "type",
+     "line": 78,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "observation-session",
+   "demo": false,
+   "exports": [
+    {
+     "name": "RuntimeObservation",
+     "kind": "type",
+     "line": 11,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ObservedWorld",
+     "kind": "type",
+     "line": 12,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ObservationAccess",
+     "kind": "type",
+     "line": 14,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SecondaryObservation",
+     "kind": "type",
+     "line": 19,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldInteraction",
+     "kind": "type",
+     "line": 20,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ObservationRejected",
+     "kind": "error",
+     "line": 22,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "createObservationSessions",
+     "kind": "function",
+     "line": 41,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "observation",
+   "demo": false,
+   "exports": [
+    {
+     "name": "InspectionTarget",
+     "kind": "type",
+     "line": 12,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "inspectAt",
+     "kind": "function",
+     "line": 26,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "createObservation",
+     "kind": "function",
+     "line": 33,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Observation",
+     "kind": "type",
+     "line": 119,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "operation-contracts",
+   "demo": false,
+   "exports": [
+    {
+     "name": "StageValuesSchema",
+     "kind": "const",
+     "line": 17,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "StageValues",
+     "kind": "type",
+     "line": 18,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationRef",
+     "kind": "type",
+     "line": 20,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "operationKey",
+     "kind": "const",
+     "line": 21,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationOperand",
+     "kind": "type",
+     "line": 29,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Readiness",
+     "kind": "type",
+     "line": 54,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "StageSchema",
+     "kind": "const",
+     "line": 90,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationalDefinitionSchema",
+     "kind": "const",
+     "line": 111,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationGrantSchema",
+     "kind": "const",
+     "line": 120,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalEvidenceSchema",
+     "kind": "const",
+     "line": 129,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "BlockerSchema",
+     "kind": "const",
+     "line": 135,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationBlocker",
+     "kind": "type",
+     "line": 150,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ReceiptSchema",
+     "kind": "const",
+     "line": 151,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Receipt",
+     "kind": "type",
+     "line": 159,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ExternalIntentSchema",
+     "kind": "const",
+     "line": 160,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ExternalIntent",
+     "kind": "type",
+     "line": 168,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "RunPhase",
+     "kind": "const",
+     "line": 180,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "RunPhase",
+     "kind": "type",
+     "line": 188,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "RunSchema",
+     "kind": "const",
+     "line": 190,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationalStateSchema",
+     "kind": "const",
+     "line": 208,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AdmissionSchema",
+     "kind": "const",
+     "line": 218,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MigrationSchema",
+     "kind": "const",
+     "line": 224,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationalDefinition",
+     "kind": "type",
+     "line": 231,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationAlternative",
+     "kind": "type",
+     "line": 232,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationStage",
+     "kind": "type",
+     "line": 233,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationChild",
+     "kind": "type",
+     "line": 234,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationGrant",
+     "kind": "type",
+     "line": 235,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalEvidence",
+     "kind": "type",
+     "line": 236,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Run",
+     "kind": "type",
+     "line": 237,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "StageResult",
+     "kind": "type",
+     "line": 238,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationalState",
+     "kind": "type",
+     "line": 239,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AdmissionInput",
+     "kind": "type",
+     "line": 240,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationRejected",
+     "kind": "class",
+     "line": 242,
+     "members": [
+      {
+       "name": "reason",
+       "used": true
+      },
+      {
+       "name": "subject",
+       "used": false
+      },
+      {
+       "name": "blockers",
+       "used": false
+      }
+     ],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "operationRejection",
+     "kind": "const",
+     "line": 263,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "matchesValues",
+     "kind": "function",
+     "line": 269,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationLibrary",
+     "kind": "type",
+     "line": 279,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "compileOperations",
+     "kind": "function",
+     "line": 370,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "operation-state",
+   "demo": false,
+   "exports": [
+    {
+     "name": "immutable",
+     "kind": "function",
+     "line": 22,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "moveRun",
+     "kind": "function",
+     "line": 75,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "currentAlternative",
+     "kind": "function",
+     "line": 86,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "nextStages",
+     "kind": "function",
+     "line": 92,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "hasWorld",
+     "kind": "const",
+     "line": 99,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "hasDefinition",
+     "kind": "const",
+     "line": 100,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "projectOperations",
+     "kind": "function",
+     "line": 107,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "valueOf",
+     "kind": "function",
+     "line": 250,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "bindValues",
+     "kind": "function",
+     "line": 267,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "readiness",
+     "kind": "function",
+     "line": 304,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "operationOutput",
+     "kind": "function",
+     "line": 375,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "operational-query",
+   "demo": false,
+   "exports": [
+    {
+     "name": "OperationalQuerySchema",
+     "kind": "const",
+     "line": 39,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationalQuery",
+     "kind": "type",
+     "line": 44,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationalTarget",
+     "kind": "type",
+     "line": 45,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationalRunRead",
+     "kind": "type",
+     "line": 47,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationalMember",
+     "kind": "type",
+     "line": 65,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationalView",
+     "kind": "type",
+     "line": 73,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationalResult",
+     "kind": "type",
+     "line": 80,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CompiledOperationalQuery",
+     "kind": "type",
+     "line": 88,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "operationalResultMatches",
+     "kind": "function",
+     "line": 94,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "operationalKey",
+     "kind": "const",
+     "line": 105,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "compileOperationalQuery",
+     "kind": "function",
+     "line": 116,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "operations",
+   "demo": false,
+   "exports": [
+    {
+     "name": "ExternalOperationBinding",
+     "kind": "type",
+     "line": 107,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AdmissionReport",
+     "kind": "type",
+     "line": 120,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationWorkspace",
+     "kind": "class",
+     "line": 156,
+     "members": [
+      {
+       "name": "open",
+       "used": true
+      },
+      {
+       "name": "restore",
+       "used": false
+      },
+      {
+       "name": "worlds",
+       "used": true
+      },
+      {
+       "name": "structural",
+       "used": false
+      },
+      {
+       "name": "issue",
+       "used": false
+      },
+      {
+       "name": "openStore",
+       "used": false
+      },
+      {
+       "name": "closeStore",
+       "used": false
+      },
+      {
+       "name": "time",
+       "used": false
+      },
+      {
+       "name": "signal",
+       "used": false
+      },
+      {
+       "name": "checkpoint",
+       "used": false
+      },
+      {
+       "name": "reconcileExternal",
+       "used": false
+      }
+     ],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "path-geometry",
+   "demo": false,
+   "exports": [
+    {
+     "name": "PathSegmentSchema",
+     "kind": "const",
+     "line": 4,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathSpecSchema",
+     "kind": "const",
+     "line": 14,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathAtSchema",
+     "kind": "const",
+     "line": 19,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathPolicySchema",
+     "kind": "const",
+     "line": 23,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathPoint",
+     "kind": "type",
+     "line": 24,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathSegment",
+     "kind": "type",
+     "line": 25,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathSpec",
+     "kind": "type",
+     "line": 26,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/vein.ts",
+       "line": 25
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "PathAt",
+     "kind": "type",
+     "line": 27,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathPolicy",
+     "kind": "type",
+     "line": 28,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathSpace",
+     "kind": "type",
+     "line": 29,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathSample",
+     "kind": "type",
+     "line": 35,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathRejected",
+     "kind": "error",
+     "line": 43,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathMetric",
+     "kind": "type",
+     "line": 47,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathGeometry",
+     "kind": "type",
+     "line": 52,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathControl",
+     "kind": "type",
+     "line": 67,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "endAt",
+     "kind": "function",
+     "line": 71,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "pathControlPoint",
+     "kind": "function",
+     "line": 80,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "movePathControl",
+     "kind": "function",
+     "line": 87,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "makePath",
+     "kind": "function",
+     "line": 359,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/vein.ts",
+       "line": 40
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "polyline",
+     "kind": "function",
+     "line": 385,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "orthogonalPath",
+     "kind": "function",
+     "line": 389,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "path-run",
+   "demo": false,
+   "exports": [
+    {
+     "name": "PathRunDefinitionSchema",
+     "kind": "const",
+     "line": 14,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathRunInstanceSchema",
+     "kind": "const",
+     "line": 19,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathRunsSchema",
+     "kind": "const",
+     "line": 27,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathRunDefinition",
+     "kind": "type",
+     "line": 31,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathRunInstance",
+     "kind": "type",
+     "line": 32,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathRuns",
+     "kind": "type",
+     "line": 33,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "runKey",
+     "kind": "const",
+     "line": 35,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "sameShape",
+     "kind": "const",
+     "line": 37,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "sameDefinition",
+     "kind": "const",
+     "line": 53,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "sameTopology",
+     "kind": "const",
+     "line": 60,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "authoredPathRun",
+     "kind": "function",
+     "line": 66,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "compilePathRun",
+     "kind": "function",
+     "line": 87,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "paths",
+   "demo": false,
+   "exports": [
+    {
+     "name": "LivePath",
+     "kind": "type",
+     "line": 26,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Junction",
+     "kind": "type",
+     "line": 27,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "LivePathAnchor",
+     "kind": "type",
+     "line": 28,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathPlacement",
+     "kind": "type",
+     "line": 29,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathEdit",
+     "kind": "type",
+     "line": 30,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PathDescription",
+     "kind": "type",
+     "line": 43,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Paths",
+     "kind": "class",
+     "line": 59,
+     "members": [
+      {
+       "name": "isDerived",
+       "used": false
+      },
+      {
+       "name": "junction",
+       "used": false
+      },
+      {
+       "name": "create",
+       "used": false
+      },
+      {
+       "name": "geometry",
+       "used": false
+      },
+      {
+       "name": "describe",
+       "used": false
+      },
+      {
+       "name": "measure",
+       "used": false
+      },
+      {
+       "name": "anchor",
+       "used": false
+      },
+      {
+       "name": "control",
+       "used": true
+      },
+      {
+       "name": "edit",
+       "used": false
+      },
+      {
+       "name": "begin",
+       "used": false
+      },
+      {
+       "name": "allowsRemoval",
+       "used": false
+      },
+      {
+       "name": "forget",
+       "used": false
+      }
+     ],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "physics",
+   "demo": false,
+   "exports": [
+    {
+     "name": "PhysicalDefinitionSchema",
+     "kind": "const",
+     "line": 173,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PhysicalDefinition",
+     "kind": "type",
+     "line": 181,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 5
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 78
+      },
+      {
+       "file": "src/models/breath.ts",
+       "line": 43
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 61
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "PhysicalBodySpec",
+     "kind": "type",
+     "line": 182,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PhysicalJointSpec",
+     "kind": "type",
+     "line": 183,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PhysicalShapeSpec",
+     "kind": "type",
+     "line": 184,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PhysicalCommand",
+     "kind": "type",
+     "line": 201,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/breath.ts",
+       "line": 78
+      },
+      {
+       "file": "src/models/breath.ts",
+       "line": 101
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 85
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "PhysicalConfig",
+     "kind": "type",
+     "line": 206,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PhysicalRejected",
+     "kind": "error",
+     "line": 208,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PlacedShape",
+     "kind": "type",
+     "line": 238,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PlacedBody",
+     "kind": "type",
+     "line": 247,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CompiledPhysical",
+     "kind": "type",
+     "line": 266,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PHYSICAL_STEP_MS",
+     "kind": "const",
+     "line": 285,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "compilePhysical",
+     "kind": "function",
+     "line": 291,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 3
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 79
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "PhysicalBodyRead",
+     "kind": "type",
+     "line": 403,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PhysicalEventBody",
+     "kind": "type",
+     "line": 414,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PhysicalEvent",
+     "kind": "type",
+     "line": 423,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PhysicalSample",
+     "kind": "type",
+     "line": 424,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 5
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 84
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 85
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "PhysicalBinding",
+     "kind": "type",
+     "line": 440,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PhysicalPhase",
+     "kind": "type",
+     "line": 442,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "startPhysicalTrial",
+     "kind": "function",
+     "line": 573,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 4
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 82
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "PhysicalTrial",
+     "kind": "type",
+     "line": 934,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PhysicalCheckpointEdit",
+     "kind": "type",
+     "line": 1005,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "physicalCheckpoint",
+     "kind": "function",
+     "line": 1006,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "checkpointPhysical",
+     "kind": "function",
+     "line": 1052,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 3
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 102
+      }
+     ],
+     "status": "used"
+    }
+   ]
+  },
+  {
+   "module": "pixi-world",
+   "demo": false,
+   "exports": [
+    {
+     "name": "pixiHost",
+     "kind": "const",
+     "line": 522,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "prepared-composition",
+   "demo": false,
+   "exports": [
+    {
+     "name": "mountPrepared",
+     "kind": "function",
+     "line": 22,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "constructionMachine",
+     "kind": "const",
+     "line": 151,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "presentation-dom",
+   "demo": false,
+   "exports": [
+    {
+     "name": "PresentationAccessibilityView",
+     "kind": "type",
+     "line": 3,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "mountPresentationAccessibility",
+     "kind": "function",
+     "line": 14,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "presentation-pixi",
+   "demo": false,
+   "exports": [
+    {
+     "name": "PresentationPixiOptions",
+     "kind": "type",
+     "line": 16,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationPixiView",
+     "kind": "type",
+     "line": 21,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "createPresentationPixiView",
+     "kind": "function",
+     "line": 139,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "bindWorldPresentation",
+     "kind": "const",
+     "line": 232,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "presentation-webaudio",
+   "demo": false,
+   "exports": [
+    {
+     "name": "PresentationAudioDevice",
+     "kind": "type",
+     "line": 4,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "webAudioPresentationDevice",
+     "kind": "function",
+     "line": 23,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/kit/audio.ts",
+       "line": 7
+      }
+     ],
+     "status": "used"
+    }
+   ]
+  },
+  {
+   "module": "presentation",
+   "demo": false,
+   "exports": [
+    {
+     "name": "LensSchema",
+     "kind": "const",
+     "line": 25,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "TextStyleSchema",
+     "kind": "const",
+     "line": 31,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "TextStyle",
+     "kind": "type",
+     "line": 37,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationContentSchema",
+     "kind": "const",
+     "line": 39,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationContent",
+     "kind": "type",
+     "line": 65,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationSizingSchema",
+     "kind": "const",
+     "line": 67,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationSizing",
+     "kind": "type",
+     "line": 79,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationSpaceSchema",
+     "kind": "const",
+     "line": 81,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationSpace",
+     "kind": "type",
+     "line": 98,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationRangeSchema",
+     "kind": "const",
+     "line": 100,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationRange",
+     "kind": "type",
+     "line": 104,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationBindingSchema",
+     "kind": "const",
+     "line": 106,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationBinding",
+     "kind": "type",
+     "line": 125,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AppearancePropertySchema",
+     "kind": "const",
+     "line": 128,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AppearanceProperty",
+     "kind": "type",
+     "line": 142,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AppearanceLayerSchema",
+     "kind": "const",
+     "line": 143,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AppearanceLayer",
+     "kind": "type",
+     "line": 147,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AppearanceDefinitionSchema",
+     "kind": "const",
+     "line": 148,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AppearanceDefinition",
+     "kind": "type",
+     "line": 154,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AppearanceRefSchema",
+     "kind": "const",
+     "line": 155,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AppearanceRef",
+     "kind": "type",
+     "line": 160,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationClipSchema",
+     "kind": "const",
+     "line": 162,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationClip",
+     "kind": "type",
+     "line": 168,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationLayerSchema",
+     "kind": "const",
+     "line": 170,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationLayer",
+     "kind": "type",
+     "line": 175,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "InteractionGeometrySchema",
+     "kind": "const",
+     "line": 177,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "InteractionGeometry",
+     "kind": "type",
+     "line": 190,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationInteractionSchema",
+     "kind": "const",
+     "line": 191,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationInteraction",
+     "kind": "type",
+     "line": 198,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationVisibilitySchema",
+     "kind": "const",
+     "line": 200,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationVisibility",
+     "kind": "type",
+     "line": 206,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationAccessibilitySchema",
+     "kind": "const",
+     "line": 208,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationAccessibility",
+     "kind": "type",
+     "line": 214,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "RepresentationSchema",
+     "kind": "const",
+     "line": 216,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Representation",
+     "kind": "type",
+     "line": 229,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationExtensionUseSchema",
+     "kind": "const",
+     "line": 231,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationExtensionUse",
+     "kind": "type",
+     "line": 236,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationAnimationSchema",
+     "kind": "const",
+     "line": 238,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationAnimation",
+     "kind": "type",
+     "line": 253,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AudioSourceSchema",
+     "kind": "const",
+     "line": 255,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AudioSource",
+     "kind": "type",
+     "line": 267,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationLayoutSchema",
+     "kind": "const",
+     "line": 269,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationLayout",
+     "kind": "type",
+     "line": 276,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationBudgetSchema",
+     "kind": "const",
+     "line": 278,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationBudget",
+     "kind": "type",
+     "line": 289,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationAssetSchema",
+     "kind": "const",
+     "line": 291,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationAsset",
+     "kind": "type",
+     "line": 297,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationSyncSchema",
+     "kind": "const",
+     "line": 299,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationSync",
+     "kind": "type",
+     "line": 303,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationTemplateSchema",
+     "kind": "const",
+     "line": 311,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationTemplate",
+     "kind": "type",
+     "line": 334,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationItemSchema",
+     "kind": "const",
+     "line": 336,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationItem",
+     "kind": "type",
+     "line": 340,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationRepeatSchema",
+     "kind": "const",
+     "line": 342,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationRepeat",
+     "kind": "type",
+     "line": 350,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationRecordsSchema",
+     "kind": "const",
+     "line": 352,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationRecords",
+     "kind": "type",
+     "line": 362,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationRejected",
+     "kind": "error",
+     "line": 364,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "decodePresentationRecords",
+     "kind": "function",
+     "line": 380,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationBox",
+     "kind": "type",
+     "line": 392,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ResolvedAppearance",
+     "kind": "type",
+     "line": 393,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ResolvedContent",
+     "kind": "type",
+     "line": 398,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentedItem",
+     "kind": "type",
+     "line": 416,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AudioPlanEntry",
+     "kind": "type",
+     "line": 438,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AccessibilityNode",
+     "kind": "type",
+     "line": 450,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ResourceRequest",
+     "kind": "type",
+     "line": 460,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "BudgetReport",
+     "kind": "type",
+     "line": 467,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationFrame",
+     "kind": "type",
+     "line": 475,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationContext",
+     "kind": "type",
+     "line": 487,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "resolveAppearance",
+     "kind": "function",
+     "line": 529,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "evaluateBinding",
+     "kind": "function",
+     "line": 617,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "selectRepresentation",
+     "kind": "function",
+     "line": 647,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "measureContent",
+     "kind": "function",
+     "line": 665,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "measureItem",
+     "kind": "function",
+     "line": 683,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "NamedAnchor",
+     "kind": "type",
+     "line": 706,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "namedAnchor",
+     "kind": "function",
+     "line": 716,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "measurementAdoption",
+     "kind": "function",
+     "line": 731,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "layoutItems",
+     "kind": "function",
+     "line": 740,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "clipContains",
+     "kind": "function",
+     "line": 875,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "hitTest",
+     "kind": "function",
+     "line": 893,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "accessibilityNodes",
+     "kind": "function",
+     "line": 934,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "TransitionState",
+     "kind": "type",
+     "line": 960,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "startTransition",
+     "kind": "function",
+     "line": 969,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "sampleTransition",
+     "kind": "function",
+     "line": 978,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "retargetTransition",
+     "kind": "function",
+     "line": 991,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "continueFocus",
+     "kind": "function",
+     "line": 1009,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "spatialGain",
+     "kind": "function",
+     "line": 1031,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "animationValues",
+     "kind": "function",
+     "line": 1048,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "syncTime",
+     "kind": "function",
+     "line": 1068,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "createExtensionRegistry",
+     "kind": "function",
+     "line": 1078,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ExtensionRegistry",
+     "kind": "type",
+     "line": 1088,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "validateExtensions",
+     "kind": "function",
+     "line": 1090,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "replaceItemText",
+     "kind": "function",
+     "line": 1099,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "assetRequests",
+     "kind": "function",
+     "line": 1116,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "compilePresentation",
+     "kind": "function",
+     "line": 1177,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "budgetReport",
+     "kind": "function",
+     "line": 1393,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "applyFidelity",
+     "kind": "function",
+     "line": 1445,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "accessibilityTree",
+     "kind": "function",
+     "line": 1458,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "presentationReferences",
+     "kind": "function",
+     "line": 1468,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "presentationTargets",
+     "kind": "function",
+     "line": 1486,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "findPresentationItem",
+     "kind": "function",
+     "line": 1493,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "syncGroupTime",
+     "kind": "function",
+     "line": 1500,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OpenPresentationState",
+     "kind": "type",
+     "line": 1508,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "openPresentationState",
+     "kind": "const",
+     "line": 1517,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PresentationState",
+     "kind": "type",
+     "line": 1549,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "parameterRejection",
+     "kind": "function",
+     "line": 1551,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "rect-coverage",
+   "demo": false,
+   "exports": [
+    {
+     "name": "Face",
+     "kind": "type",
+     "line": 4,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Region",
+     "kind": "type",
+     "line": 7,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CoverageRejected",
+     "kind": "error",
+     "line": 10,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "rectangleCoverage",
+     "kind": "function",
+     "line": 64,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "relationship-evaluation",
+   "demo": false,
+   "exports": [
+    {
+     "name": "reconcileParticipants",
+     "kind": "function",
+     "line": 62,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "relationship-participants",
+   "demo": false,
+   "exports": [
+    {
+     "name": "RelationshipParticipants",
+     "kind": "class",
+     "line": 16,
+     "members": [
+      {
+       "name": "relationship",
+       "used": false
+      },
+      {
+       "name": "referenceEpoch",
+       "used": false
+      },
+      {
+       "name": "selection",
+       "used": false
+      },
+      {
+       "name": "bindings",
+       "used": false
+      },
+      {
+       "name": "mappings",
+       "used": false
+      },
+      {
+       "name": "retain",
+       "used": false
+      }
+     ],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ParticipantStatus",
+     "kind": "type",
+     "line": 40,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "bindParticipantAnchors",
+     "kind": "function",
+     "line": 48,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "invalidateParticipantBinding",
+     "kind": "function",
+     "line": 67,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "withParticipants",
+     "kind": "function",
+     "line": 102,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "repetition",
+   "demo": false,
+   "exports": [
+    {
+     "name": "Placement",
+     "kind": "type",
+     "line": 4,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "RepetitionRejected",
+     "kind": "error",
+     "line": 8,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "linear",
+     "kind": "function",
+     "line": 25,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "grid",
+     "kind": "function",
+     "line": 35,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "radial",
+     "kind": "function",
+     "line": 56,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "repeat",
+     "kind": "function",
+     "line": 83,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "resources",
+   "demo": false,
+   "exports": [
+    {
+     "name": "ResourceCatalogSchema",
+     "kind": "const",
+     "line": 14,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ResourceCatalog",
+     "kind": "type",
+     "line": 27,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "StoreBindingSchema",
+     "kind": "const",
+     "line": 28,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "StoreSchema",
+     "kind": "const",
+     "line": 29,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ResourceLedgerSchema",
+     "kind": "const",
+     "line": 120,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ResourceCommandSchema",
+     "kind": "const",
+     "line": 139,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ResourceAccessSchema",
+     "kind": "const",
+     "line": 180,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ResourceAccess",
+     "kind": "type",
+     "line": 184,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ResourceLedger",
+     "kind": "type",
+     "line": 185,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ResourceCommand",
+     "kind": "type",
+     "line": 186,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Store",
+     "kind": "type",
+     "line": 187,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Holding",
+     "kind": "type",
+     "line": 188,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Reservation",
+     "kind": "type",
+     "line": 189,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Shipment",
+     "kind": "type",
+     "line": 190,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Requirement",
+     "kind": "type",
+     "line": 191,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ResourceRejected",
+     "kind": "class",
+     "line": 196,
+     "members": [
+      {
+       "name": "reason",
+       "used": true
+      },
+      {
+       "name": "subject",
+       "used": false
+      }
+     ],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "allows",
+     "kind": "function",
+     "line": 218,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "convertQuantity",
+     "kind": "function",
+     "line": 239,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "emptyResourceLedger",
+     "kind": "const",
+     "line": 294,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "validateResourceLedger",
+     "kind": "function",
+     "line": 303,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "availableQuanta",
+     "kind": "function",
+     "line": 393,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "changedStores",
+     "kind": "function",
+     "line": 406,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "expireReservations",
+     "kind": "function",
+     "line": 908,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "stageResources",
+     "kind": "function",
+     "line": 924,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "reusable-construction",
+   "demo": false,
+   "exports": [
+    {
+     "name": "ReusableDefinition",
+     "kind": "const",
+     "line": 31,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/unleash.ts",
+       "line": 19
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 35
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "ReusableRecordsSchema",
+     "kind": "const",
+     "line": 80,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "DetachedRecord",
+     "kind": "type",
+     "line": 89,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ReusableCommand",
+     "kind": "const",
+     "line": 90,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ReusableDefinition",
+     "kind": "type",
+     "line": 146,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/unleash.ts",
+       "line": 19
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 35
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "ReusableRecords",
+     "kind": "type",
+     "line": 147,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "detachedRecords",
+     "kind": "function",
+     "line": 149,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ReusableCommand",
+     "kind": "type",
+     "line": 154,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ReusableRejected",
+     "kind": "error",
+     "line": 168,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "reusableFailure",
+     "kind": "const",
+     "line": 183,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "isReusableMemberId",
+     "kind": "const",
+     "line": 193,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ReusableMemberRef",
+     "kind": "type",
+     "line": 194,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "reusableMemberRef",
+     "kind": "function",
+     "line": 201,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "isDetachedMember",
+     "kind": "function",
+     "line": 219,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "raiseMemberFloors",
+     "kind": "function",
+     "line": 613,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "restoreReusables",
+     "kind": "function",
+     "line": 632,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "prepareReusableEdit",
+     "kind": "function",
+     "line": 833,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "validateReusableWorld",
+     "kind": "function",
+     "line": 1013,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "retainSolvedPlacements",
+     "kind": "function",
+     "line": 1137,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "resetPlacement",
+     "kind": "function",
+     "line": 1181,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "checkReusableReferences",
+     "kind": "function",
+     "line": 1207,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "reusableAnchor",
+     "kind": "function",
+     "line": 1225,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "runtime-phase",
+   "demo": false,
+   "exports": [
+    {
+     "name": "runtimePhaseMachine",
+     "kind": "const",
+     "line": 47,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "RuntimePhase",
+     "kind": "type",
+     "line": 48,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "selection",
+   "demo": false,
+   "exports": [
+    {
+     "name": "selectionId",
+     "kind": "const",
+     "line": 25,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CapturedSelection",
+     "kind": "type",
+     "line": 28,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "LiveSelection",
+     "kind": "type",
+     "line": 29,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Selection",
+     "kind": "type",
+     "line": 30,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "captureSelection",
+     "kind": "function",
+     "line": 45,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "liveSelection",
+     "kind": "function",
+     "line": 60,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 4
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 61
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 67
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 116
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "bindNamedSelection",
+     "kind": "function",
+     "line": 65,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "resolveSelection",
+     "kind": "function",
+     "line": 78,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "semantic-focus",
+   "demo": false,
+   "exports": [
+    {
+     "name": "SemanticFocusRejected",
+     "kind": "error",
+     "line": 17,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticFraming",
+     "kind": "type",
+     "line": 32,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "frameSemanticResult",
+     "kind": "function",
+     "line": 39,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "semantic-geometry",
+   "demo": false,
+   "exports": [
+    {
+     "name": "SemanticGeometry",
+     "kind": "type",
+     "line": 5,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "GeometryBounds",
+     "kind": "type",
+     "line": 11,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "geometryBounds",
+     "kind": "function",
+     "line": 28,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "curveBoundaryTolerance",
+     "kind": "const",
+     "line": 71,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "validPolygon",
+     "kind": "function",
+     "line": 107,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "geometryDistance",
+     "kind": "function",
+     "line": 242,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "geometryIntersects",
+     "kind": "function",
+     "line": 263,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "geometryContains",
+     "kind": "function",
+     "line": 332,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "semantic-query",
+   "demo": false,
+   "exports": [
+    {
+     "name": "AuthoredAnchorSchema",
+     "kind": "const",
+     "line": 33,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticAnchorSchema",
+     "kind": "const",
+     "line": 39,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticAnchor",
+     "kind": "type",
+     "line": 40,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SelectionId",
+     "kind": "const",
+     "line": 41,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SelectionId",
+     "kind": "type",
+     "line": 42,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticTargetSchema",
+     "kind": "const",
+     "line": 50,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticTarget",
+     "kind": "type",
+     "line": 57,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticDependency",
+     "kind": "type",
+     "line": 58,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticTargetKind",
+     "kind": "type",
+     "line": 59,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "semanticDependencyKey",
+     "kind": "const",
+     "line": 60,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "semanticTargetKey",
+     "kind": "const",
+     "line": 62,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticBindingSchema",
+     "kind": "const",
+     "line": 64,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticReferenceSchema",
+     "kind": "const",
+     "line": 80,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "NamedSelectionReferenceSchema",
+     "kind": "const",
+     "line": 81,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticReference",
+     "kind": "type",
+     "line": 82,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "NamedSelectionReference",
+     "kind": "type",
+     "line": 83,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticWorldView",
+     "kind": "type",
+     "line": 85,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticMappingSchema",
+     "kind": "const",
+     "line": 100,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticMapping",
+     "kind": "type",
+     "line": 101,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticView",
+     "kind": "type",
+     "line": 102,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ResolvedSemanticTarget",
+     "kind": "type",
+     "line": 117,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "semanticTargets",
+     "kind": "function",
+     "line": 139,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "resolveSemanticTarget",
+     "kind": "function",
+     "line": 145,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticDependencies",
+     "kind": "type",
+     "line": 229,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticIssueSchema",
+     "kind": "const",
+     "line": 232,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticIssue",
+     "kind": "type",
+     "line": 249,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticResult",
+     "kind": "type",
+     "line": 250,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "semanticResultMatches",
+     "kind": "function",
+     "line": 258,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "resolveSemanticMembers",
+     "kind": "function",
+     "line": 324,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "captureSemanticDependencies",
+     "kind": "function",
+     "line": 348,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "resolveSemanticReference",
+     "kind": "function",
+     "line": 364,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticExpression",
+     "kind": "type",
+     "line": 440,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticExpressionSchema",
+     "kind": "const",
+     "line": 441,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticQuerySchema",
+     "kind": "const",
+     "line": 479,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticQuery",
+     "kind": "type",
+     "line": 483,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "NamedSelectionSchema",
+     "kind": "const",
+     "line": 485,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "NamedSelection",
+     "kind": "type",
+     "line": 501,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "evaluateNamedSelection",
+     "kind": "function",
+     "line": 566,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "invalidateNamedSelection",
+     "kind": "function",
+     "line": 663,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "semanticQueryDependencies",
+     "kind": "function",
+     "line": 696,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "describeSelectionReads",
+     "kind": "function",
+     "line": 725,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "mapSemanticGeometry",
+     "kind": "function",
+     "line": 798,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "semanticComparisonMatrix",
+     "kind": "function",
+     "line": 813,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticQueryRejected",
+     "kind": "class",
+     "line": 1103,
+     "members": [
+      {
+       "name": "issue",
+       "used": false
+      }
+     ],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CompiledSemanticQuery",
+     "kind": "type",
+     "line": 1110,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "compileSemanticQuery",
+     "kind": "function",
+     "line": 1118,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 3
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 49
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 66
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 115
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "compileSemanticQuery",
+     "kind": "function",
+     "line": 1122,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 3
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 49
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 66
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 115
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "compileSemanticQuery",
+     "kind": "function",
+     "line": 1126,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 3
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 49
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 66
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 115
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "compileSemanticQuery",
+     "kind": "function",
+     "line": 1129,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 3
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 49
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 66
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 115
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "SemanticReadScope",
+     "kind": "type",
+     "line": 1254,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticReader",
+     "kind": "type",
+     "line": 1258,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "readSemanticView",
+     "kind": "function",
+     "line": 1267,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 4
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 47
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 65
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 114
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "subscribeSemanticQuery",
+     "kind": "function",
+     "line": 1287,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "subscribeSemanticQuery",
+     "kind": "function",
+     "line": 1293,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "subscribeSemanticQuery",
+     "kind": "function",
+     "line": 1299,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OperationalQueryChange",
+     "kind": "type",
+     "line": 1450,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticQueryChange",
+     "kind": "type",
+     "line": 1459,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "semantic-set",
+   "demo": false,
+   "exports": [
+    {
+     "name": "intersectMembers",
+     "kind": "function",
+     "line": 2,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "distinctMembers",
+     "kind": "function",
+     "line": 11,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "excludeMembers",
+     "kind": "function",
+     "line": 23,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "signal",
+   "demo": false,
+   "exports": [
+    {
+     "name": "SignalKindSchema",
+     "kind": "const",
+     "line": 12,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalKind",
+     "kind": "type",
+     "line": 22,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalPayloadSchema",
+     "kind": "const",
+     "line": 24,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalPayload",
+     "kind": "type",
+     "line": 29,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalEndpointSchema",
+     "kind": "const",
+     "line": 31,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalEndpoint",
+     "kind": "type",
+     "line": 32,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalPortSchema",
+     "kind": "const",
+     "line": 34,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalPort",
+     "kind": "type",
+     "line": 39,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalRouteSchema",
+     "kind": "const",
+     "line": 41,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalRoute",
+     "kind": "type",
+     "line": 53,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalBindingSchema",
+     "kind": "const",
+     "line": 55,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalBinding",
+     "kind": "type",
+     "line": 62,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalDefinitionSchema",
+     "kind": "const",
+     "line": 64,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalDefinition",
+     "kind": "type",
+     "line": 72,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalRejected",
+     "kind": "error",
+     "line": 74,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalGeometry",
+     "kind": "type",
+     "line": 97,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CompiledRoute",
+     "kind": "type",
+     "line": 103,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CompiledSignals",
+     "kind": "type",
+     "line": 109,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "compileSignals",
+     "kind": "function",
+     "line": 144,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/vein.ts",
+       "line": 86
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "SignalDelivery",
+     "kind": "type",
+     "line": 220,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/vein.ts",
+       "line": 87
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "SignalFlight",
+     "kind": "type",
+     "line": 231,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalState",
+     "kind": "type",
+     "line": 241,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SignalWorldRead",
+     "kind": "type",
+     "line": 247,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "openSignalNetwork",
+     "kind": "function",
+     "line": 256,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/vein.ts",
+       "line": 86
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "SignalNetwork",
+     "kind": "type",
+     "line": 429,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "signalPoint",
+     "kind": "function",
+     "line": 444,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/vein.ts",
+       "line": 91
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "signalPorts",
+     "kind": "function",
+     "line": 462,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "simulation",
+   "demo": false,
+   "exports": [
+    {
+     "name": "SimulationDefinitionSchema",
+     "kind": "const",
+     "line": 18,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SimulationDefinition",
+     "kind": "type",
+     "line": 24,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SimulationConfigSchema",
+     "kind": "const",
+     "line": 26,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SimulationConfig",
+     "kind": "type",
+     "line": 29,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SimulationRejected",
+     "kind": "error",
+     "line": 31,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SimulationProgram",
+     "kind": "type",
+     "line": 49,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SimulationInit",
+     "kind": "type",
+     "line": 57,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CompiledSimulation",
+     "kind": "type",
+     "line": 64,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SimulationSnapshot",
+     "kind": "type",
+     "line": 70,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SimulationBinding",
+     "kind": "type",
+     "line": 79,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SimulationPhase",
+     "kind": "type",
+     "line": 86,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "compileSimulation",
+     "kind": "function",
+     "line": 93,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "startSimulationSession",
+     "kind": "function",
+     "line": 106,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SimulationSession",
+     "kind": "type",
+     "line": 251,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "span-fixture",
+   "demo": true,
+   "exports": [
+    {
+     "name": "SPAN_ID",
+     "kind": "const",
+     "line": 18,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "spanSockets",
+     "kind": "const",
+     "line": 19,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "spanDocument",
+     "kind": "function",
+     "line": 28,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "setSpanEnd",
+     "kind": "const",
+     "line": 56,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "extendSpan",
+     "kind": "const",
+     "line": 61,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "spanGrant",
+     "kind": "const",
+     "line": 70,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "spanCommand",
+     "kind": "const",
+     "line": 72,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SPAN_REFERENCE",
+     "kind": "const",
+     "line": 83,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SPAN_CLAMP",
+     "kind": "const",
+     "line": 84,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "spanLive",
+     "kind": "const",
+     "line": 85,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "linkSpan",
+     "kind": "function",
+     "line": 90,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "adjustSpanRun",
+     "kind": "function",
+     "line": 147,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "clampSpan",
+     "kind": "function",
+     "line": 178,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "spatial-affine",
+   "demo": false,
+   "exports": [
+    {
+     "name": "PointSchema",
+     "kind": "const",
+     "line": 3,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Point",
+     "kind": "type",
+     "line": 4,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AffineSchema",
+     "kind": "const",
+     "line": 5,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Affine",
+     "kind": "type",
+     "line": 13,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "LocalTransform",
+     "kind": "type",
+     "line": 14,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "zero",
+     "kind": "const",
+     "line": 23,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "identityAffine",
+     "kind": "const",
+     "line": 24,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "localAffine",
+     "kind": "function",
+     "line": 26,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "appendAffine",
+     "kind": "function",
+     "line": 51,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "applyAffine",
+     "kind": "function",
+     "line": 62,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "invertAffine",
+     "kind": "function",
+     "line": 69,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "transformAt",
+     "kind": "function",
+     "line": 97,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 4
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 16
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 25
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 26
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 38
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "sameAffine",
+     "kind": "function",
+     "line": 102,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "affineWithMetadata",
+     "kind": "function",
+     "line": 118,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "decomposeAffine",
+     "kind": "function",
+     "line": 162,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "spatial-focus",
+   "demo": false,
+   "exports": [
+    {
+     "name": "SpatialTarget",
+     "kind": "type",
+     "line": 10,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "TargetBounds",
+     "kind": "type",
+     "line": 12,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "FocusRejected",
+     "kind": "error",
+     "line": 14,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "focusSpatialTarget",
+     "kind": "function",
+     "line": 20,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "spatial-html",
+   "demo": false,
+   "exports": [
+    {
+     "name": "SpatialHtmlScale",
+     "kind": "type",
+     "line": 4,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SpatialHtmlItem",
+     "kind": "type",
+     "line": 6,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SpatialHtmlFrame",
+     "kind": "type",
+     "line": 18,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SpatialHtmlView",
+     "kind": "type",
+     "line": 24,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "mountSpatialHtml",
+     "kind": "function",
+     "line": 40,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "spatial-tool",
+   "demo": false,
+   "exports": [
+    {
+     "name": "SnapRules",
+     "kind": "type",
+     "line": 42,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "defineSnapRules",
+     "kind": "function",
+     "line": 45,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "chooseSnap",
+     "kind": "function",
+     "line": 61,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ProjectedGrab",
+     "kind": "type",
+     "line": 82,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "openProjectedEdit",
+     "kind": "function",
+     "line": 161,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "openSpatialTool",
+     "kind": "function",
+     "line": 193,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CollectiveHandle",
+     "kind": "type",
+     "line": 221,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CollectiveCapability",
+     "kind": "type",
+     "line": 227,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "openCollectiveTool",
+     "kind": "function",
+     "line": 234,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/bind.ts",
+       "line": 36
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "bindCollectiveGesture",
+     "kind": "function",
+     "line": 324,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "spatial-world",
+   "demo": false,
+   "exports": [
+    {
+     "name": "AuthoredCaptureRejected",
+     "kind": "error",
+     "line": 33,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AuthoredPose",
+     "kind": "type",
+     "line": 37,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AuthoredNode",
+     "kind": "type",
+     "line": 45,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AuthoredAnchor",
+     "kind": "type",
+     "line": 52,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AuthoredAxis",
+     "kind": "type",
+     "line": 53,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AuthoredSpacing",
+     "kind": "type",
+     "line": 56,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AuthoredEdge",
+     "kind": "type",
+     "line": 59,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AuthoredPath",
+     "kind": "type",
+     "line": 68,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AuthoredCapture",
+     "kind": "type",
+     "line": 75,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CompositionRejected",
+     "kind": "error",
+     "line": 82,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SpatialWorld",
+     "kind": "class",
+     "line": 111,
+     "members": [
+      {
+       "name": "mount",
+       "used": true
+      },
+      {
+       "name": "remove",
+       "used": true
+      },
+      {
+       "name": "registerBoundary",
+       "used": false
+      },
+      {
+       "name": "group",
+       "used": false
+      },
+      {
+       "name": "reparent",
+       "used": false
+      },
+      {
+       "name": "extract",
+       "used": false
+      },
+      {
+       "name": "separate",
+       "used": false
+      },
+      {
+       "name": "attach",
+       "used": true
+      },
+      {
+       "name": "alignOnce",
+       "used": false
+      },
+      {
+       "name": "linkAlignment",
+       "used": false
+      },
+      {
+       "name": "snapshotEdges",
+       "used": false
+      },
+      {
+       "name": "restoreEdges",
+       "used": false
+      },
+      {
+       "name": "checkGroup",
+       "used": false
+      },
+      {
+       "name": "arrange",
+       "used": false
+      },
+      {
+       "name": "distributeOnce",
+       "used": false
+      },
+      {
+       "name": "linkDistribution",
+       "used": false
+      },
+      {
+       "name": "transform",
+       "used": false
+      },
+      {
+       "name": "point",
+       "used": true
+      },
+      {
+       "name": "junction",
+       "used": false
+      },
+      {
+       "name": "path",
+       "used": true
+      },
+      {
+       "name": "pathAnchor",
+       "used": false
+      },
+      {
+       "name": "pathControl",
+       "used": false
+      },
+      {
+       "name": "pathGeometry",
+       "used": false
+      },
+      {
+       "name": "captureAuthored",
+       "used": false
+      },
+      {
+       "name": "measurePath",
+       "used": false
+      },
+      {
+       "name": "editPaths",
+       "used": false
+      },
+      {
+       "name": "begin",
+       "used": false
+      },
+      {
+       "name": "bindGrab",
+       "used": false
+      },
+      {
+       "name": "hit",
+       "used": true
+      },
+      {
+       "name": "anchor",
+       "used": false
+      },
+      {
+       "name": "bindProjectedGrab",
+       "used": false
+      },
+      {
+       "name": "beginGrab",
+       "used": false
+      },
+      {
+       "name": "editGrab",
+       "used": false
+      }
+     ],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "surface",
+   "demo": false,
+   "exports": [
+    {
+     "name": "Treatment",
+     "kind": "type",
+     "line": 3,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "paintSurface",
+     "kind": "function",
+     "line": 6,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "surface",
+     "kind": "function",
+     "line": 17,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "texture-assets",
+   "demo": false,
+   "exports": [
+    {
+     "name": "TextureUnavailable",
+     "kind": "error",
+     "line": 4,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "makeTextureAssets",
+     "kind": "const",
+     "line": 56,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "TextureAssets",
+     "kind": "type",
+     "line": 66,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "image",
+     "kind": "const",
+     "line": 68,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "pattern",
+     "kind": "const",
+     "line": 72,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "translation-equations",
+   "demo": false,
+   "exports": [
+    {
+     "name": "TranslationRow",
+     "kind": "type",
+     "line": 1,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "TranslationBasisCache",
+     "kind": "type",
+     "line": 4,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "translationEquations",
+     "kind": "function",
+     "line": 26,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "world-construction",
+   "demo": false,
+   "exports": [
+    {
+     "name": "AuthoringEditSchema",
+     "kind": "const",
+     "line": 96,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AuthoringEdit",
+     "kind": "type",
+     "line": 137,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "OrdinaryEdit",
+     "kind": "type",
+     "line": 138,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ConstructionEdit",
+     "kind": "type",
+     "line": 139,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 5
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 34
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "Construction",
+     "kind": "type",
+     "line": 143,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "EditFootprint",
+     "kind": "type",
+     "line": 151,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AllocationFloors",
+     "kind": "type",
+     "line": 165,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "constructionPoint",
+     "kind": "const",
+     "line": 1552,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/spine.ts",
+       "line": 44
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "stageConstruction",
+     "kind": "function",
+     "line": 1557,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "world-document-controls",
+   "demo": true,
+   "exports": [
+    {
+     "name": "worldDocumentControls",
+     "kind": "function",
+     "line": 9,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "world-document",
+   "demo": false,
+   "exports": [
+    {
+     "name": "WORLD_DOCUMENT_VERSION",
+     "kind": "const",
+     "line": 25,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldEntranceSchema",
+     "kind": "const",
+     "line": 27,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldDocumentSchema",
+     "kind": "const",
+     "line": 38,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldDocument",
+     "kind": "type",
+     "line": 55,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 5
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 22
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "WorldSource",
+     "kind": "type",
+     "line": 56,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldNode",
+     "kind": "type",
+     "line": 57,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldPath",
+     "kind": "type",
+     "line": 58,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldEntrance",
+     "kind": "type",
+     "line": 59,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "StructuralBlocker",
+     "kind": "type",
+     "line": 79,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldRejected",
+     "kind": "class",
+     "line": 93,
+     "members": [
+      {
+       "name": "world",
+       "used": true
+      },
+      {
+       "name": "reason",
+       "used": true
+      },
+      {
+       "name": "detail",
+       "used": false
+      },
+      {
+       "name": "issues",
+       "used": false
+      },
+      {
+       "name": "relationship",
+       "used": false
+      },
+      {
+       "name": "reusable",
+       "used": false
+      },
+      {
+       "name": "blockers",
+       "used": false
+      },
+      {
+       "name": "denied",
+       "used": false
+      },
+      {
+       "name": "dependency",
+       "used": false
+      },
+      {
+       "name": "semanticIssues",
+       "used": false
+      },
+      {
+       "name": "participant",
+       "used": false
+      }
+     ],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 3
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 36
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 38
+      },
+      {
+       "file": "src/models/bind.ts",
+       "line": 37
+      },
+      {
+       "file": "src/models/bind.ts",
+       "line": 47
+      },
+      {
+       "file": "src/models/progress.ts",
+       "line": 18
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 52
+      },
+      {
+       "file": "src/models/vein.ts",
+       "line": 52
+      }
+     ],
+     "status": "partly"
+    },
+    {
+     "name": "writeWorld",
+     "kind": "const",
+     "line": 113,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/progress.ts",
+       "line": 21
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "decodeWorld",
+     "kind": "function",
+     "line": 115,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "readWorld",
+     "kind": "function",
+     "line": 133,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/progress.ts",
+       "line": 17
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "emptyWorld",
+     "kind": "function",
+     "line": 141,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/bind.ts",
+       "line": 30
+      },
+      {
+       "file": "src/models/breath.ts",
+       "line": 29
+      },
+      {
+       "file": "src/models/lair.ts",
+       "line": 21
+      },
+      {
+       "file": "src/models/progress.ts",
+       "line": 12
+      },
+      {
+       "file": "src/models/spine.ts",
+       "line": 22
+      },
+      {
+       "file": "src/models/unleash.ts",
+       "line": 37
+      },
+      {
+       "file": "src/models/vein.ts",
+       "line": 29
+      }
+     ],
+     "status": "used"
+    }
+   ]
+  },
+  {
+   "module": "world-execution",
+   "demo": false,
+   "exports": [
+    {
+     "name": "WorldSnapshot",
+     "kind": "type",
+     "line": 33,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldReader",
+     "kind": "type",
+     "line": 60,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldMutation",
+     "kind": "interface",
+     "line": 63,
+     "members": [
+      {
+       "name": "prepare",
+       "used": true
+      },
+      {
+       "name": "prepareRestore",
+       "used": false
+      },
+      {
+       "name": "commit",
+       "used": true
+      },
+      {
+       "name": "discard",
+       "used": false
+      }
+     ],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldChange",
+     "kind": "type",
+     "line": 73,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldExecutionOptions",
+     "kind": "type",
+     "line": 77,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldReadRevision",
+     "kind": "type",
+     "line": 81,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "PreparedWorlds",
+     "kind": "type",
+     "line": 84,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldCheckpoint",
+     "kind": "type",
+     "line": 98,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "checkpoint",
+     "kind": "const",
+     "line": 109,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 3
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 80
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 102
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "WorldExecution",
+     "kind": "class",
+     "line": 178,
+     "members": [
+      {
+       "name": "reader",
+       "used": false
+      },
+      {
+       "name": "open",
+       "used": true
+      },
+      {
+       "name": "read",
+       "used": true
+      },
+      {
+       "name": "observe",
+       "used": false
+      },
+      {
+       "name": "export",
+       "used": true
+      },
+      {
+       "name": "prepare",
+       "used": true
+      },
+      {
+       "name": "prepareRestore",
+       "used": false
+      },
+      {
+       "name": "commit",
+       "used": true
+      },
+      {
+       "name": "discard",
+       "used": false
+      }
+     ],
+     "uses": [
+      {
+       "file": "src/models/base.ts",
+       "line": 3
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 20
+      },
+      {
+       "file": "src/models/base.ts",
+       "line": 23
+      }
+     ],
+     "status": "partly"
+    },
+    {
+     "name": "ScheduledEdit",
+     "kind": "type",
+     "line": 709,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "runScheduled",
+     "kind": "function",
+     "line": 716,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "world-navigation",
+   "demo": false,
+   "exports": [
+    {
+     "name": "ENTRY_COVERAGE",
+     "kind": "const",
+     "line": 15,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/levels/lair.ts",
+       "line": 174
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "WorldView",
+     "kind": "type",
+     "line": 21,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldTickPolicy",
+     "kind": "type",
+     "line": 27,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldScene",
+     "kind": "type",
+     "line": 30,
+     "members": [],
+     "uses": [
+      {
+       "file": "src/levels/lair.ts",
+       "line": 38
+      },
+      {
+       "file": "src/levels/lair.ts",
+       "line": 61
+      }
+     ],
+     "status": "used"
+    },
+    {
+     "name": "Entrance",
+     "kind": "type",
+     "line": 38,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "EntranceInput",
+     "kind": "type",
+     "line": 52,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "EntranceRejection",
+     "kind": "type",
+     "line": 54,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "EntranceRejected",
+     "kind": "error",
+     "line": 66,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "nativeAnchor",
+     "kind": "function",
+     "line": 104,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldNavigation",
+     "kind": "class",
+     "line": 161,
+     "members": [
+      {
+       "name": "observations",
+       "used": true
+      },
+      {
+       "name": "activeWorld",
+       "used": false
+      },
+      {
+       "name": "transitioning",
+       "used": true
+      },
+      {
+       "name": "authorize",
+       "used": false
+      },
+      {
+       "name": "focus",
+       "used": false
+      },
+      {
+       "name": "entranceIds",
+       "used": false
+      },
+      {
+       "name": "worldRoots",
+       "used": false
+      },
+      {
+       "name": "hasEntrance",
+       "used": false
+      },
+      {
+       "name": "entrancePoint",
+       "used": false
+      },
+      {
+       "name": "rootOf",
+       "used": false
+      },
+      {
+       "name": "checkEntrance",
+       "used": false
+      },
+      {
+       "name": "admitEntrance",
+       "used": true
+      },
+      {
+       "name": "canRemoveEntrance",
+       "used": false
+      },
+      {
+       "name": "removeEntrance",
+       "used": false
+      },
+      {
+       "name": "snapshot",
+       "used": true
+      },
+      {
+       "name": "zoom",
+       "used": true
+      },
+      {
+       "name": "tap",
+       "used": true
+      },
+      {
+       "name": "tick",
+       "used": true
+      },
+      {
+       "name": "dispose",
+       "used": true
+      }
+     ],
+     "uses": [
+      {
+       "file": "src/levels/lair.ts",
+       "line": 95
+      }
+     ],
+     "status": "partly"
+    }
+   ]
+  },
+  {
+   "module": "world",
+   "demo": false,
+   "exports": [
+    {
+     "name": "ViewInput",
+     "kind": "type",
+     "line": 32,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldUnavailable",
+     "kind": "error",
+     "line": 33,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CameraPort",
+     "kind": "interface",
+     "line": 38,
+     "members": [
+      {
+       "name": "read",
+       "used": true
+      },
+      {
+       "name": "write",
+       "used": false
+      },
+      {
+       "name": "viewport",
+       "used": false
+      },
+      {
+       "name": "zoomRange",
+       "used": true
+      }
+     ],
+     "uses": [
+      {
+       "file": "src/levels/lair.ts",
+       "line": 27
+      }
+     ],
+     "status": "partly"
+    },
+    {
+     "name": "LiveWorld",
+     "kind": "interface",
+     "line": 46,
+     "members": [
+      {
+       "name": "space",
+       "used": false
+      },
+      {
+       "name": "camera",
+       "used": false
+      },
+      {
+       "name": "zoom",
+       "used": true
+      },
+      {
+       "name": "replaceFeedback",
+       "used": false
+      },
+      {
+       "name": "onZoom",
+       "used": false
+      },
+      {
+       "name": "panning",
+       "used": false
+      },
+      {
+       "name": "onTap",
+       "used": false
+      },
+      {
+       "name": "onFrame",
+       "used": false
+      },
+      {
+       "name": "addOverlay",
+       "used": false
+      },
+      {
+       "name": "suspendInput",
+       "used": false
+      }
+     ],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldPort",
+     "kind": "type",
+     "line": 92,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldHost",
+     "kind": "class",
+     "line": 99,
+     "members": [
+      {
+       "name": "start",
+       "used": true
+      },
+      {
+       "name": "live",
+       "used": false
+      },
+      {
+       "name": "lease",
+       "used": false
+      },
+      {
+       "name": "job",
+       "used": false
+      },
+      {
+       "name": "failure",
+       "used": false
+      },
+      {
+       "name": "stopRequested",
+       "used": false
+      }
+     ],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "worldMachine",
+     "kind": "const",
+     "line": 195,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldActor",
+     "kind": "type",
+     "line": 354,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "startWorld",
+     "kind": "const",
+     "line": 355,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "startLiveWorld",
+     "kind": "const",
+     "line": 371,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "editWorld",
+     "kind": "const",
+     "line": 388,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "requestEdit",
+     "kind": "const",
+     "line": 411,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "stopWorld",
+     "kind": "const",
+     "line": 424,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  }
+ ]
+}
