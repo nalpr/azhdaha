@@ -190,7 +190,7 @@ export const unleash: Level = {
       chains.clear();
       M.anchors.forEach((a, i) => {
         chains.circle(a.x, a.y, 9).fill(mix(ember, void_, 0.4)).stroke({ width: 2, color: ember });
-        if (roaring && snapped.has(`chain-${i}`)) return;
+        if (roaring && (snapped.has(`chain-${i}`) || roaring.facts().breaks > i)) return;
         link(chains, a, p.body, M.linked(t) ? violet : blood, 2.4);
       });
     });
