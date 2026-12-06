@@ -1,6 +1,6 @@
 import { Container, Graphics } from "pixi.js";
 import { unlock, sfx } from "./kit/audio";
-import { celebrate, ghost } from "./kit/coach";
+import { celebrate, coachLog, ghost } from "./kit/coach";
 import { glass, glow, icon, poly, skull, tube } from "./kit/draw";
 import { Stage, type P } from "./kit/stage";
 import { award, KEY_NAME, loadScales, saveScales, wonLevels, freshScales } from "./models/progress";
@@ -169,7 +169,7 @@ else home();
 
 Object.assign(window, {
   __azhdaha: {
-    state: () => ({ ...state, scales: wonLevels(progress) }),
+    state: () => ({ ...state, scales: wonLevels(progress), ghosts: coachLog.length, lastGhost: coachLog.at(-1) }),
     facts: () => factsOf(),
     point: (name: string) => { const f = points[name]; if (!f) return undefined; const p = f(); return stage.toScreen(p.x, p.y); },
     names: () => Object.keys(points),

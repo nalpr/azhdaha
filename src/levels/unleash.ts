@@ -13,6 +13,8 @@ import type { Level } from "./types";
  * detach, then the heart's behavior timeline drives impulses into a physical trial whose chains
  * are breakable distance joints. Win = engine facts: 3 breaks + the sky sensor.
  */
+/** Advice that survives the reset after a failed roar (the drake can't be re-linked once detached). */
+let hint: "wings" | undefined;
 export const unleash: Level = {
   id: "unleash",
   hue: "magenta",
@@ -43,7 +45,7 @@ export const unleash: Level = {
     L.addChild(minus, plus);
     let roaring: ReturnType<typeof M.roar> | undefined;
     let acc = 0, steps = 0, playing = false, clock = 0;
-    let lifted = 0;
+    let lifted = 0, mounted = true;
     const snapped = new Set<string>();
     const doc = () => t.read().document.nodes;
     const pos = (): { body: P; wings: P[] } => {
@@ -148,8 +150,10 @@ export const unleash: Level = {
       if (M.won(f)) { celebrate(stage); ctx.win(f); return; }
       roaring = undefined;
       paintWings();
-      const n = M.wings(t).length;
-      advise("wings", n < 3 ? plus.position : minus.position);
+      advise("wings", M.wings(t).length < 3 ? plus.position : minus.position);
+      // a detached drake can't grow wings: a fresh one is chained up, with the fix shown
+      hint = "wings";
+      setTimeout(() => { if (mounted) ctx.restart(); }, 1600);
     };
     stage.tick((dt) => {
       clock += dt / 1000;
@@ -178,8 +182,9 @@ export const unleash: Level = {
         link(chains, a, p.body, M.linked(t) ? violet : blood, 2.4);
       });
     });
-    ghost(stage, { kind: "tap", at: { x: 330, y: 625 } });
+    if (hint === "wings") { feel(stage, { x: 200, y: 600 }, "sad"); ghost(stage, { kind: "tap", at: { x: 330, y: 625 } }, { loops: 4 }); hint = undefined; }
+    else ghost(stage, { kind: "tap", at: { x: 330, y: 625 } });
     ctx.expose({ minus: () => minus.position, plus: () => plus.position, lock: () => lock.position, body: () => pos().body }, () => ({ linked: M.linked(t), wings: M.wings(t).length, roar: roaring?.facts() }));
-    return () => roaring?.stop();
+    return () => { mounted = false; roaring?.stop(); };
   },
 };

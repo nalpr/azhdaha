@@ -10,7 +10,10 @@ export type Ghost = { kind: "drag"; from: P; to: P } | { kind: "tap"; at: P } | 
  * data until the player touches. Advice = a feeling on the thing that suffered + the ghost
  * showing the fix.
  */
+/** How many ghost gestures have been shown (read by the scripted proof). */
+export const coachLog: Ghost["kind"][] = [];
 export function ghost(stage: Stage, g: Ghost, opts: { untilTouch?: boolean; loops?: number } = {}) {
+  coachLog.push(g.kind);
   const root = new Container();
   stage.fx.addChild(root);
   const tip = () => {
