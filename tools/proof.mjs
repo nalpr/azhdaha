@@ -49,10 +49,10 @@ async function session(tag, viewport, touch) {
   const ended = (s) => s.phase === "won" || s.phase === "lost";
   const shot = (name) => p.screenshot({ path: `${out}/${tag}-${name}.png` });
   const noWords = async (where) => { const t = await p.evaluate(() => document.body.innerText.replace(/\s+/g, "")); check(t.length === 0, `${tag} ${where}: no words on screen`, t); };
-  async function begin(i, name) {
+  async function begin(i, name, wait = 1100) {
     const g0 = (await S()).ghosts;
     if ((await S()).phase === "won") await act(); else await G("open", i);
-    await w(1100);
+    await w(wait);
     const s = await S();
     check(s.level === i && s.ghosts > g0, `${tag} ${name}: ghost tutorial shown`, s);
     await shot(`${i + 1}-${name}-tutorial`);
@@ -67,7 +67,7 @@ async function session(tag, viewport, touch) {
     await w(900); await shot(`${s.level + 1}-${name}-win`);
   }
 
-  await p.goto("http://localhost:8833/");
+  await p.goto("http://localhost:8833/" + (process.env.FROM ? "?level=" + process.env.FROM : ""));
   await w(1800);
   await G("reset"); await G("home"); await w(500);
   await shot("0-home");
@@ -102,8 +102,7 @@ async function session(tag, viewport, touch) {
   await won("bind", s, (f) => f.bound === 7, "7 stars inside the sigil (semantic within)");
 
   // ── 3 HEART: behavior timeline
-  await begin(2, "heart");
-  await until(() => false, 2600); // the dragon's call plays first
+  await begin(2, "heart", 3600); // the dragon's call plays first, then the ghost
   g = (await S()).ghosts;
   await tap(await pt("c0-0"));
   await act();

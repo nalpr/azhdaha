@@ -46,7 +46,7 @@ export const vein: Level = {
     let burn = M.burns(t);
     const ctrl = () => { const c = M.controls(t); if (live) c[live.which] = live.p; return c; };
     let clock = 0;
-    let spark: { net?: ReturnType<typeof M.spark>; path?: P[]; until?: number; t0: number } | undefined;
+    let spark: { net?: ReturnType<typeof M.spark>; path?: P[]; until?: number; t0: number; start: number } | undefined;
     stage.tick((dt) => {
       clock += dt / 1000;
       fw.clear();
@@ -72,11 +72,12 @@ export const vein: Level = {
       burnMark.visible = !live && !!burn;
       if (burn) { burnMark.position.set(burn.at.x, burn.at.y); burnMark.scale.set(1 + 0.15 * Math.sin(clock * 8)); }
       heart.scale.set(1 + 0.06 * Math.sin(clock * 6));
-      if (spark) runSpark(dt);
+      if (spark) try { runSpark(dt); } catch (e) { console.error("spark", e); spark = undefined; }
     });
     function runSpark(dt: number) {
       const s = spark!;
-      s.t0 += dt;
+      void dt;
+      s.t0 = performance.now() - s.start; // the signal travels on the wall clock
       if (s.net) {
         const d = s.net.advance(s.t0);
         const p = s.net.at(s.t0);
@@ -130,12 +131,12 @@ export const vein: Level = {
         burn = M.burns(t);
         if (burn) {
           const c = M.controls(t);
-          spark = { path: M.sample(c.first, c.second, 40), until: burn.segment, t0: 0 };
-        } else spark = { net: M.spark(t), t0: 0 };
+          spark = { path: M.sample(c.first, c.second, 40), until: burn.segment, t0: 0, start: performance.now() };
+        } else spark = { net: M.spark(t), t0: 0, start: performance.now() };
         sfx.whoosh();
       },
     });
     ghost(stage, { kind: "drag", from: M.controls(t).first, to: { x: 360, y: M.controls(t).first.y } });
-    ctx.expose({ first: () => ctrl().first, second: () => ctrl().second }, () => ({ burn: M.burns(t), controls: M.controls(t) }));
+    ctx.expose({ first: () => ctrl().first, second: () => ctrl().second }, () => ({ burn: M.burns(t), controls: M.controls(t), spark: spark ? { t0: spark.t0, net: !!spark.net, path: !!spark.path } : null }));
   },
 };

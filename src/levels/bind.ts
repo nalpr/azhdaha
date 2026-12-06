@@ -114,10 +114,8 @@ export const bind: Level = {
       const pv = tl.preview(intent);
       if ("refused" in pv) { sfx.refuse(); feel(stage, centroid(), "no"); return; }
       if (pv.confirm() instanceof Error) { sfx.refuse(); return; }
-      busy = true;
       sfx.whoosh();
-      await animate(from);
-      busy = false;
+      void animate(from); // the engine already committed; the tween is only the eye's catch-up
       after(intent.kind, before);
     }
     // drag anywhere = move all (live preview ticket while the finger moves, confirm on release)

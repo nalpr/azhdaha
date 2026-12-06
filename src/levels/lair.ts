@@ -108,6 +108,8 @@ export const lair: Level = {
     let entryLens: Lens | undefined;
     const zoomAt = (ratio: number, at: P) => {
       if (nav.transitioning) return;
+      // inside a chamber there is nothing deeper to approach: only stepping back moves the Lens
+      if (ratio > 1 && nav.snapshot().visits.length > 0) return;
       const before = { ...lens };
       const world = unprojectLens(lens, viewport, at);
       const zoom = Math.max(camera.zoomRange.min, Math.min(camera.zoomRange.max, lens.zoom * ratio));
@@ -159,6 +161,8 @@ export const lair: Level = {
           // exact Return: the camera is back on the very Lens we entered from
           exact.push(lens.x === entryLens.x && lens.y === entryLens.y && lens.zoom === entryLens.zoom);
           sfx.back();
+          // the engine restored the exact entry Lens (checked above); then we drift home to the whole shrine
+          setTimeout(() => { if (!nav.transitioning && nav.snapshot().visits.length === 0) focusTo({ ...HOME }); }, 350);
           if (M.hatched(t).length === M.EGGS) {
             const f = facts();
             if (!won) { won = true; focusTo({ ...HOME }); ctx.win(f); }

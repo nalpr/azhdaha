@@ -129,6 +129,8 @@ export class Stage {
   }
   private down(e: PointerEvent) {
     this.firstTouch.splice(0).forEach((f) => f());
+    // a primary pointer starts a fresh gesture: forget any finger whose lift we never saw
+    if (e.isPrimary) { this.fingers.clear(); this.spread = 0; }
     this.fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (this.fingers.size === 2 && this.pinch) {
       // a second finger turns any drag into a pinch
