@@ -3038,11 +3038,11 @@
       },
       {
        "file": "src/levels/lair.ts",
-       "line": 140
+       "line": 142
       },
       {
        "file": "src/levels/lair.ts",
-       "line": 141
+       "line": 143
       }
      ],
      "status": "used"
@@ -3127,7 +3127,7 @@
      "uses": [
       {
        "file": "src/levels/lair.ts",
-       "line": 130
+       "line": 132
       }
      ],
      "status": "used"
@@ -3140,15 +3140,15 @@
      "uses": [
       {
        "file": "src/levels/lair.ts",
-       "line": 173
+       "line": 177
       },
       {
        "file": "src/levels/lair.ts",
-       "line": 189
+       "line": 193
       },
       {
        "file": "src/levels/lair.ts",
-       "line": 190
+       "line": 194
       }
      ],
      "status": "used"
@@ -3161,7 +3161,7 @@
      "uses": [
       {
        "file": "src/levels/lair.ts",
-       "line": 112
+       "line": 114
       }
      ],
      "status": "used"
@@ -8742,7 +8742,7 @@
      "uses": [
       {
        "file": "src/levels/lair.ts",
-       "line": 174
+       "line": 178
       }
      ],
      "status": "used"

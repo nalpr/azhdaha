@@ -180,7 +180,7 @@ async function session(tag, viewport, touch) {
   check((await F()).linked === false, `${tag} unleash: detached`, await F());
   g = (await S()).ghosts;
   await act();
-  s = await until(ended, 16000);
+  s = await until(ended, 40000);
   await advice("unleash-weak", s, "wings", g);
   check(s.facts.breaks < 3 || !s.facts.flew, `${tag} unleash: 2 wings — the chains hold`, s.facts);
   await until((x) => x.phase === "play", 4000); await w(600);
@@ -189,7 +189,7 @@ async function session(tag, viewport, touch) {
   await tap(await pt("lock"), 400);
   await act();
   await w(2600); await shot("7-unleash-roar");
-  s = await until(ended, 16000);
+  s = await until(ended, 40000);
   await won("unleash", s, (f) => f.breaks === 3 && f.flew, "3 chains broke, sky sensor reached");
 
   // ── progress is a World document

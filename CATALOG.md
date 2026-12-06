@@ -409,9 +409,9 @@ Legend: ● used · ◐ partly (some public members unused — listed) · ○ un
 - ○ `LensPanPolicy` (type, vendor/final-beast/src/lens.ts:31)
 - ○ `panDirection` (function, vendor/final-beast/src/lens.ts:34)
 - ○ `panLens` (function, vendor/final-beast/src/lens.ts:47)
-- ● `fitLens` (function, vendor/final-beast/src/lens.ts:56) — src/levels/lair.ts:130
-- ● `projectLens` (function, vendor/final-beast/src/lens.ts:83) — src/levels/lair.ts:173, src/levels/lair.ts:189, src/levels/lair.ts:190
-- ● `unprojectLens` (function, vendor/final-beast/src/lens.ts:90) — src/levels/lair.ts:112
+- ● `fitLens` (function, vendor/final-beast/src/lens.ts:56) — src/levels/lair.ts:132
+- ● `projectLens` (function, vendor/final-beast/src/lens.ts:83) — src/levels/lair.ts:177, src/levels/lair.ts:193, src/levels/lair.ts:194
+- ● `unprojectLens` (function, vendor/final-beast/src/lens.ts:90) — src/levels/lair.ts:114
 - ○ `lensAt` (function, vendor/final-beast/src/lens.ts:105)
 
 ## motion-blocking
@@ -1120,7 +1120,7 @@ Legend: ● used · ◐ partly (some public members unused — listed) · ○ un
 
 ## world-navigation
 
-- ● `ENTRY_COVERAGE` (const, vendor/final-beast/src/world-navigation.ts:15) — src/levels/lair.ts:174
+- ● `ENTRY_COVERAGE` (const, vendor/final-beast/src/world-navigation.ts:15) — src/levels/lair.ts:178
 - ○ `WorldView` (type, vendor/final-beast/src/world-navigation.ts:21)
 - ○ `WorldTickPolicy` (type, vendor/final-beast/src/world-navigation.ts:27)
 - ● `WorldScene` (type, vendor/final-beast/src/world-navigation.ts:30) — src/levels/lair.ts:38, src/levels/lair.ts:61

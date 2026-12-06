@@ -45,7 +45,10 @@ export const unleash: Level = {
     L.addChild(minus, plus);
     let roaring: ReturnType<typeof M.roar> | undefined;
     let acc = 0, steps = 0, playing = false, clock = 0;
-    let lifted = 0, mounted = true, done = false;
+    let lifted = 0, mounted = true, done = false, heard = 0;
+    const beats: number[] = [];
+    let lastNow = 0;
+    const BEAT_STEPS = Math.round(H.STEP_MS / (1000 / 60));
     const snapped = new Set<string>();
     const doc = () => t.read().document.nodes;
     const pos = (): { body: P; wings: P[] } => {
@@ -140,7 +143,8 @@ export const unleash: Level = {
         snapped.clear();
         roaring = live;
         acc = 0; steps = 0; playing = true;
-        H.play("roar", H.CALL, (b) => { live.beat(); H.FREQ[b.rune] && sfx.whoosh(); }).then(() => { playing = false; });
+        beats.length = 0; heard = 0; lastNow = 0;
+        H.play("roar", H.CALL, (b) => { heard++; beats.push(b.beat * BEAT_STEPS); sfx.whoosh(); }).then(() => { playing = false; });
       },
     });
     const finish = () => {
@@ -148,9 +152,9 @@ export const unleash: Level = {
       const f = r.facts();
       r.stop();
       if (M.won(f)) { done = true; celebrate(stage); ctx.win(f); return; }
+      advise("wings", M.wings(t).length < 3 ? plus.position : minus.position);
       roaring = undefined;
       paintWings();
-      advise("wings", M.wings(t).length < 3 ? plus.position : minus.position);
       // a detached drake can't grow wings: a fresh one is chained up, with the fix shown
       hint = "wings";
       setTimeout(() => { if (mounted) ctx.restart(); }, 1600);
@@ -161,8 +165,16 @@ export const unleash: Level = {
       for (let i = 0; i < 6; i++) sky.rect(0, 10 + i * 9, 400, 2).fill({ color: magenta, alpha: 0.12 + 0.08 * Math.sin(clock * 3 + i) });
       tube(sky, [{ x: 0, y: M.SKY_Y + 30 }, { x: 400, y: M.SKY_Y + 30 }], magenta, 1.5);
       if (roaring && !done) {
-        acc += Math.min(dt, 120);
-        while (acc >= 1000 / 60 && steps < 420) { roaring.step(); steps++; acc -= 1000 / 60; }
+        const now = performance.now();
+        acc = Math.min(acc + (now - (lastNow || now - dt)), 140);
+        lastNow = now;
+        // simulation time is slaved to the behavior timeline: each fired cue lands on its own beat
+        // step, and the trial waits for the next cue, so slow and fast devices fly the same drake
+        while (acc >= 1000 / 60 && steps < 420) {
+          while (beats.length && beats[0]! <= steps) { beats.shift(); roaring.beat(); }
+          if (playing && heard < H.CALL.length && steps >= heard * BEAT_STEPS) break;
+          roaring.step(); steps++; acc -= 1000 / 60;
+        }
         // judged from engine facts: free and flying wins at once; otherwise after the roar has coasted out
         if (M.won(roaring.facts()) || steps >= 420) { finish(); if (!roaring) return; }
       }
