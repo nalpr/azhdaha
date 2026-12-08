@@ -1,23 +1,15 @@
-# FRICTION: final-beast@a0b996f, as met while building Azhdaha
+# FRICTION: final-beast@3c6cea7 (0.1.0), as met while building Azhdaha
 
-## Gohar's 11 gaps (filed against 75938e1): status at a0b996f
-Fixed: **none**. Over the 34 commits since 75938e1 (170 files, +32k/−12k), the work went into presentation, connection, resources/operations, operational query, autonomy, lens gestures, runtime-phase, behavior lanes and the Naval example.
-- `signal.ts` is unchanged, so a busy route still rejects instead of queueing.
-- Physics still has no joint-cut command (you have to rely on breakUnderForce).
-- `headless.ts` still doesn't re-export physics, signal or `chooseSnap`.
-- There's still no `openPhysicalTrial` helper (we wrote `openTrial`).
-- Semantic queries still have no path ordering.
+## Upgrade a0b996f → 3c6cea7 (33 commits): which gaps closed
+- **Fixed:** "`headless.ts` omits physics/signal/collision". The new `runtime` entry exports collision, motion, physics and signal, so `src/engine-runtime.ts` now imports one entry instead of four modules.
+- **Partly:** lens, world-navigation and `CameraPort` now have a public entry (`browser`), but see 1 below.
+- **Unchanged:** a busy signal route still rejects (no queue) · there's no joint-cut command · there's no `openPhysicalTrial` helper · semantic queries have no path ordering · a sensor `begin` fires at tick 0 for reusable members · `fracture` is polygon-only and runtime-only · `WorldNavigation` entrances still require a text label with a fixed style · zoom takes a sign-only delta · behavior playback is on the wall clock while physics is fixed-step · the reusable `grant` / instance-grant errors still give no hint · Areas can't follow nodes · `AudioPlanEntry` still needs a cast for a plain pulse.
 
-## New friction
-1. `headless.ts` also leaves out collision queries, lens, world-navigation, `CameraPort` and the Web Audio device. `src/engine.ts` has to reach into six modules directly.
-2. A reusable edit inside `authoring.stageEdits` must **not** carry `grant`, but a direct `apply` needs it. The schema error doesn't say which.
-3. `parameters`/`detach` on an instance need an **instance grant** (`grant(world, nodes, perms, [instanceId])`). A node grant alone is refused as authority, with no hint.
-4. A sensor `begin` fires spuriously at tick 0 for a body that's a reusable member. We had to confirm "flew" by the body's y position.
-5. `fracture` is polygon-only and runtime-only: fragments never reach the World document.
-6. The `AudioPlanEntry` type demands presentation fields, so a plain note pulse needs a cast.
-7. Areas can't follow nodes. The altar is a fixed region.
-8. `WorldNavigation` entrances **require a text label** and paint it in a fixed monospace amber. The rim colours are fixed too. For a wordless game we pass a no-break space. Labels and rim style should be optional and themable.
-9. `WorldNavigation.zoom` takes a sign-only `delta`. The camera move is the caller's job, so pinch-around-a-point has to be rebuilt from `unprojectLens`.
-10. After entering, the same pinch keeps zooming the chamber. Nothing says "the gesture that entered is spent", so we ignore spread while inside.
-11. Behavior playback runs on the wall clock, while physics runs fixed-step. Coupling them deterministically (cue → step) is left to the app.
-12. A single cubic path couldn't route around three firewalls. Two quadratic segments joined at a fixed gap did. Path authoring gives no way to see how many control points a route needs.
+## New friction (round 2)
+1. **The `browser` entry has no audio-free door.** It re-exports `media-howler` (which needs `howler`, an optional peer) and the Web Audio adapters next to lens and world-navigation. Importing lens from it breaks the typecheck without howler and drags audio code into the bundle, so we import `lens`, `world-navigation`, `world` and `presentation-webaudio` modules directly.
+2. **Motion blocking rejects the step after a clip.** Once a glide is clipped against a wall, the next step (same velocity, pushing into the wall) is rejected as `endpoint-penetration` instead of clipping to zero. HUNT stops the glide at the first obstruction and steps one at a time (`session.step()`), because `advance()` would hit the rejection mid-batch.
+3. **Simulation commit needs a hand-built binding.** A plain `compileSimulation` session has no default way to publish state into a World. You have to write `prepare: (s) => checkpoint(...).replace(doc)` yourself (motion has `motionBinding`, generic simulations don't).
+4. **The resources `transform` semantics are terse.** `conserve` is checked per item across consume/produce, `losses` must be listed even when empty, and the rejection only says `conservation` with a subject, not what was short.
+5. **`gridOccupancy` has no notion of fixed cells.** Walls have to be modelled as occupants, which also makes them count as a component.
+6. **Effect scopes leak into app code.** Simulation and motion sessions are scoped Effects, and a game loop needs `Scope.make` / `Scope.provide` / `Scope.close` boilerplate per session.
+7. **Generated docs are good but not linked from the entry points.** `docs/generated/api.json` lists entries, but nothing says which entry is startup-safe and which pulls nape or howler.
