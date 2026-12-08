@@ -1,7 +1,7 @@
 import { Container, Graphics } from "pixi.js";
 import { sfx } from "../kit/audio";
 import { feel, ghost } from "../kit/coach";
-import { glow, ring, skull, tube, vertebra } from "../kit/draw";
+import { redraw, glow, ring, skull, tube, vertebra } from "../kit/draw";
 import type { P } from "../kit/stage";
 import * as M from "../models/spine";
 import { blood, cyan, ember, mix, violet, void_ } from "../style/palette";
@@ -55,8 +55,8 @@ export const spine: Level = {
       if (t.read().revision !== rev) { rev = t.read().revision; cache = { socket: M.socket(t), tail: M.tailPiece(t), on: M.attached(t), edges: t.read().document.edges }; }
       for (const [id, v] of views) { const p = pose(id); v.position.set(p.x, p.y); }
       // attachment edges, read from the World document
-      links.clear();
-      for (const e of cache.edges) if (e.kind === "attachment") tube(links, [pose(String(e.a.node)), pose(String(e.b.node))], mix(blood, 0xffffff, 0.2), 2);
+      const segs = cache.edges.filter((e) => e.kind === "attachment").map((e) => [pose(String(e.a.node)), pose(String(e.b.node))] as const);
+      redraw(links, segs.map(([a, b]) => `${a.x | 0},${a.y | 0},${b.x | 0},${b.y | 0}`).join(";"), (g) => { for (const [a, b] of segs) tube(g, [a, b], mix(blood, 0xffffff, 0.2), 2); });
       const s = cache.socket;
       const off = drag && drag.family.includes(cache.tail) ? { x: drag.to.x - drag.from.x, y: drag.to.y - drag.from.y } : { x: 0, y: 0 };
       sock.position.set(s.x + off.x, s.y + off.y);

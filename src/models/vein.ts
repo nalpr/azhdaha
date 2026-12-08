@@ -1,4 +1,5 @@
-import { Authoring, WorldRejected, compileColliders, compileSignals, emptyWorld, grant, makePath, nodeId, openNapeCollisionQueries, openSignalNetwork, signalPoint, type PathSpec, type SignalDelivery } from "../engine";
+import { Authoring, WorldRejected, emptyWorld, grant, makePath, nodeId, type PathSpec } from "../engine";
+import { compileColliders, compileSignals, openNapeCollisionQueries, openSignalNetwork, signalPoint, type SignalDelivery } from "../engine-runtime";
 import { Table, must, node } from "./base";
 
 /**

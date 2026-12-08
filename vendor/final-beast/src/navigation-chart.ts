@@ -74,5 +74,5 @@ export function navigationMachine<T>() {
   });
 }
 
-export const createNavigation = <T>() => createActor(navigationMachine<T>()).start();
+export const createNavigation = <T>() => createActor(navigationMachine<T>()).start(); // PURE CHART: no invoked effects; the caller owns it.
 export type NavigationActor<T> = ReturnType<typeof createNavigation<T>>;

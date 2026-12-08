@@ -42,22 +42,46 @@ export const heart: Level = {
     }
     const flash = new Map<string, number>();
     let head = -1;
+    // each cell is built once in its three looks (dark, lit by the call, chosen); paint only flips
+    // visibility and alpha, so a flashing beat costs no allocation
+    type Look = { off: Container; flash: Container; flashGlow: Container; on: Container };
+    const looks: Look[][] = cells.map((row) => row.map((c, r) => {
+      const off = new Container(), flash = new Container(), on = new Container();
+      off.addChild(glass(poly(6, 27, Math.PI / 6), mix(magenta, void_, 0.55), 1.4, 0.5), icon(`rune${r}` as Icon, 22, mix(magenta, void_, 0.4), 1.6));
+      const flashGlow = glow(cyan, 46, 0.5);
+      flash.addChild(flashGlow, glass(poly(6, 27, Math.PI / 6), cyan, 1.4, 0.5), icon(`rune${r}` as Icon, 22, cyan, 1.6));
+      on.addChild(glow(magenta, 46, 0.5), glass(poly(6, 27, Math.PI / 6), magenta, 2.6, 0.85), icon(`rune${r}` as Icon, 22, bone, 2.4));
+      c.addChild(off, flash, on);
+      return { off, flash, flashGlow, on };
+    }));
     function paint() {
       for (let b = 0; b < M.BEATS; b++) for (let r = 0; r < M.RUNES; r++) {
-        const c = cells[b]![r]!;
-        c.removeChildren().forEach((x) => x.destroy({ children: true }));
+        const k = looks[b]![r]!;
         const on = pattern[b] === r;
         const f = flash.get(`${b}-${r}`) ?? 0;
-        if (on || f > 0) c.addChild(glow(on ? magenta : cyan, 46, 0.5 * Math.max(on ? 1 : 0, f)));
-        c.addChild(glass(poly(6, 27, Math.PI / 6), on ? magenta : f > 0 ? cyan : mix(magenta, void_, 0.55), on ? 2.6 : 1.4, on ? 0.85 : 0.5));
-        c.addChild(icon(`rune${r}` as Icon, 22, on ? bone : f > 0 ? cyan : mix(magenta, void_, 0.4), on ? 2.4 : 1.6));
+        k.on.visible = on;
+        k.flash.visible = !on && f > 0;
+        k.flashGlow.alpha = f;
+        k.off.visible = !on && f <= 0;
       }
       grid.clear();
       if (head >= 0) tube(grid, [{ x: X(head), y: Y(3) - 44 }, { x: X(head), y: Y(0) + 44 }], cyan, 1.5);
     }
     paint();
+    // every fired cue also sends a shock ring out of the heart, so the rhythm reads with sound off
+    const shock = new Graphics().circle(0, 0, 100).stroke({ width: 5, color: 0xffffff });
+    shock.position.set(200, 130);
+    shock.alpha = 0;
+    stage.layer.addChild(shock);
+    let ringK = 0, ringCol = magenta;
     stage.tick((dt) => {
       beat += dt / 1000;
+      if (ringK > 0) {
+        ringK = Math.max(0, ringK - dt / 520);
+        shock.scale.set(0.4 + (1 - ringK) * 1.5);
+        shock.tint = ringCol;
+        shock.alpha = ringK;
+      }
       h.scale.set(1 + (runs ? 0.04 : 0.015) * Math.sin(beat * (runs ? 7 : 2.5)));
       let changed = false;
       for (const [k, v] of flash) { const n = v - dt / 900; if (n <= 0) flash.delete(k); else flash.set(k, n); changed = true; }
@@ -67,6 +91,8 @@ export const heart: Level = {
       note(M.FREQ[b.rune]!, 300, 0.16);
       head = b.beat;
       if (who === "call") flash.set(`${b.beat}-${b.rune}`, 1);
+      ringK = 1;
+      ringCol = who === "call" ? magenta : cyan;
       h.scale.set(1.12);
       paint();
     };

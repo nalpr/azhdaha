@@ -1,5 +1,7 @@
-import { Authoring, WorldRejected, definitionId, definitionVersion, emptyWorld, grant, instanceId, nodeId, transformAt, type PhysicalCommand, type PhysicalDefinition, type ReusableDefinition } from "../engine";
-import { Table, must, node, openTrial, type Trial } from "./base";
+import { Authoring, WorldRejected, definitionId, definitionVersion, emptyWorld, grant, instanceId, nodeId, transformAt, type ReusableDefinition } from "../engine";
+import { type PhysicalCommand, type PhysicalDefinition } from "../engine-runtime";
+import { Table, must, node } from "./base";
+import { openTrial, type Trial } from "./trial";
 
 /**
  * Level 7 · UNLEASH. The dragon is a REUSABLE CONSTRUCTION (definition `drake` v1) chained to

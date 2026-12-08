@@ -104,22 +104,21 @@ const buildTimes = Array.from({ length: 200 }, () => {
   return performance.now() - start;
 });
 
-console.log("Path sampling uses native Pixi-free geometry; no rendering is included.");
-console.log(
-  `24 cubic segments, ${sampleCount} local samples, 2,000 nearest queries, 200 live anchors.`,
-);
-console.log(
-  `build median/p95: ${median(buildTimes).toFixed(3)} / ${p95(buildTimes).toFixed(3)} ms`,
-);
-console.log(
-  `sample median/p95: ${median(sampleTimes).toFixed(4)} / ${p95(sampleTimes).toFixed(4)} ms`,
-);
-console.log(
-  `nearest median/p95: ${median(nearestTimes).toFixed(4)} / ${p95(nearestTimes).toFixed(4)} ms`,
-);
-console.log(
-  `warm path preview median/p95: ${median(previewTimes).toFixed(2)} / ${p95(previewTimes).toFixed(2)} ms`,
-);
-console.log(
-  `cold separate edit median/p95: ${median(editTimes).toFixed(2)} / ${p95(editTimes).toFixed(2)} ms`,
-);
+const stats = (values: number[]) => ({ median: median(values), p95: p95(values) });
+const metrics = {
+  build: stats(buildTimes),
+  sample: stats(sampleTimes),
+  nearest: stats(nearestTimes),
+  preview: stats(previewTimes),
+  edit: stats(editTimes),
+};
+if (process.argv.includes("--json")) {
+  console.log(JSON.stringify(metrics));
+} else {
+  console.log("Path sampling uses native Pixi-free geometry; no rendering is included.");
+  console.log(
+    `24 cubic segments, ${sampleCount} local samples, 2,000 nearest queries, 200 live anchors.`,
+  );
+  for (const [name, { median: mid, p95: tail }] of Object.entries(metrics))
+    console.log(`${name} median/p95: ${mid.toFixed(4)} / ${tail.toFixed(4)} ms`);
+}

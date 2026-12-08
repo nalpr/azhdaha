@@ -1,5 +1,7 @@
-import { emptyWorld, type PhysicalCommand, type PhysicalDefinition } from "../engine";
-import { Table, node, openTrial, type Trial } from "./base";
+import { emptyWorld } from "../engine";
+import { type PhysicalCommand, type PhysicalDefinition } from "../engine-runtime";
+import { Table, node } from "./base";
+import { openTrial, type Trial } from "./trial";
 
 /**
  * Level 4 · BREATH. Three crystal seals guard the shrine roof. The dragon's head turns on a

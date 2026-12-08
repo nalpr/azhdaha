@@ -1,7 +1,7 @@
 import { Container, Graphics } from "pixi.js";
 import { sfx } from "../kit/audio";
 import { feel, ghost } from "../kit/coach";
-import { glass, glow, icon, poly, skull, tube } from "../kit/draw";
+import { glass, glow, icon, poly, redraw, skull, tube } from "../kit/draw";
 import * as M from "../models/breath";
 import { bone, cyan, ember, mix, violet, void_ } from "../style/palette";
 import type { Level } from "./types";
@@ -18,6 +18,8 @@ export const breath: Level = {
     const b = M.breath(t);
     // elastic walls shimmer
     const walls = new Graphics();
+    tube(walls, [{ x: 2, y: 20 }, { x: 2, y: 640 }], cyan, 2);
+    tube(walls, [{ x: 398, y: 20 }, { x: 398, y: 640 }], cyan, 2);
     L.addChild(walls);
     // mist (fluid)
     const mist = new Container();
@@ -70,20 +72,17 @@ export const breath: Level = {
       }
       const a = b.aim();
       head.rotation = a;
-      aimLine.clear();
-      for (let k = 1; k < 9; k++) {
-        const d = 40 + k * 22;
-        aimLine.circle(M.MOUTH.x + Math.sin(a) * d, M.MOUTH.y + 30 - Math.cos(a) * d, 2.2).fill({ color: cyan, alpha: 0.8 - k * 0.08 });
-      }
-      pips.clear();
-      for (let k = 0; k < M.EMBERS; k++) {
+      redraw(aimLine, a.toFixed(3), (g) => {
+        for (let k = 1; k < 9; k++) {
+          const d = 40 + k * 22;
+          g.circle(M.MOUTH.x + Math.sin(a) * d, M.MOUTH.y + 30 - Math.cos(a) * d, 2.2).fill({ color: cyan, alpha: 0.8 - k * 0.08 });
+        }
+      });
+      redraw(pips, `${b.left}`, (pips) => { for (let k = 0; k < M.EMBERS; k++) {
         const x = 200 + (k - (M.EMBERS - 1) / 2) * 16;
         pips.poly([x, 682, x + 5, 688, x, 694, x - 5, 688]).fill({ color: k < b.left ? ember : mix(ember, void_, 0.8) });
-      }
-      walls.clear();
-      const shimmer = 0.4 + 0.3 * Math.sin(clock * 5);
-      tube(walls, [{ x: 2, y: 20 }, { x: 2, y: 640 }], mix(cyan, void_, 1 - shimmer), 2);
-      tube(walls, [{ x: 398, y: 20 }, { x: 398, y: 640 }], mix(cyan, void_, 1 - shimmer), 2);
+      } });
+      walls.alpha = 0.4 + 0.3 * Math.sin(clock * 5);
       bg.clear();
       for (const p of bubbles) { p.y -= 0.3 + p.s * 0.4; if (p.y < -M.MIST.hh) p.y = M.MIST.hh; bg.circle(p.x, p.y, 1.5 + p.s * 2).fill({ color: violet, alpha: 0.6 }); }
     };

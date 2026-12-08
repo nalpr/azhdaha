@@ -1,7 +1,7 @@
 import { Container, Graphics } from "pixi.js";
 import { sfx } from "../kit/audio";
 import { feel, ghost } from "../kit/coach";
-import { glass, glow, icon, poly, ring, tube } from "../kit/draw";
+import { redraw, glass, glow, icon, poly, ring, tube } from "../kit/draw";
 import type { P } from "../kit/stage";
 import * as M from "../models/bind";
 import { bone, cyan, mix, venom, violet, void_ } from "../style/palette";
@@ -42,8 +42,8 @@ export const bind: Level = {
     stage.tick((dt) => {
       clock += dt / 1000;
       M.stars.forEach((id, i) => { const p = at(id); starViews[i]!.position.set(p.x, p.y); starViews[i]!.rotation = clock * 0.4; });
-      lines.clear();
-      tube(lines, M.stars.map(at), mix(cyan, void_, 0.3), 1.6);
+      const pts = M.stars.map(at);
+      redraw(lines, pts.map((p) => `${p.x | 0},${p.y | 0}`).join(";"), (g) => tube(g, pts, mix(cyan, void_, 0.3), 1.6));
       frame.rotation = Math.sin(clock * 0.5) * 0.02;
     });
     // controls: ⟲ ⟳ − +

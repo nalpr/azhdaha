@@ -1,4 +1,9 @@
-import type { AuthoringWorldChange, Candidate, WorldReviewView, ViewProposal } from "./authoring";
+import type {
+  AuthoringWorldChange,
+  Candidate,
+  ViewProposal,
+  WorldReviewView,
+} from "./authoring-contracts";
 import type { WorldId } from "./contracts";
 import type { Construction } from "./world-construction";
 import { WorldRejected } from "./world-document";

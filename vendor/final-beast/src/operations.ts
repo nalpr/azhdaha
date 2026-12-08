@@ -1,4 +1,5 @@
 import { Effect, Schema } from "effect";
+import { parseJson } from "./json";
 import { Authoring, type WorldAutomation } from "./authoring";
 import type { Grant } from "./authoring-grant";
 import type { WorldId } from "./contracts";
@@ -215,11 +216,9 @@ export class OperationWorkspace {
   static restore(input: unknown, options: WorkspaceOptions = {}) {
     let encoded = input;
     if (typeof input === "string") {
-      try {
-        encoded = JSON.parse(input);
-      } catch {
-        return operationRejection("checkpoint", "invalid JSON");
-      }
+      const parsed = parseJson(input);
+      if (parsed._tag === "Failure") return operationRejection("checkpoint", "invalid JSON");
+      encoded = parsed.success;
     }
     const source = decode(SavedSchema, encoded, "workspace checkpoint");
     if (source instanceof OperationRejected) return source;

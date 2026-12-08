@@ -184,7 +184,7 @@ export class WorldNavigation {
     for (const world of scenes) {
       for (const mounted of this.worlds.keys()) {
         if (mounted !== world && mounted.id === world.id) {
-          throw new Error(`Duplicate mounted World id: ${world.id}`);
+          throw new Error(`Duplicate mounted World id: ${world.id}`); // DEFECT: two World objects share one authored id.
         }
       }
       const view = world.view();

@@ -12,7 +12,12 @@ import { NodeId, type NodeId as AuthoredNodeId } from "../contracts";
 import { font, labelRgb, materialRgb, radius, type } from "../style/tokens";
 import { WorldMessage } from "./messages";
 
-import { LensSchema, PortableViewSchema, SessionBase, type Lens as CanvasLens } from "./schema";
+import {
+  LensSchema,
+  PortableViewSchema,
+  SessionBase,
+  type Lens as CanvasLens,
+} from "../foundation/schema";
 
 const Args = Schema.Struct({
   document: WorldDocumentSchema,

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { label, material, type, detail, detailFor, space } from "./tokens";
+import { cssProperties, label, material, type, detail, detailFor, space } from "./tokens";
 
 const channel = (value: number) => {
   const c = value / 255;
@@ -82,5 +82,35 @@ describe("visual vocabulary", () => {
       }
     }
     expect(offenders).toEqual([]);
+  });
+
+  const root = new URL("../../", import.meta.url).pathname;
+  const readCss = async () => {
+    const files: string[] = [];
+    for (const pattern of ["src/**/*.css", "examples/**/*.css"])
+      for await (const file of new Bun.Glob(pattern).scan({ cwd: root })) files.push(file);
+    const texts = await Promise.all(
+      files.map((file) => Bun.file(new URL(file, `file://${root}`)).text()),
+    );
+    return texts.join("\n");
+  };
+
+  test("no stylesheet declares a raw color", async () => {
+    const css = await readCss();
+    expect(css.match(/#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/g) ?? []).toEqual([]);
+  });
+
+  test("every custom property used by a stylesheet is declared", async () => {
+    const css = await readCss();
+    const used = new Set([...css.matchAll(/var\((--[a-z0-9-]+)/g)].map((match) => match[1]!));
+    const declared = new Set(Object.keys(cssProperties()));
+    for (const match of css.matchAll(/(--[a-z0-9-]+)\s*:/g)) declared.add(match[1]!);
+    for (const pattern of ["src/**/*.ts", "examples/**/*.ts"]) {
+      for await (const file of new Bun.Glob(pattern).scan({ cwd: root })) {
+        const text = await Bun.file(new URL(file, `file://${root}`)).text();
+        for (const match of text.matchAll(/["'`](--[a-z0-9-]+)["'`]/g)) declared.add(match[1]!);
+      }
+    }
+    expect([...used].filter((name) => !declared.has(name))).toEqual([]);
   });
 });

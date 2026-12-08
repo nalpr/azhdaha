@@ -14,11 +14,12 @@ type Load = (
 
 const loadImage: Load = (url, sampling) =>
   Effect.gen(function* () {
-    const failed = (cause: unknown) => new TextureUnavailable({ url, cause });
+    const failed = (cause: unknown) =>
+      cause instanceof TextureUnavailable ? cause : new TextureUnavailable({ url, cause });
     const blob = yield* Effect.tryPromise({
       try: async (signal) => {
         const response = await fetch(url, { signal });
-        if (!response.ok) throw new Error(`Image fetch returned ${response.status}`);
+        if (!response.ok) throw new TextureUnavailable({ url, cause: `HTTP ${response.status}` });
         return response.blob();
       },
       catch: failed,

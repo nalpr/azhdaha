@@ -28,7 +28,7 @@ writeFileSync(
 </html>
 `,
 );
-await $`bun build ./${gen}/game/index.html --target=browser --outdir=./docs --minify`.quiet();
+await $`bun build ./${gen}/game/index.html --target=browser --outdir=./docs --minify --splitting`.quiet();
 mkdirSync("docs/map", { recursive: true });
 const { renderMap } = await import("./map-page");
 const catalog = existsSync("catalog/catalog.json") ? JSON.parse(readFileSync("catalog/catalog.json", "utf8")) : { modules: [], totals: {} };

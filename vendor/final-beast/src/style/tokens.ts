@@ -76,6 +76,9 @@ export const space = {
   24: 96,
 } as const;
 
+/** The one translucent highlight over a surface. */
+export const sheen = "rgb(255 255 255 / 3%)";
+
 export const radius = { chip: 5, control: 8, card: 12, sheet: 16, pill: 999 } as const;
 export const stroke = { hairline: 1, strong: 2, focus: 2, marker: 4, dot: 6 } as const;
 
@@ -140,6 +143,7 @@ export function cssProperties(): Readonly<Record<string, string>> {
   properties["--detail-sections"] = String(detail.sections);
   properties["--detail-reading"] = String(detail.reading);
   properties["--target"] = `${target}px`;
+  properties["--sheen"] = sheen;
   return properties;
 }
 

@@ -79,7 +79,7 @@ export function moveRun(
 ): Run {
   const snapshot = lifecycle.resolveState({ value: run.phase, context: {} });
   const [next] = transition(lifecycle, snapshot, { type: event });
-  if (!Schema.is(RunPhase)(next.value)) throw new Error("Invalid operation phase");
+  if (!Schema.is(RunPhase)(next.value)) throw new Error("Invalid operation phase"); // DEFECT: RunPhase was just checked.
   return { ...run, phase: next.value, blockers };
 }
 

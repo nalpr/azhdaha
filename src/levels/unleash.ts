@@ -1,7 +1,7 @@
 import { Container, Graphics } from "pixi.js";
 import { sfx } from "../kit/audio";
 import { celebrate, feel, ghost } from "../kit/coach";
-import { glass, glow, icon, link, poly, tube } from "../kit/draw";
+import { glass, glow, icon, link, poly, redraw, tube } from "../kit/draw";
 import type { P } from "../kit/stage";
 import * as H from "../models/heart";
 import * as M from "../models/unleash";
@@ -30,6 +30,8 @@ export const unleash: Level = {
     const bodyC = new Container();
     bodyC.addChild(glow(magenta, 90, 0.5), icon("skull", 56, bone, 2.6));
     drake.addChild(wingsC, bodyC);
+    for (let i = 0; i < 6; i++) sky.rect(0, 10 + i * 9, 400, 2).fill({ color: magenta, alpha: 0.12 + 0.03 * i });
+    tube(sky, [{ x: 0, y: M.SKY_Y + 30 }, { x: 400, y: M.SKY_Y + 30 }], magenta, 1.5);
     L.addChild(sky, chains, drake);
     const lock = new Container();
     const counter = new Container();
@@ -161,9 +163,7 @@ export const unleash: Level = {
     };
     stage.tick((dt) => {
       clock += dt / 1000;
-      sky.clear();
-      for (let i = 0; i < 6; i++) sky.rect(0, 10 + i * 9, 400, 2).fill({ color: magenta, alpha: 0.12 + 0.08 * Math.sin(clock * 3 + i) });
-      tube(sky, [{ x: 0, y: M.SKY_Y + 30 }, { x: 400, y: M.SKY_Y + 30 }], magenta, 1.5);
+      sky.alpha = 0.75 + 0.25 * Math.sin(clock * 3);
       if (roaring && !done) {
         const now = performance.now();
         acc = Math.min(acc + (now - (lastNow || now - dt)), 140);
@@ -187,12 +187,12 @@ export const unleash: Level = {
         if (b) { b.position.set(2 * p.body.x - w.x, w.y + 20); b.rotation = -flap; }
       });
       lock.position.set(p.body.x + 92, Math.min(560, p.body.y + 30));
-      chains.clear();
-      M.anchors.forEach((a, i) => {
-        chains.circle(a.x, a.y, 9).fill(mix(ember, void_, 0.4)).stroke({ width: 2, color: ember });
-        if (roaring && (snapped.has(`chain-${i}`) || roaring.facts().breaks > i)) return;
-        link(chains, a, p.body, M.linked(t) ? violet : blood, 2.4);
-      });
+      const broke = roaring ? M.anchors.map((_, i) => snapped.has(`chain-${i}`) || roaring!.facts().breaks > i) : [false, false, false];
+      const lk = M.linked(t);
+      redraw(chains, `${p.body.x | 0},${p.body.y | 0},${broke.join()},${lk}`, (g) => M.anchors.forEach((a, i) => {
+        g.circle(a.x, a.y, 9).fill(mix(ember, void_, 0.4)).stroke({ width: 2, color: ember });
+        if (!broke[i]) link(g, a, p.body, lk ? violet : blood, 2.4);
+      }));
     });
     if (hint === "wings") { feel(stage, { x: 200, y: 600 }, "sad"); ghost(stage, { kind: "tap", at: { x: 330, y: 625 } }, { loops: 4 }); hint = undefined; }
     else ghost(stage, { kind: "tap", at: { x: 330, y: 625 } });

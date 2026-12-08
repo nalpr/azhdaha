@@ -1,7 +1,7 @@
 import { Effect } from "effect";
 import { Query } from "effect/ui";
 import { WorldClient } from "./client";
-import { SessionViewSchema, WorldRefused } from "./schema";
+import { SessionViewSchema, WorldRefused } from "../foundation/schema";
 
 export class ReadSession extends Query.Service<ReadSession>()("final-beast/ReadSession", {
   args: {},

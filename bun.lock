@@ -6,10 +6,10 @@
       "name": "azhdaha",
       "dependencies": {
         "@newkrok/nape-js": "3.43.5",
-        "@xstate/effect": "1.0.0-beta.4",
-        "effect": "4.2.0",
+        "@xstate/effect": "1.0.0-beta.5",
+        "effect": "4.2.1",
         "pixi.js": "8.23.0",
-        "xstate": "6.0.0-beta.8",
+        "xstate": "6.0.0-beta.11",
       },
       "devDependencies": {
         "@types/bun": "1.4.5",
@@ -70,7 +70,7 @@
 
     "@xmldom/xmldom": ["@xmldom/xmldom@0.8.15", "", {}, "sha512-/5NV/vDALVFDXgLmfsy9TRCBlKwO2LNBFzpzvb9iIj+jR+eSc6DLYYvVOdivT/jm7MtU6TebYuRmzEOI7w40UA=="],
 
-    "@xstate/effect": ["@xstate/effect@1.0.0-beta.4", "", { "peerDependencies": { "@oxlint/plugins": "^1.76.0", "effect": "^4.0.0", "xstate": "^6.0.0-beta.6" }, "optionalPeers": ["@oxlint/plugins"] }, "sha512-Y64BFEx0plDI02shUcgs6pfFnKhmOFp8iNjtbrDSEkJt0aAZbnVCByUNwE2VKoCmWuIoKn6GKzaSjKd+79HK2Q=="],
+    "@xstate/effect": ["@xstate/effect@1.0.0-beta.5", "", { "peerDependencies": { "@oxlint/plugins": "^1.76.0", "effect": "^4.0.0", "xstate": "^6.0.0-beta.11" }, "optionalPeers": ["@oxlint/plugins"] }, "sha512-HyJ/Jn37jKpR230hjgDOj6+GFtd3rOWm0DfctcPaSPukXYJCz+8ohFEnEVJLkJpr8/itWL0Suyvuhuqd46fZMg=="],
 
     "bun-types": ["bun-types@1.4.5", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="],
 
@@ -78,7 +78,7 @@
 
     "earcut": ["earcut@3.2.4", "", {}, "sha512-FHc6yNpnTORB0tM5kmZ03iD2mDuNakDE2lvf4Hw1XkfxtEHIGVi01B/GqUSwx+NcC1WGjidAfpTXzeALtPtfpg=="],
 
-    "effect": ["effect@4.2.0", "", {}, "sha512-F5lnrhVrAME4UWzeguo4Wi7PEKzWB9hLWa23FU1ZN5j3mY0EgJkLw0Oi+7Xu06IS+ek6Lyhop1lT3mN0+f6yvQ=="],
+    "effect": ["effect@4.2.1", "", {}, "sha512-8iAVVp7ERkoZ/UnvdLryTMv84qJZTdcBHDJgKuPWsfZNrIvcE+otuWtFeEXvobvCmJqoJ++V18Va7ZjNbF2+xw=="],
 
     "eventemitter3": ["eventemitter3@5.0.4", "", {}, "sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw=="],
 
@@ -98,6 +98,6 @@
 
     "undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
 
-    "xstate": ["xstate@6.0.0-beta.8", "", { "bin": { "xstate": "./bin/xstate.js" } }, "sha512-uYBP4iJIe9kwvRRMgAbdXeItaFEucJcnStBg2afj6Q25qdf4NwsnuIPRGn1Xz7fsvuQa2i4/YhHxHlpSywmGxw=="],
+    "xstate": ["xstate@6.0.0-beta.11", "", { "bin": { "xstate": "./bin/xstate.js" } }, "sha512-85Mq846vE7lLB62PNwt8IMtz7GNueDbMoslBrzk4eTA/J8iFeCBeIDbEE4MIfiwIhGtv/sMlaLGsQ2uHIdV/1g=="],
   }
 }

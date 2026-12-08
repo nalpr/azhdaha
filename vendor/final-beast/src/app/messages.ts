@@ -1,6 +1,7 @@
 import { Schema } from "effect";
 import { UiSchema } from "effect/ui";
-import { LensFields, LensSchema, ReviewViewSchema, SessionBase } from "./schema";
+import { SpatialPath } from "../construction-records";
+import { LensFields, LensSchema, ReviewViewSchema, SessionBase } from "../foundation/schema";
 
 export const worldMessageFields = {
   Changed: {},
@@ -13,6 +14,11 @@ export const worldMessageFields = {
     ...SessionBase,
     dx: Schema.Finite,
     dy: Schema.Finite,
+  },
+  PathRequested: {
+    path: SpatialPath,
+    world: Schema.String,
+    ...SessionBase,
   },
   Previewed: { review: ReviewViewSchema },
   PreviewRefused: { reason: Schema.String },

@@ -2,7 +2,7 @@ import { Schema } from "effect";
 import type { WorldId } from "./contracts";
 import type { Holding, Reservation, Shipment, Store } from "./resources";
 import { distinctMembers, excludeMembers, intersectMembers } from "./semantic-set";
-import type { CompiledSemanticQuery, SemanticIssue, SemanticView } from "./semantic-query";
+import type { SemanticIssue } from "./semantic-records";
 
 const Kind = Schema.Literals(["store", "holding", "reservation", "shipment", "run"]);
 const Id = Schema.NonEmptyString;
@@ -85,13 +85,38 @@ export type OperationalResult = Readonly<{
     worlds: readonly Readonly<{ world: WorldId; revision?: number; tick?: number }>[];
   }>;
 }>;
-export type CompiledOperationalQuery = Readonly<{
-  scope: "operational";
-  evaluate: (view: SemanticView) => OperationalResult;
-  bind: (view: SemanticView) => (next: SemanticView) => OperationalResult;
+/** The read facts an operational projection needs; the spatial query supplies the rest. */
+export type OperationalRead = Readonly<{
+  worlds: readonly Readonly<{
+    document: Readonly<{ id: WorldId }>;
+    revision?: number;
+    tick?: number;
+  }>[];
+  mappings?: unknown;
+  missingWorlds?: readonly WorldId[];
+  operational?: OperationalView;
 }>;
-const captures = new WeakMap<OperationalResult, SemanticView>();
-export function operationalResultMatches(result: OperationalResult, view: SemanticView) {
+/** The spatial half, kept structural so this module does not depend on its compiler. */
+export type CompiledSpatialQuery<View> = Readonly<{
+  evaluate: (view: View) => Readonly<{
+    members: readonly Readonly<{ kind: string; id: string; world: string }>[];
+    issues: readonly SemanticIssue[];
+  }>;
+  bind: (view: View) => (next: View) => Readonly<{
+    members: readonly Readonly<{ kind: string; id: string; world: string }>[];
+    issues: readonly SemanticIssue[];
+  }>;
+}>;
+export type CompiledOperationalQuery<View extends OperationalRead = OperationalRead> = Readonly<{
+  scope: "operational";
+  evaluate: (view: View) => OperationalResult;
+  bind: (view: View) => (next: View) => OperationalResult;
+}>;
+const captures = new WeakMap<OperationalResult, OperationalRead>();
+export function operationalResultMatches<View extends OperationalRead>(
+  result: OperationalResult,
+  view: View,
+) {
   const source = captures.get(result);
   return (
     !!source &&
@@ -104,24 +129,26 @@ export function operationalResultMatches(result: OperationalResult, view: Semant
 }
 export const operationalKey = ({ kind, id }: OperationalTarget) => JSON.stringify([kind, id]);
 
-type Evaluation = Readonly<{
-  view: SemanticView;
+type Evaluation<View extends OperationalRead = OperationalRead> = Readonly<{
+  view: View;
   members: readonly OperationalMember[];
   issues: SemanticIssue[];
   absent: ReadonlySet<string>;
 }>;
-type Plan = (evaluation: Evaluation) => readonly OperationalMember[];
-type CompileSpatial = (query: unknown) => CompiledSemanticQuery | undefined;
+type Plan<View extends OperationalRead> = (
+  evaluation: Evaluation<View>,
+) => readonly OperationalMember[];
+type CompileSpatial<View> = (query: unknown) => CompiledSpatialQuery<View> | undefined;
 
-export function compileOperationalQuery(
+export function compileOperationalQuery<View extends OperationalRead>(
   source: unknown,
-  compileSpatial: CompileSpatial,
-): CompiledOperationalQuery | undefined {
+  compileSpatial: CompileSpatial<View>,
+): CompiledOperationalQuery<View> | undefined {
   const decoded = decode(source, { onExcessProperty: "error" });
   if (decoded._tag === "Failure") return;
   const exact = new Set<string>();
   let invalid = false;
-  function compile(expression: Expression): Plan {
+  function compile(expression: Expression): Plan<View> {
     switch (expression.kind) {
       case "all":
         return ({ members }) => members;
@@ -201,7 +228,7 @@ export function compileOperationalQuery(
   const plan = compile(decoded.success.where);
   if (invalid) return;
   const evaluate = (
-    view: SemanticView,
+    view: View,
     absent: ReadonlySet<string>,
     lineage?: object,
   ): OperationalResult => {
@@ -241,7 +268,7 @@ export function compileOperationalQuery(
   });
 }
 
-function mergeWorldSources(cut: OperationalView, view: SemanticView) {
+function mergeWorldSources(cut: OperationalView, view: OperationalRead) {
   const sources = new Map((cut.worlds ?? []).map((source) => [source.world, source]));
   for (const { document, revision, tick } of view.worlds)
     sources.set(document.id, Object.freeze({ world: document.id, revision, tick }));

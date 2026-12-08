@@ -28,9 +28,9 @@ const files = readdirSync(engineDir)
 function walk(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(join(dir, d.name)) : /\.ts$/.test(d.name) && !/\.test\.ts$/.test(d.name) ? [join(dir, d.name)] : []));
 }
-const ours = walk(srcDir).filter((f) => !f.endsWith("engine.ts")).sort();
+const ours = walk(srcDir).filter((f) => !/\/engine(-runtime)?\.ts$/.test(f)).sort();
 const texts = new Map(ours.map((f) => [f, strip(read(f))]));
-const door = read(join(srcDir, "engine.ts"));
+const door = read(join(srcDir, "engine.ts")) + read(join(srcDir, "engine-runtime.ts"));
 const exposed = new Set<string>();
 for (const m of door.matchAll(/export (?:type )?\{([^}]*)\}/g)) for (const n of m[1]!.split(",")) exposed.add(n.replace(/\btype\b/, "").trim().split(/\s+as\s+/).pop()!);
 

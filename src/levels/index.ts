@@ -1,10 +1,19 @@
-import { bind } from "./bind";
-import { breath } from "./breath";
-import { heart } from "./heart";
-import { lair } from "./lair";
-import { spine } from "./spine";
-import { unleash } from "./unleash";
-import { vein } from "./vein";
-import type { Level } from "./types";
+import type { Level, LevelMeta } from "./types";
 
-export const levels: readonly Level[] = [spine, bind, heart, breath, vein, lair, unleash];
+/**
+ * Level list for the home coil: colour and glyph only. Each level's code (and the physics /
+ * signal runtime it needs) is a separate chunk fetched when the level opens.
+ */
+const meta = (id: string, hue: LevelMeta["hue"], icon: LevelMeta["icon"], load: () => Promise<Level>): LevelMeta => {
+  let p: Promise<Level> | undefined;
+  return { id, hue, icon, load: () => (p ??= load()) };
+};
+export const levels: readonly LevelMeta[] = [
+  meta("spine", "blood", "bone", () => import("./spine").then((m) => m.spine)),
+  meta("bind", "cyan", "star", () => import("./bind").then((m) => m.bind)),
+  meta("heart", "magenta", "heart", () => import("./heart").then((m) => m.heart)),
+  meta("breath", "ember", "flame", () => import("./breath").then((m) => m.breath)),
+  meta("vein", "venom", "vein", () => import("./vein").then((m) => m.vein)),
+  meta("lair", "violet", "egg", () => import("./lair").then((m) => m.lair)),
+  meta("unleash", "magenta", "drake", () => import("./unleash").then((m) => m.unleash)),
+];

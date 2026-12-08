@@ -1,4 +1,7 @@
 import { Schema } from "effect";
+import { RelationshipParticipants } from "./relationship-participant-records";
+
+export { RelationshipParticipants } from "./relationship-participant-records";
 import { NodeId, RelationshipId, WorldId, Revision } from "./contracts";
 import { SpatialAnchor, SpatialEdge } from "./construction-records";
 import { SelectionId } from "./selection";
@@ -11,31 +14,6 @@ import {
   type SemanticTarget,
 } from "./semantic-query";
 import type { WorldRejected } from "./world-document";
-
-/** The existing edge remains the last validated participants and parameters. */
-export class RelationshipParticipants extends Schema.Class<
-  RelationshipParticipants,
-  { readonly brand: unique symbol }
->("FinalBeast/RelationshipParticipants")({
-  relationship: RelationshipId,
-  referenceEpoch: Schema.optionalKey(Revision),
-  selection: Schema.Struct({
-    world: WorldId,
-    id: SelectionId,
-    binding: Schema.optionalKey(SemanticBindingSchema),
-    invalidated: Schema.optionalKey(Schema.Literal(true)),
-  }),
-  bindings: Schema.Array(
-    Schema.Struct({
-      target: SemanticTargetSchema,
-      anchor: SpatialAnchor,
-      binding: Schema.optionalKey(SemanticBindingSchema),
-      invalidated: Schema.optionalKey(Schema.Literal(true)),
-    }),
-  ),
-  mappings: Schema.optionalKey(Schema.Array(SemanticMappingSchema)),
-  retain: Schema.optionalKey(Schema.Array(NodeId)),
-}) {}
 
 export type ParticipantStatus = Readonly<{
   relationship: RelationshipId;

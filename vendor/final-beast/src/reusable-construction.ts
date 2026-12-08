@@ -9,6 +9,7 @@ import {
   reusableRootNode,
 } from "./contracts";
 import { Data, Schema } from "effect";
+import { parseJson } from "./json";
 import {
   compileParameters,
   ParameterDefinition,
@@ -200,18 +201,16 @@ export type ReusableMemberRef = Readonly<{
 /** Recover the owning instance and slot encoded in a materialized member identity. */
 export function reusableMemberRef(id: string): ReusableMemberRef | undefined {
   if (!isReusableMemberId(id)) return;
-  try {
-    const value: unknown = JSON.parse(id.slice(prefix.length));
-    if (!Array.isArray(value) || value.length !== 4) return;
-    const [root, slot, kind, local] = value;
-    if (typeof root !== "string" || !Array.isArray(slot)) return;
-    if (slot.some((entry) => typeof entry !== "string")) return;
-    if (kind !== "node" && kind !== "instance" && kind !== "serial" && kind !== "edge") return;
-    if (local !== null && typeof local !== "string" && typeof local !== "number") return;
-    return { root, slot: slot as string[], kind, local };
-  } catch {
-    return;
-  }
+  const parsed = parseJson(id.slice(prefix.length));
+  if (parsed._tag === "Failure") return;
+  const value = parsed.success;
+  if (!Array.isArray(value) || value.length !== 4) return;
+  const [root, slot, kind, local] = value;
+  if (typeof root !== "string" || !Array.isArray(slot)) return;
+  if (slot.some((entry) => typeof entry !== "string")) return;
+  if (kind !== "node" && kind !== "instance" && kind !== "serial" && kind !== "edge") return;
+  if (local !== null && typeof local !== "string" && typeof local !== "number") return;
+  return { root, slot: slot as string[], kind, local };
 }
 const detachedRoots = (records: ReusableRecords) =>
   new Set<string>(detachedRecords(records).map(({ root }) => root));

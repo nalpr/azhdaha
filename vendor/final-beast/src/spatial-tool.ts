@@ -49,7 +49,7 @@ export function defineSnapRules(rules: SnapRules): SnapRules {
     !(rules.enter > 0 && rules.leave >= rules.enter) ||
     new Set(rules.guides.map(({ id }) => id)).size !== rules.guides.length
   )
-    throw new Error("Invalid authored snap guides"); // Source-authored configuration, not a user input.
+    throw new Error("Invalid authored snap guides"); // DEFECT: trusted authored configuration, not user input.
   return result.success;
 }
 

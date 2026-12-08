@@ -1,12 +1,12 @@
 import { Effect, Fiber, Layer } from "effect";
 import { BrowserHost } from "effect/ui/html";
-import { App } from "./foundation/app";
+import { App } from "./app/app";
 import { applyTokens } from "./style/tokens";
 
 applyTokens();
 
 const host = document.getElementById("app");
-if (!host) throw new Error("Missing #app");
+if (!host) throw new Error("Missing #app"); // DEFECT: index.html always provides #app.
 host.textContent = "";
 
 const mount = () => Effect.runFork(Layer.launch(BrowserHost.mount(App, {}, host)));

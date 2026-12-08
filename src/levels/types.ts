@@ -17,3 +17,4 @@ export type Ctx = {
   won: () => number[];
 };
 export type Level = { id: string; hue: Neon; icon: Icon; mount: (ctx: Ctx) => void | (() => void) };
+export type LevelMeta = { id: string; hue: Neon; icon: Icon; load: () => Promise<Level> };

@@ -8,14 +8,8 @@ import {
 } from "./construction-parameters";
 import { projectLens, type Lens, type Viewport } from "./lens";
 import { applyAffine, invertAffine, PointSchema, type Affine, type Point } from "./spatial-affine";
-import {
-  compileSemanticQuery,
-  SemanticQueryRejected,
-  SemanticTargetSchema,
-  semanticTargetKey,
-  type SemanticTarget,
-  type SemanticView,
-} from "./semantic-query";
+import { SemanticTargetSchema, semanticTargetKey, type SemanticTarget } from "./semantic-records";
+import { compileSemanticQuery, SemanticQueryRejected, type SemanticView } from "./semantic-query";
 
 const Key = Schema.NonEmptyString;
 const NonNegative = Schema.Finite.check(Schema.isGreaterThanOrEqualTo(0));

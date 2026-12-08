@@ -14,10 +14,10 @@
   },
   "dependencies": {
     "@newkrok/nape-js": "3.43.5",
-    "@xstate/effect": "1.0.0-beta.4",
-    "effect": "4.2.0",
+    "@xstate/effect": "1.0.0-beta.5",
+    "effect": "4.2.1",
     "pixi.js": "8.23.0",
-    "xstate": "6.0.0-beta.8"
+    "xstate": "6.0.0-beta.11"
   },
   "devDependencies": {
     "@types/bun": "1.4.5",

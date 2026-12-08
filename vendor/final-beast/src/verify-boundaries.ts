@@ -32,8 +32,11 @@ async function consumerImports(directory: string) {
     // This gate carries the negative-control import strings.
     if (file === "src/verify-boundaries.ts") continue;
     const imports = consumerSpecifiers(await Bun.file(resolve(root, file)).text());
-    if (imports.some((path) => file !== "server/main.ts" || path !== "../examples/naval/source"))
-      found.push(file);
+    // The source route is the one documented adapter from the service to the
+    // Naval example's reading; it may live in the server entry or its app.
+    const servesSource = file === "server/main.ts" || file === "server/app.ts";
+    const leaked = imports.filter((path) => !(servesSource && path === "../examples/naval/source"));
+    if (leaked.length) found.push(file);
   }
   return found;
 }
@@ -96,6 +99,7 @@ for (const forbidden of [
   "collision-nape.ts",
   "signal.ts",
   "foundation/",
+  "app/",
   "server/",
   ...testing,
 ])
@@ -149,8 +153,8 @@ const service = await build("server/main.ts", "bun");
 for (const forbidden of [
   "pixi.js",
   "src/main.ts",
-  "foundation/app.ts",
-  "foundation/canvas.ts",
+  "app/app.ts",
+  "app/canvas.ts",
   "effect/ui",
   "world-navigation.ts",
   "spatial-world.ts",
@@ -182,13 +186,13 @@ for (const forbidden of [
 }
 if (has(browser, "examples/naval/") || has(browser, "howler"))
   failures.push("Personal World browser graph reaches the Naval consumer");
-if (has(naval, "foundation/app.ts") || has(naval, "foundation/canvas.ts"))
+if (has(naval, "app/app.ts") || has(naval, "app/canvas.ts"))
   failures.push("Naval browser graph reaches the Personal World UI");
 
 const browserControl = await build(
   "index.html",
   "browser",
-  [inject("src/foundation/client.ts", 'import "node:fs";')],
+  [inject("src/app/client.ts", 'import "node:fs";')],
   true,
 );
 if (!has(browserControl, "node:fs"))
@@ -227,6 +231,54 @@ const napeControl = await build(
 if (!has(napeControl, "nape-js"))
   failures.push("Boundary gate cannot detect an eager Nape import in the production graph");
 
+// The named browser entry is the engine's browser surface, not the consumer app.
+const browserEntry = await build("src/browser.ts", "browser");
+for (const forbidden of [
+  "server/",
+  "foundation/",
+  "node:fs",
+  "node:path",
+  "node:crypto",
+  ...testing,
+])
+  if (has(browserEntry, forbidden)) failures.push(`Browser entry reaches ${forbidden}`);
+const browserEntryControl = await build("src/browser.ts", "browser", [
+  inject("src/lens.ts", 'import "node:fs";'),
+]);
+if (!has(browserEntryControl, "node:fs"))
+  failures.push("Boundary gate cannot detect a filesystem import in the browser entry");
+
+// The named service entry is the local authority and HttpApi contract.
+const serviceEntry = await build("src/service.ts", "bun");
+for (const forbidden of [
+  "pixi.js",
+  "effect/ui",
+  "world-navigation.ts",
+  "spatial-world.ts",
+  "presentation-pixi.ts",
+  "presentation-dom.ts",
+  "spatial-html.ts",
+  "howler",
+  ...testing,
+])
+  if (has(serviceEntry, forbidden)) failures.push(`Service entry reaches ${forbidden}`);
+const serviceEntryControl = await build("src/service.ts", "bun", [
+  inject("src/foundation/session.ts", 'import "pixi.js";'),
+]);
+if (!has(serviceEntryControl, "pixi.js"))
+  failures.push("Boundary gate cannot detect a renderer import in the service entry");
+
+// The optional runtime entry owns physical and signal capabilities. It may
+// pull Nape, but never the renderer, the service or the consumer app.
+const runtimeEntry = await build("src/runtime.ts", "bun");
+for (const forbidden of ["pixi.js", "effect/ui", "foundation/", "app/", "server/", ...testing])
+  if (has(runtimeEntry, forbidden)) failures.push(`Runtime entry reaches ${forbidden}`);
+const runtimeEntryControl = await build("src/runtime.ts", "bun", [
+  inject("src/physics.ts", 'import "pixi.js";'),
+]);
+if (!has(runtimeEntryControl, "pixi.js"))
+  failures.push("Boundary gate cannot detect a renderer import in the runtime entry");
+
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);
@@ -234,5 +286,5 @@ if (failures.length) {
 
 const count = (result: Build) => Object.keys(result.metafile?.inputs ?? {}).length;
 console.log(
-  `Boundaries: headless ${count(headless)} modules; service ${count(service)} modules; Personal World ${count(browser)} modules; Naval ${count(naval)} modules.`,
+  `Boundaries: headless ${count(headless)}; runtime entry ${count(runtimeEntry)}; browser entry ${count(browserEntry)}; service entry ${count(serviceEntry)}; Personal World ${count(browser)}; Naval ${count(naval)} modules.`,
 );

@@ -4,6 +4,7 @@
  * runtime without PixiJS or DOM modules.
  */
 export * from "./contracts";
+export * from "./json";
 export * from "./world-document";
 export * from "./construction-parameters";
 export * from "./constraints";
@@ -18,6 +19,11 @@ export * from "./authoring-review";
 export * from "./areas";
 export * from "./presentation";
 export * from "./connection";
+export * from "./attachment";
+export * from "./grid-occupancy";
+export * from "./lens";
+export * from "./world-document-controls";
+export * from "./media";
 export * from "./simulation";
 export * from "./behavior";
 export * from "./observation";

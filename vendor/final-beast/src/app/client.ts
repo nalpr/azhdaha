@@ -1,7 +1,7 @@
 import { Context, Effect, Layer } from "effect";
 import { FetchHttpClient } from "effect/http";
 import { HttpApiClient } from "effect/http-api";
-import { FoundationApi } from "./api";
+import { FoundationApi } from "../foundation/api";
 import {
   WorldRefused,
   type BookmarkInput,
@@ -13,7 +13,7 @@ import {
   type SaveInput,
   type SaveResult,
   type SessionView,
-} from "./schema";
+} from "../foundation/schema";
 
 const failure = (error: unknown) =>
   error instanceof WorldRefused

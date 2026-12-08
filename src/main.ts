@@ -1,5 +1,5 @@
 import { Container, Graphics } from "pixi.js";
-import { unlock, sfx } from "./kit/audio";
+import { sfx } from "./kit/audio";
 import { celebrate, coachLog, ghost } from "./kit/coach";
 import { glass, glow, icon, poly, skull, tube } from "./kit/draw";
 import { Stage, type P } from "./kit/stage";
@@ -39,7 +39,6 @@ let state: { level: number; phase: Phase; advice?: string; facts?: unknown; wins
 let points: Record<string, () => P> = {};
 let factsOf: () => unknown = () => undefined;
 let act: Action;
-window.addEventListener("pointerdown", unlock, { capture: true });
 
 function placeAct() {
   const sb = document.getElementById("safe-bottom")?.getBoundingClientRect().height ?? 0;
@@ -71,6 +70,7 @@ const spinePts: P[] = [
   { x: 300, y: 170 }, { x: 150, y: 210 }, { x: 95, y: 330 }, { x: 200, y: 420 }, { x: 310, y: 500 }, { x: 225, y: 600 }, { x: 100, y: 610 },
 ];
 function home() {
+  opening++;
   unmount?.();
   unmount = undefined;
   current = -1;
@@ -115,10 +115,16 @@ function home() {
     stage.taps.push({ at: () => p, r: 44, tap: () => open(i) });
     points[`card-${i}`] = () => p;
   });
+  // warm the next level's chunk while the player looks at the coil
+  if (next >= 0) setTimeout(() => void levels[next]!.load(), 400);
   if (next === 0) ghost(stage, { kind: "tap", at: spinePts[0]! });
 }
 
-function open(i: number) {
+let opening = 0;
+async function open(i: number) {
+  const ticket = ++opening;
+  const lv = await levels[i]!.load(); // the level's chunk (and its runtime) on demand
+  if (ticket !== opening) return;
   unmount?.();
   unmount = undefined;
   current = i;
@@ -128,7 +134,6 @@ function open(i: number) {
   state = { ...state, level: i, phase: "play", advice: undefined, facts: undefined };
   paintScales();
   setAction(undefined);
-  const lv = levels[i]!;
   const sig = icon(lv.icon, 18, neon[lv.hue]);
   sig.position.set(20, 20);
   stage.layer.addChild(sig);

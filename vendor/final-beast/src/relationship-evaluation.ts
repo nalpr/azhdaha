@@ -16,11 +16,10 @@ import {
 } from "./semantic-query";
 import type { Construction, ConstructionEdit } from "./world-construction";
 import { WorldRejected } from "./world-document";
-import type { WorldSnapshot } from "./world-execution";
 
 type RevisionEdit = Extract<ConstructionEdit, { kind: "revise-relationship" }>;
 type Refresh = Readonly<{
-  committed: ReadonlyMap<WorldId, WorldSnapshot>;
+  committed: ReadonlyMap<WorldId, Construction & Readonly<{ revision: Revision }>>;
   staged: Map<WorldId, Construction>;
   reads: Set<WorldId>;
   validateRecorded: ReadonlySet<WorldId>;
@@ -119,6 +118,7 @@ export function reconcileParticipants({
     return { ...entry, reference, descriptor };
   });
   const byId = new Map(operations.map((op) => [op.id, op]));
+  // SAFETY: pure compile at construction time; no services, and failure is returned as a Result.
   const compiled = Effect.runSync(
     Effect.result(
       compileDependencyEvaluation({

@@ -431,7 +431,7 @@ export class Constraints<N extends SpatialNode<N>> {
     if (node === this.root) return identityAffine;
     const known = matrices.get(node);
     if (known) return known;
-    if (!node.parent) throw new Error("Attachment scope escaped the World");
+    if (!node.parent) throw new Error("Attachment scope escaped the World"); // DEFECT: an attachment scope cannot escape the World root.
     const matrix = appendAffine(
       this.matrix(node.parent, staged, matrices),
       localAffine(node, staged.get(node)),

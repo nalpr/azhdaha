@@ -1,6 +1,6 @@
-import { Application, Container, Graphics, type Ticker } from "pixi.js";
+import { Application, Container, Graphics, Sprite, Texture, type Ticker } from "pixi.js";
 import { STAGE } from "../models/base";
-import { ash, blood, cyan, deep, mix, violet, void_ } from "../style/palette";
+import { ash, blood, cyan, deep, hex, mix, violet, void_ } from "../style/palette";
 import { glow } from "./draw";
 
 export type P = { x: number; y: number };
@@ -41,7 +41,7 @@ export class Stage {
 
   async init(mount: HTMLElement) {
     this.app = new Application();
-    await this.app.init({ background: void_, resizeTo: window, antialias: true, autoDensity: true, resolution: Math.min(2, window.devicePixelRatio || 1), preference: "webgl" });
+    await this.app.init({ background: void_, resizeTo: window, antialias: false, autoDensity: true, resolution: Math.min(2, window.devicePixelRatio || 1), preference: "webgl" });
     mount.appendChild(this.app.canvas);
     this.app.stage.addChild(this.back, this.root);
     this.root.addChild(this.layer, this.fx);
@@ -191,21 +191,30 @@ export class Stage {
     for (const [x, y, sx, sy] of [[-6, -6, 1, 1], [STAGE.w + 6, -6, -1, 1], [-6, STAGE.h + 6, 1, -1], [STAGE.w + 6, STAGE.h + 6, -1, -1]] as const)
       altar.moveTo(x, y + sy * 26).lineTo(x, y).lineTo(x + sx * 26, y).stroke({ width: 2.5, color: cyan, alpha: 0.8 });
   }
+  /** The whole backdrop (void, three nebula washes, scanlines) is painted once into one canvas texture. */
   private drawBack() {
     const g = this.bg;
-    g.removeChildren().forEach((c) => c.destroy());
+    g.removeChildren().forEach((c) => c.destroy({ texture: true, textureSource: true }));
     g.clear();
     const W = window.innerWidth, H = window.innerHeight;
-    g.rect(0, 0, W, H).fill(void_);
-    for (const [x, y, r, c, a] of [[0.5, 1.02, 0.7, blood, 0.16], [0.08, 0.15, 0.5, violet, 0.12], [0.95, 0.45, 0.45, cyan, 0.06]] as const) {
-      const hl = glow(c, Math.max(W, H) * r, a);
-      hl.position.set(W * x, H * y);
-      g.addChild(hl);
+    const k = Math.min(1.5, window.devicePixelRatio || 1);
+    const c = document.createElement("canvas");
+    c.width = Math.ceil(W * k); c.height = Math.ceil(H * k);
+    const x = c.getContext("2d")!;
+    x.scale(k, k);
+    x.fillStyle = hex(void_); x.fillRect(0, 0, W, H);
+    for (const [px, py, r, col, a] of [[0.5, 1.02, 0.7, blood, 0.16], [0.08, 0.15, 0.5, violet, 0.12], [0.95, 0.45, 0.45, cyan, 0.06]] as const) {
+      const R = Math.max(W, H) * r;
+      const gr = x.createRadialGradient(W * px, H * py, 0, W * px, H * py, R);
+      const [cr, cg, cb] = [(col >> 16) & 255, (col >> 8) & 255, col & 255];
+      gr.addColorStop(0, `rgba(${cr},${cg},${cb},${a})`); gr.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+      x.fillStyle = gr; x.fillRect(0, 0, W, H);
     }
-    const lines = new Graphics();
-    for (let y = 0; y < H; y += 3) lines.moveTo(0, y).lineTo(W, y);
-    lines.stroke({ width: 1, color: 0x000000, alpha: 0.18 });
-    g.addChild(lines);
+    x.fillStyle = "rgba(0,0,0,0.18)";
+    for (let y = 0; y < H; y += 3) x.fillRect(0, y, W, 1);
+    const sp = new Sprite(Texture.from(c));
+    sp.width = W; sp.height = H;
+    g.addChild(sp);
     this.scan.clear().rect(0, 0, W, 90).fill({ color: mix(cyan, void_, 0.5), alpha: 0.025 });
   }
   private pulse(t: Ticker) {

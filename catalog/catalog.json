@@ -1,16 +1,16 @@
 {
- "engine": "nalpr/final-beast@a0b996f",
+ "engine": "nalpr/final-beast@3c6cea7",
  "totals": {
-  "exports": 897,
+  "exports": 928,
   "used": 49,
   "partly": 5,
-  "unused": 843
+  "unused": 874
  },
  "values": {
-  "exports": 493,
+  "exports": 511,
   "used": 38,
   "partly": 4,
-  "unused": 451
+  "unused": 469
  },
  "demos": {
   "exports": 14,
@@ -214,6 +214,113 @@
    ]
   },
   {
+   "module": "authoring-contracts",
+   "demo": false,
+   "exports": [
+    {
+     "name": "AuthoringEditsSchema",
+     "kind": "const",
+     "line": 18,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldChangeSchema",
+     "kind": "const",
+     "line": 19,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldChangesSchema",
+     "kind": "const",
+     "line": 20,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AuthoringWorldChange",
+     "kind": "type",
+     "line": 21,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Invocation",
+     "kind": "class",
+     "line": 23,
+     "members": [
+      {
+       "name": "intent",
+       "used": true
+      },
+      {
+       "name": "changed",
+       "used": false
+      },
+      {
+       "name": "indirect",
+       "used": false
+      },
+      {
+       "name": "world",
+       "used": true
+      },
+      {
+       "name": "instances",
+       "used": true
+      }
+     ],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "StepEffect",
+     "kind": "type",
+     "line": 33,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "WorldReviewView",
+     "kind": "type",
+     "line": 41,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "candidateBrand",
+     "kind": "const",
+     "line": 48,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "Candidate",
+     "kind": "type",
+     "line": 50,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "ViewProposal",
+     "kind": "type",
+     "line": 58,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
    "module": "authoring-grant",
    "demo": false,
    "exports": [
@@ -245,15 +352,15 @@
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 38
+       "line": 40
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 48
+       "line": 50
       },
       {
        "file": "src/models/vein.ts",
-       "line": 48
+       "line": 49
       }
      ],
      "status": "used"
@@ -283,7 +390,7 @@
     {
      "name": "openReview",
      "kind": "function",
-     "line": 8,
+     "line": 13,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -291,7 +398,7 @@
     {
      "name": "openWorldReview",
      "kind": "function",
-     "line": 95,
+     "line": 100,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -299,7 +406,7 @@
     {
      "name": "WorldReviewProposal",
      "kind": "type",
-     "line": 116,
+     "line": 121,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -307,7 +414,7 @@
     {
      "name": "ReviewedConstruction",
      "kind": "type",
-     "line": 124,
+     "line": 129,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -315,7 +422,7 @@
     {
      "name": "ReviewedWorlds",
      "kind": "type",
-     "line": 129,
+     "line": 134,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -329,7 +436,7 @@
     {
      "name": "OperationDefinitionSchema",
      "kind": "const",
-     "line": 70,
+     "line": 89,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -337,7 +444,7 @@
     {
      "name": "OperationValuesSchema",
      "kind": "const",
-     "line": 75,
+     "line": 94,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -345,7 +452,7 @@
     {
      "name": "StructuralCommandSchema",
      "kind": "const",
-     "line": 80,
+     "line": 99,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -353,7 +460,7 @@
     {
      "name": "OperationDefinition",
      "kind": "type",
-     "line": 85,
+     "line": 104,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -361,7 +468,7 @@
     {
      "name": "OperationSource",
      "kind": "type",
-     "line": 86,
+     "line": 105,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -369,7 +476,7 @@
     {
      "name": "OperationValues",
      "kind": "type",
-     "line": 87,
+     "line": 106,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -377,7 +484,7 @@
     {
      "name": "OperationInput",
      "kind": "type",
-     "line": 88,
+     "line": 107,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -385,52 +492,7 @@
     {
      "name": "StructuralCommand",
      "kind": "type",
-     "line": 89,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "Invocation",
-     "kind": "class",
-     "line": 92,
-     "members": [
-      {
-       "name": "intent",
-       "used": true
-      },
-      {
-       "name": "changed",
-       "used": false
-      },
-      {
-       "name": "indirect",
-       "used": false
-      },
-      {
-       "name": "world",
-       "used": true
-      },
-      {
-       "name": "instances",
-       "used": true
-      }
-     ],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "StepEffect",
-     "kind": "type",
-     "line": 101,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "Candidate",
-     "kind": "type",
-     "line": 110,
+     "line": 108,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -438,7 +500,7 @@
     {
      "name": "CompiledOperation",
      "kind": "type",
-     "line": 117,
+     "line": 111,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -446,23 +508,7 @@
     {
      "name": "ReviewedOperation",
      "kind": "type",
-     "line": 120,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "AuthoringWorldChange",
-     "kind": "type",
-     "line": 137,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "WorldReviewView",
-     "kind": "type",
-     "line": 138,
+     "line": 114,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -470,7 +516,7 @@
     {
      "name": "Authoring",
      "kind": "class",
-     "line": 302,
+     "line": 284,
      "members": [
       {
        "name": "reviewed",
@@ -528,31 +574,23 @@
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 47
+       "line": 49
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 48
+       "line": 50
       },
       {
        "file": "src/models/vein.ts",
-       "line": 48
+       "line": 49
       }
      ],
      "status": "partly"
     },
     {
-     "name": "ViewProposal",
-     "kind": "type",
-     "line": 768,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
      "name": "ReviewedAuthoring",
      "kind": "type",
-     "line": 775,
+     "line": 750,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -560,7 +598,7 @@
     {
      "name": "OpenReview",
      "kind": "type",
-     "line": 783,
+     "line": 758,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -568,7 +606,7 @@
     {
      "name": "ReviewPorts",
      "kind": "type",
-     "line": 784,
+     "line": 759,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -576,7 +614,7 @@
     {
      "name": "DirectRequirements",
      "kind": "type",
-     "line": 785,
+     "line": 760,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -584,7 +622,7 @@
     {
      "name": "Feasibility",
      "kind": "type",
-     "line": 791,
+     "line": 766,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -592,7 +630,7 @@
     {
      "name": "ReviewedWorldAuthoring",
      "kind": "type",
-     "line": 798,
+     "line": 773,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -600,7 +638,7 @@
     {
      "name": "WorldAutomation",
      "kind": "type",
-     "line": 806,
+     "line": 781,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -608,7 +646,7 @@
     {
      "name": "Automation",
      "kind": "type",
-     "line": 830,
+     "line": 805,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -1346,7 +1384,7 @@
      "uses": [
       {
        "file": "src/models/vein.ts",
-       "line": 56
+       "line": 57
       }
      ],
      "status": "used"
@@ -1413,7 +1451,7 @@
      "uses": [
       {
        "file": "src/models/vein.ts",
-       "line": 57
+       "line": 58
       }
      ],
      "status": "used"
@@ -2499,7 +2537,7 @@
       },
       {
        "file": "src/models/base.ts",
-       "line": 118
+       "line": 82
       },
       {
        "file": "src/models/bind.ts",
@@ -2523,23 +2561,23 @@
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 25
+       "line": 27
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 26
+       "line": 28
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 33
+       "line": 35
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 59
+       "line": 61
       },
       {
        "file": "src/models/vein.ts",
-       "line": 31
+       "line": 32
       }
      ],
      "status": "used"
@@ -2560,7 +2598,7 @@
      "uses": [
       {
        "file": "src/models/unleash.ts",
-       "line": 20
+       "line": 22
       }
      ],
      "status": "used"
@@ -2573,19 +2611,19 @@
      "uses": [
       {
        "file": "src/models/unleash.ts",
-       "line": 38
+       "line": 40
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 48
+       "line": 50
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 56
+       "line": 58
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 57
+       "line": 59
       }
      ],
      "status": "used"
@@ -2631,7 +2669,7 @@
      "uses": [
       {
        "file": "src/models/unleash.ts",
-       "line": 21
+       "line": 23
       }
      ],
      "status": "used"
@@ -3015,6 +3053,28 @@
    ]
   },
   {
+   "module": "json",
+   "demo": false,
+   "exports": [
+    {
+     "name": "JsonInvalid",
+     "kind": "error",
+     "line": 3,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "parseJson",
+     "kind": "const",
+     "line": 11,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
    "module": "lens",
    "demo": false,
    "exports": [
@@ -3034,15 +3094,15 @@
       },
       {
        "file": "src/levels/lair.ts",
-       "line": 108
+       "line": 110
       },
       {
        "file": "src/levels/lair.ts",
-       "line": 142
+       "line": 144
       },
       {
        "file": "src/levels/lair.ts",
-       "line": 143
+       "line": 145
       }
      ],
      "status": "used"
@@ -3127,7 +3187,7 @@
      "uses": [
       {
        "file": "src/levels/lair.ts",
-       "line": 132
+       "line": 134
       }
      ],
      "status": "used"
@@ -3140,15 +3200,15 @@
      "uses": [
       {
        "file": "src/levels/lair.ts",
-       "line": 177
+       "line": 180
       },
       {
        "file": "src/levels/lair.ts",
-       "line": 193
+       "line": 197
       },
       {
        "file": "src/levels/lair.ts",
-       "line": 194
+       "line": 198
       }
      ],
      "status": "used"
@@ -3161,7 +3221,7 @@
      "uses": [
       {
        "file": "src/levels/lair.ts",
-       "line": 114
+       "line": 116
       }
      ],
      "status": "used"
@@ -3170,6 +3230,166 @@
      "name": "lensAt",
      "kind": "function",
      "line": 105,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "media-howler",
+   "demo": false,
+   "exports": [
+    {
+     "name": "howlerAudio",
+     "kind": "const",
+     "line": 59,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "media-image",
+   "demo": false,
+   "exports": [
+    {
+     "name": "pixiImage",
+     "kind": "const",
+     "line": 10,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "media-video",
+   "demo": false,
+   "exports": [
+    {
+     "name": "htmlVideo",
+     "kind": "const",
+     "line": 8,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "media",
+   "demo": false,
+   "exports": [
+    {
+     "name": "MediaKindSchema",
+     "kind": "const",
+     "line": 9,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MediaKind",
+     "kind": "type",
+     "line": 10,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MediaAssetSchema",
+     "kind": "const",
+     "line": 12,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MediaAsset",
+     "kind": "type",
+     "line": 22,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MediaUnavailable",
+     "kind": "error",
+     "line": 24,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MediaPort",
+     "kind": "type",
+     "line": 31,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MediaEventSchema",
+     "kind": "const",
+     "line": 36,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MediaEvent",
+     "kind": "type",
+     "line": 43,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AudioTrack",
+     "kind": "type",
+     "line": 50,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "AudioPort",
+     "kind": "type",
+     "line": 58,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "VideoHandle",
+     "kind": "type",
+     "line": 60,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "VideoPort",
+     "kind": "type",
+     "line": 67,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "MediaRegistry",
+     "kind": "type",
+     "line": 69,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "makeMediaRegistry",
+     "kind": "const",
+     "line": 77,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -3786,7 +4006,7 @@
     {
      "name": "compileOperations",
      "kind": "function",
-     "line": 370,
+     "line": 371,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -3948,9 +4168,25 @@
      "status": "unused"
     },
     {
+     "name": "OperationalRead",
+     "kind": "type",
+     "line": 89,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "CompiledSpatialQuery",
+     "kind": "type",
+     "line": 100,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
      "name": "CompiledOperationalQuery",
      "kind": "type",
-     "line": 88,
+     "line": 110,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -3958,7 +4194,7 @@
     {
      "name": "operationalResultMatches",
      "kind": "function",
-     "line": 94,
+     "line": 116,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -3966,7 +4202,7 @@
     {
      "name": "operationalKey",
      "kind": "const",
-     "line": 105,
+     "line": 130,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -3974,7 +4210,7 @@
     {
      "name": "compileOperationalQuery",
      "kind": "function",
-     "line": 116,
+     "line": 143,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -3988,7 +4224,7 @@
     {
      "name": "ExternalOperationBinding",
      "kind": "type",
-     "line": 107,
+     "line": 108,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -3996,7 +4232,7 @@
     {
      "name": "AdmissionReport",
      "kind": "type",
-     "line": 120,
+     "line": 121,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4004,7 +4240,7 @@
     {
      "name": "OperationWorkspace",
      "kind": "class",
-     "line": 156,
+     "line": 157,
      "members": [
       {
        "name": "open",
@@ -4116,7 +4352,7 @@
      "uses": [
       {
        "file": "src/models/vein.ts",
-       "line": 25
+       "line": 26
       }
      ],
      "status": "used"
@@ -4217,7 +4453,7 @@
      "uses": [
       {
        "file": "src/models/vein.ts",
-       "line": 40
+       "line": 41
       }
      ],
      "status": "used"
@@ -4425,7 +4661,7 @@
       },
       {
        "name": "anchor",
-       "used": false
+       "used": true
       },
       {
        "name": "control",
@@ -4472,20 +4708,16 @@
      "members": [],
      "uses": [
       {
-       "file": "src/models/base.ts",
-       "line": 5
-      },
-      {
-       "file": "src/models/base.ts",
-       "line": 78
-      },
-      {
        "file": "src/models/breath.ts",
-       "line": 43
+       "line": 45
+      },
+      {
+       "file": "src/models/trial.ts",
+       "line": 10
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 61
+       "line": 63
       }
      ],
      "status": "used"
@@ -4522,15 +4754,15 @@
      "uses": [
       {
        "file": "src/models/breath.ts",
-       "line": 78
+       "line": 80
       },
       {
        "file": "src/models/breath.ts",
-       "line": 101
+       "line": 103
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 85
+       "line": 87
       }
      ],
      "status": "used"
@@ -4590,12 +4822,8 @@
      "members": [],
      "uses": [
       {
-       "file": "src/models/base.ts",
-       "line": 3
-      },
-      {
-       "file": "src/models/base.ts",
-       "line": 79
+       "file": "src/models/trial.ts",
+       "line": 11
       }
      ],
      "status": "used"
@@ -4631,16 +4859,12 @@
      "members": [],
      "uses": [
       {
-       "file": "src/models/base.ts",
-       "line": 5
+       "file": "src/models/trial.ts",
+       "line": 16
       },
       {
-       "file": "src/models/base.ts",
-       "line": 84
-      },
-      {
-       "file": "src/models/base.ts",
-       "line": 85
+       "file": "src/models/trial.ts",
+       "line": 17
       }
      ],
      "status": "used"
@@ -4668,12 +4892,8 @@
      "members": [],
      "uses": [
       {
-       "file": "src/models/base.ts",
-       "line": 4
-      },
-      {
-       "file": "src/models/base.ts",
-       "line": 82
+       "file": "src/models/trial.ts",
+       "line": 14
       }
      ],
      "status": "used"
@@ -4681,7 +4901,7 @@
     {
      "name": "PhysicalTrial",
      "kind": "type",
-     "line": 934,
+     "line": 939,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4689,7 +4909,7 @@
     {
      "name": "PhysicalCheckpointEdit",
      "kind": "type",
-     "line": 1005,
+     "line": 1010,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4697,7 +4917,7 @@
     {
      "name": "physicalCheckpoint",
      "kind": "function",
-     "line": 1006,
+     "line": 1011,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4705,16 +4925,12 @@
     {
      "name": "checkpointPhysical",
      "kind": "function",
-     "line": 1052,
+     "line": 1057,
      "members": [],
      "uses": [
       {
-       "file": "src/models/base.ts",
-       "line": 3
-      },
-      {
-       "file": "src/models/base.ts",
-       "line": 102
+       "file": "src/models/trial.ts",
+       "line": 34
       }
      ],
      "status": "used"
@@ -4851,7 +5067,7 @@
     {
      "name": "LensSchema",
      "kind": "const",
-     "line": 25,
+     "line": 19,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4859,7 +5075,7 @@
     {
      "name": "TextStyleSchema",
      "kind": "const",
-     "line": 31,
+     "line": 25,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4867,7 +5083,7 @@
     {
      "name": "TextStyle",
      "kind": "type",
-     "line": 37,
+     "line": 31,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4875,7 +5091,7 @@
     {
      "name": "PresentationContentSchema",
      "kind": "const",
-     "line": 39,
+     "line": 33,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4883,7 +5099,7 @@
     {
      "name": "PresentationContent",
      "kind": "type",
-     "line": 65,
+     "line": 59,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4891,7 +5107,7 @@
     {
      "name": "PresentationSizingSchema",
      "kind": "const",
-     "line": 67,
+     "line": 61,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4899,7 +5115,7 @@
     {
      "name": "PresentationSizing",
      "kind": "type",
-     "line": 79,
+     "line": 73,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4907,7 +5123,7 @@
     {
      "name": "PresentationSpaceSchema",
      "kind": "const",
-     "line": 81,
+     "line": 75,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4915,7 +5131,7 @@
     {
      "name": "PresentationSpace",
      "kind": "type",
-     "line": 98,
+     "line": 92,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4923,7 +5139,7 @@
     {
      "name": "PresentationRangeSchema",
      "kind": "const",
-     "line": 100,
+     "line": 94,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4931,7 +5147,7 @@
     {
      "name": "PresentationRange",
      "kind": "type",
-     "line": 104,
+     "line": 98,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4939,7 +5155,7 @@
     {
      "name": "PresentationBindingSchema",
      "kind": "const",
-     "line": 106,
+     "line": 100,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4947,7 +5163,7 @@
     {
      "name": "PresentationBinding",
      "kind": "type",
-     "line": 125,
+     "line": 119,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4955,7 +5171,7 @@
     {
      "name": "AppearancePropertySchema",
      "kind": "const",
-     "line": 128,
+     "line": 122,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4963,7 +5179,7 @@
     {
      "name": "AppearanceProperty",
      "kind": "type",
-     "line": 142,
+     "line": 136,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4971,7 +5187,7 @@
     {
      "name": "AppearanceLayerSchema",
      "kind": "const",
-     "line": 143,
+     "line": 137,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4979,7 +5195,7 @@
     {
      "name": "AppearanceLayer",
      "kind": "type",
-     "line": 147,
+     "line": 141,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4987,7 +5203,7 @@
     {
      "name": "AppearanceDefinitionSchema",
      "kind": "const",
-     "line": 148,
+     "line": 142,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -4995,7 +5211,7 @@
     {
      "name": "AppearanceDefinition",
      "kind": "type",
-     "line": 154,
+     "line": 148,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5003,7 +5219,7 @@
     {
      "name": "AppearanceRefSchema",
      "kind": "const",
-     "line": 155,
+     "line": 149,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5011,7 +5227,7 @@
     {
      "name": "AppearanceRef",
      "kind": "type",
-     "line": 160,
+     "line": 154,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5019,7 +5235,7 @@
     {
      "name": "PresentationClipSchema",
      "kind": "const",
-     "line": 162,
+     "line": 156,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5027,7 +5243,7 @@
     {
      "name": "PresentationClip",
      "kind": "type",
-     "line": 168,
+     "line": 162,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5035,7 +5251,7 @@
     {
      "name": "PresentationLayerSchema",
      "kind": "const",
-     "line": 170,
+     "line": 164,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5043,7 +5259,7 @@
     {
      "name": "PresentationLayer",
      "kind": "type",
-     "line": 175,
+     "line": 169,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5051,7 +5267,7 @@
     {
      "name": "InteractionGeometrySchema",
      "kind": "const",
-     "line": 177,
+     "line": 171,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5059,7 +5275,7 @@
     {
      "name": "InteractionGeometry",
      "kind": "type",
-     "line": 190,
+     "line": 184,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5067,7 +5283,7 @@
     {
      "name": "PresentationInteractionSchema",
      "kind": "const",
-     "line": 191,
+     "line": 185,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5075,7 +5291,7 @@
     {
      "name": "PresentationInteraction",
      "kind": "type",
-     "line": 198,
+     "line": 192,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5083,7 +5299,7 @@
     {
      "name": "PresentationVisibilitySchema",
      "kind": "const",
-     "line": 200,
+     "line": 194,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5091,7 +5307,7 @@
     {
      "name": "PresentationVisibility",
      "kind": "type",
-     "line": 206,
+     "line": 200,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5099,7 +5315,7 @@
     {
      "name": "PresentationAccessibilitySchema",
      "kind": "const",
-     "line": 208,
+     "line": 202,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5107,7 +5323,7 @@
     {
      "name": "PresentationAccessibility",
      "kind": "type",
-     "line": 214,
+     "line": 208,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5115,7 +5331,7 @@
     {
      "name": "RepresentationSchema",
      "kind": "const",
-     "line": 216,
+     "line": 210,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5123,7 +5339,7 @@
     {
      "name": "Representation",
      "kind": "type",
-     "line": 229,
+     "line": 223,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5131,7 +5347,7 @@
     {
      "name": "PresentationExtensionUseSchema",
      "kind": "const",
-     "line": 231,
+     "line": 225,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5139,7 +5355,7 @@
     {
      "name": "PresentationExtensionUse",
      "kind": "type",
-     "line": 236,
+     "line": 230,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5147,7 +5363,7 @@
     {
      "name": "PresentationAnimationSchema",
      "kind": "const",
-     "line": 238,
+     "line": 232,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5155,7 +5371,7 @@
     {
      "name": "PresentationAnimation",
      "kind": "type",
-     "line": 253,
+     "line": 247,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5163,7 +5379,7 @@
     {
      "name": "AudioSourceSchema",
      "kind": "const",
-     "line": 255,
+     "line": 249,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5171,7 +5387,7 @@
     {
      "name": "AudioSource",
      "kind": "type",
-     "line": 267,
+     "line": 261,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5179,7 +5395,7 @@
     {
      "name": "PresentationLayoutSchema",
      "kind": "const",
-     "line": 269,
+     "line": 263,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5187,7 +5403,7 @@
     {
      "name": "PresentationLayout",
      "kind": "type",
-     "line": 276,
+     "line": 270,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5195,7 +5411,7 @@
     {
      "name": "PresentationBudgetSchema",
      "kind": "const",
-     "line": 278,
+     "line": 272,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5203,7 +5419,7 @@
     {
      "name": "PresentationBudget",
      "kind": "type",
-     "line": 289,
+     "line": 283,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5211,7 +5427,7 @@
     {
      "name": "PresentationAssetSchema",
      "kind": "const",
-     "line": 291,
+     "line": 285,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5219,7 +5435,7 @@
     {
      "name": "PresentationAsset",
      "kind": "type",
-     "line": 297,
+     "line": 291,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5227,7 +5443,7 @@
     {
      "name": "PresentationSyncSchema",
      "kind": "const",
-     "line": 299,
+     "line": 293,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5235,7 +5451,7 @@
     {
      "name": "PresentationSync",
      "kind": "type",
-     "line": 303,
+     "line": 297,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5243,7 +5459,7 @@
     {
      "name": "PresentationTemplateSchema",
      "kind": "const",
-     "line": 311,
+     "line": 305,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5251,7 +5467,7 @@
     {
      "name": "PresentationTemplate",
      "kind": "type",
-     "line": 334,
+     "line": 328,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5259,7 +5475,7 @@
     {
      "name": "PresentationItemSchema",
      "kind": "const",
-     "line": 336,
+     "line": 330,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5267,7 +5483,7 @@
     {
      "name": "PresentationItem",
      "kind": "type",
-     "line": 340,
+     "line": 334,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5275,7 +5491,7 @@
     {
      "name": "PresentationRepeatSchema",
      "kind": "const",
-     "line": 342,
+     "line": 336,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5283,7 +5499,7 @@
     {
      "name": "PresentationRepeat",
      "kind": "type",
-     "line": 350,
+     "line": 344,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5291,7 +5507,7 @@
     {
      "name": "PresentationRecordsSchema",
      "kind": "const",
-     "line": 352,
+     "line": 346,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5299,7 +5515,7 @@
     {
      "name": "PresentationRecords",
      "kind": "type",
-     "line": 362,
+     "line": 356,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5307,7 +5523,7 @@
     {
      "name": "PresentationRejected",
      "kind": "error",
-     "line": 364,
+     "line": 358,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5315,7 +5531,7 @@
     {
      "name": "decodePresentationRecords",
      "kind": "function",
-     "line": 380,
+     "line": 374,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5323,7 +5539,7 @@
     {
      "name": "PresentationBox",
      "kind": "type",
-     "line": 392,
+     "line": 386,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5331,7 +5547,7 @@
     {
      "name": "ResolvedAppearance",
      "kind": "type",
-     "line": 393,
+     "line": 387,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5339,7 +5555,7 @@
     {
      "name": "ResolvedContent",
      "kind": "type",
-     "line": 398,
+     "line": 392,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5347,7 +5563,7 @@
     {
      "name": "PresentedItem",
      "kind": "type",
-     "line": 416,
+     "line": 410,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5355,7 +5571,7 @@
     {
      "name": "AudioPlanEntry",
      "kind": "type",
-     "line": 438,
+     "line": 432,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5363,7 +5579,7 @@
     {
      "name": "AccessibilityNode",
      "kind": "type",
-     "line": 450,
+     "line": 444,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5371,7 +5587,7 @@
     {
      "name": "ResourceRequest",
      "kind": "type",
-     "line": 460,
+     "line": 454,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5379,7 +5595,7 @@
     {
      "name": "BudgetReport",
      "kind": "type",
-     "line": 467,
+     "line": 461,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5387,7 +5603,7 @@
     {
      "name": "PresentationFrame",
      "kind": "type",
-     "line": 475,
+     "line": 469,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5395,7 +5611,7 @@
     {
      "name": "PresentationContext",
      "kind": "type",
-     "line": 487,
+     "line": 481,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5403,7 +5619,7 @@
     {
      "name": "resolveAppearance",
      "kind": "function",
-     "line": 529,
+     "line": 523,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5411,7 +5627,7 @@
     {
      "name": "evaluateBinding",
      "kind": "function",
-     "line": 617,
+     "line": 611,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5419,7 +5635,7 @@
     {
      "name": "selectRepresentation",
      "kind": "function",
-     "line": 647,
+     "line": 641,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5427,7 +5643,7 @@
     {
      "name": "measureContent",
      "kind": "function",
-     "line": 665,
+     "line": 659,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5435,7 +5651,7 @@
     {
      "name": "measureItem",
      "kind": "function",
-     "line": 683,
+     "line": 677,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5443,7 +5659,7 @@
     {
      "name": "NamedAnchor",
      "kind": "type",
-     "line": 706,
+     "line": 700,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5451,7 +5667,7 @@
     {
      "name": "namedAnchor",
      "kind": "function",
-     "line": 716,
+     "line": 710,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5459,7 +5675,7 @@
     {
      "name": "measurementAdoption",
      "kind": "function",
-     "line": 731,
+     "line": 725,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5467,7 +5683,7 @@
     {
      "name": "layoutItems",
      "kind": "function",
-     "line": 740,
+     "line": 734,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5475,7 +5691,7 @@
     {
      "name": "clipContains",
      "kind": "function",
-     "line": 875,
+     "line": 869,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5483,7 +5699,7 @@
     {
      "name": "hitTest",
      "kind": "function",
-     "line": 893,
+     "line": 887,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5491,7 +5707,7 @@
     {
      "name": "accessibilityNodes",
      "kind": "function",
-     "line": 934,
+     "line": 928,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5499,7 +5715,7 @@
     {
      "name": "TransitionState",
      "kind": "type",
-     "line": 960,
+     "line": 954,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5507,7 +5723,7 @@
     {
      "name": "startTransition",
      "kind": "function",
-     "line": 969,
+     "line": 963,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5515,7 +5731,7 @@
     {
      "name": "sampleTransition",
      "kind": "function",
-     "line": 978,
+     "line": 972,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5523,7 +5739,7 @@
     {
      "name": "retargetTransition",
      "kind": "function",
-     "line": 991,
+     "line": 985,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5531,7 +5747,7 @@
     {
      "name": "continueFocus",
      "kind": "function",
-     "line": 1009,
+     "line": 1003,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5539,7 +5755,7 @@
     {
      "name": "spatialGain",
      "kind": "function",
-     "line": 1031,
+     "line": 1025,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5547,7 +5763,7 @@
     {
      "name": "animationValues",
      "kind": "function",
-     "line": 1048,
+     "line": 1042,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5555,7 +5771,7 @@
     {
      "name": "syncTime",
      "kind": "function",
-     "line": 1068,
+     "line": 1062,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5563,7 +5779,7 @@
     {
      "name": "createExtensionRegistry",
      "kind": "function",
-     "line": 1078,
+     "line": 1072,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5571,7 +5787,7 @@
     {
      "name": "ExtensionRegistry",
      "kind": "type",
-     "line": 1088,
+     "line": 1082,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5579,7 +5795,7 @@
     {
      "name": "validateExtensions",
      "kind": "function",
-     "line": 1090,
+     "line": 1084,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5587,7 +5803,7 @@
     {
      "name": "replaceItemText",
      "kind": "function",
-     "line": 1099,
+     "line": 1093,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5595,7 +5811,7 @@
     {
      "name": "assetRequests",
      "kind": "function",
-     "line": 1116,
+     "line": 1110,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5603,7 +5819,7 @@
     {
      "name": "compilePresentation",
      "kind": "function",
-     "line": 1177,
+     "line": 1171,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5611,7 +5827,7 @@
     {
      "name": "budgetReport",
      "kind": "function",
-     "line": 1393,
+     "line": 1387,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5619,7 +5835,7 @@
     {
      "name": "applyFidelity",
      "kind": "function",
-     "line": 1445,
+     "line": 1439,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5627,7 +5843,7 @@
     {
      "name": "accessibilityTree",
      "kind": "function",
-     "line": 1458,
+     "line": 1452,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5635,7 +5851,7 @@
     {
      "name": "presentationReferences",
      "kind": "function",
-     "line": 1468,
+     "line": 1462,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5643,7 +5859,7 @@
     {
      "name": "presentationTargets",
      "kind": "function",
-     "line": 1486,
+     "line": 1480,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5651,7 +5867,7 @@
     {
      "name": "findPresentationItem",
      "kind": "function",
-     "line": 1493,
+     "line": 1487,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5659,7 +5875,7 @@
     {
      "name": "syncGroupTime",
      "kind": "function",
-     "line": 1500,
+     "line": 1494,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5667,7 +5883,7 @@
     {
      "name": "OpenPresentationState",
      "kind": "type",
-     "line": 1508,
+     "line": 1502,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5675,7 +5891,7 @@
     {
      "name": "openPresentationState",
      "kind": "const",
-     "line": 1517,
+     "line": 1511,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5683,7 +5899,7 @@
     {
      "name": "PresentationState",
      "kind": "type",
-     "line": 1549,
+     "line": 1543,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5691,7 +5907,7 @@
     {
      "name": "parameterRejection",
      "kind": "function",
-     "line": 1551,
+     "line": 1545,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5705,7 +5921,7 @@
     {
      "name": "Face",
      "kind": "type",
-     "line": 4,
+     "line": 3,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5713,7 +5929,7 @@
     {
      "name": "Region",
      "kind": "type",
-     "line": 7,
+     "line": 6,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5721,7 +5937,7 @@
     {
      "name": "CoverageRejected",
      "kind": "error",
-     "line": 10,
+     "line": 9,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5729,7 +5945,7 @@
     {
      "name": "rectangleCoverage",
      "kind": "function",
-     "line": 64,
+     "line": 63,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5743,7 +5959,7 @@
     {
      "name": "reconcileParticipants",
      "kind": "function",
-     "line": 62,
+     "line": 61,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5751,7 +5967,7 @@
    ]
   },
   {
-   "module": "relationship-participants",
+   "module": "relationship-participant-records",
    "demo": false,
    "exports": [
     {
@@ -5786,11 +6002,17 @@
      ],
      "uses": [],
      "status": "unused"
-    },
+    }
+   ]
+  },
+  {
+   "module": "relationship-participants",
+   "demo": false,
+   "exports": [
     {
      "name": "ParticipantStatus",
      "kind": "type",
-     "line": 40,
+     "line": 18,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5798,7 +6020,7 @@
     {
      "name": "bindParticipantAnchors",
      "kind": "function",
-     "line": 48,
+     "line": 26,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5806,7 +6028,7 @@
     {
      "name": "invalidateParticipantBinding",
      "kind": "function",
-     "line": 67,
+     "line": 45,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -5814,7 +6036,7 @@
     {
      "name": "withParticipants",
      "kind": "function",
-     "line": 102,
+     "line": 80,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6089,16 +6311,16 @@
     {
      "name": "ReusableDefinition",
      "kind": "const",
-     "line": 31,
+     "line": 32,
      "members": [],
      "uses": [
       {
        "file": "src/models/unleash.ts",
-       "line": 19
+       "line": 21
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 35
+       "line": 37
       }
      ],
      "status": "used"
@@ -6106,7 +6328,7 @@
     {
      "name": "ReusableRecordsSchema",
      "kind": "const",
-     "line": 80,
+     "line": 81,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6114,7 +6336,7 @@
     {
      "name": "DetachedRecord",
      "kind": "type",
-     "line": 89,
+     "line": 90,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6122,7 +6344,7 @@
     {
      "name": "ReusableCommand",
      "kind": "const",
-     "line": 90,
+     "line": 91,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6130,16 +6352,16 @@
     {
      "name": "ReusableDefinition",
      "kind": "type",
-     "line": 146,
+     "line": 147,
      "members": [],
      "uses": [
       {
        "file": "src/models/unleash.ts",
-       "line": 19
+       "line": 21
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 35
+       "line": 37
       }
      ],
      "status": "used"
@@ -6147,7 +6369,7 @@
     {
      "name": "ReusableRecords",
      "kind": "type",
-     "line": 147,
+     "line": 148,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6155,7 +6377,7 @@
     {
      "name": "detachedRecords",
      "kind": "function",
-     "line": 149,
+     "line": 150,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6163,7 +6385,7 @@
     {
      "name": "ReusableCommand",
      "kind": "type",
-     "line": 154,
+     "line": 155,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6171,7 +6393,7 @@
     {
      "name": "ReusableRejected",
      "kind": "error",
-     "line": 168,
+     "line": 169,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6179,7 +6401,7 @@
     {
      "name": "reusableFailure",
      "kind": "const",
-     "line": 183,
+     "line": 184,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6187,7 +6409,7 @@
     {
      "name": "isReusableMemberId",
      "kind": "const",
-     "line": 193,
+     "line": 194,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6195,7 +6417,7 @@
     {
      "name": "ReusableMemberRef",
      "kind": "type",
-     "line": 194,
+     "line": 195,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6203,7 +6425,7 @@
     {
      "name": "reusableMemberRef",
      "kind": "function",
-     "line": 201,
+     "line": 202,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6211,7 +6433,7 @@
     {
      "name": "isDetachedMember",
      "kind": "function",
-     "line": 219,
+     "line": 218,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6219,7 +6441,7 @@
     {
      "name": "raiseMemberFloors",
      "kind": "function",
-     "line": 613,
+     "line": 612,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6227,7 +6449,7 @@
     {
      "name": "restoreReusables",
      "kind": "function",
-     "line": 632,
+     "line": 631,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6235,7 +6457,7 @@
     {
      "name": "prepareReusableEdit",
      "kind": "function",
-     "line": 833,
+     "line": 832,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6243,7 +6465,7 @@
     {
      "name": "validateReusableWorld",
      "kind": "function",
-     "line": 1013,
+     "line": 1012,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6251,7 +6473,7 @@
     {
      "name": "retainSolvedPlacements",
      "kind": "function",
-     "line": 1137,
+     "line": 1136,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6259,7 +6481,7 @@
     {
      "name": "resetPlacement",
      "kind": "function",
-     "line": 1181,
+     "line": 1180,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6267,7 +6489,7 @@
     {
      "name": "checkReusableReferences",
      "kind": "function",
-     "line": 1207,
+     "line": 1206,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6275,7 +6497,7 @@
     {
      "name": "reusableAnchor",
      "kind": "function",
-     "line": 1225,
+     "line": 1224,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6368,7 +6590,7 @@
       },
       {
        "file": "src/models/base.ts",
-       "line": 116
+       "line": 80
       }
      ],
      "status": "used"
@@ -6496,105 +6718,9 @@
    "demo": false,
    "exports": [
     {
-     "name": "AuthoredAnchorSchema",
-     "kind": "const",
-     "line": 33,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "SemanticAnchorSchema",
-     "kind": "const",
-     "line": 39,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "SemanticAnchor",
-     "kind": "type",
-     "line": 40,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "SelectionId",
-     "kind": "const",
-     "line": 41,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "SelectionId",
-     "kind": "type",
-     "line": 42,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "SemanticTargetSchema",
-     "kind": "const",
-     "line": 50,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "SemanticTarget",
-     "kind": "type",
-     "line": 57,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "SemanticDependency",
-     "kind": "type",
-     "line": 58,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "SemanticTargetKind",
-     "kind": "type",
-     "line": 59,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "semanticDependencyKey",
-     "kind": "const",
-     "line": 60,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "semanticTargetKey",
-     "kind": "const",
-     "line": 62,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "SemanticBindingSchema",
-     "kind": "const",
-     "line": 64,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
      "name": "SemanticReferenceSchema",
      "kind": "const",
-     "line": 80,
+     "line": 71,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6602,7 +6728,7 @@
     {
      "name": "NamedSelectionReferenceSchema",
      "kind": "const",
-     "line": 81,
+     "line": 72,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6610,7 +6736,7 @@
     {
      "name": "SemanticReference",
      "kind": "type",
-     "line": 82,
+     "line": 73,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6618,7 +6744,7 @@
     {
      "name": "NamedSelectionReference",
      "kind": "type",
-     "line": 83,
+     "line": 74,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6626,23 +6752,7 @@
     {
      "name": "SemanticWorldView",
      "kind": "type",
-     "line": 85,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "SemanticMappingSchema",
-     "kind": "const",
-     "line": 100,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "SemanticMapping",
-     "kind": "type",
-     "line": 101,
+     "line": 77,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6650,7 +6760,7 @@
     {
      "name": "SemanticView",
      "kind": "type",
-     "line": 102,
+     "line": 97,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6658,7 +6768,7 @@
     {
      "name": "ResolvedSemanticTarget",
      "kind": "type",
-     "line": 117,
+     "line": 112,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6666,7 +6776,7 @@
     {
      "name": "semanticTargets",
      "kind": "function",
-     "line": 139,
+     "line": 134,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6674,7 +6784,7 @@
     {
      "name": "resolveSemanticTarget",
      "kind": "function",
-     "line": 145,
+     "line": 140,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6682,23 +6792,7 @@
     {
      "name": "SemanticDependencies",
      "kind": "type",
-     "line": 229,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "SemanticIssueSchema",
-     "kind": "const",
-     "line": 232,
-     "members": [],
-     "uses": [],
-     "status": "unused"
-    },
-    {
-     "name": "SemanticIssue",
-     "kind": "type",
-     "line": 249,
+     "line": 224,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6706,7 +6800,7 @@
     {
      "name": "SemanticResult",
      "kind": "type",
-     "line": 250,
+     "line": 225,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6714,7 +6808,7 @@
     {
      "name": "semanticResultMatches",
      "kind": "function",
-     "line": 258,
+     "line": 233,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6722,7 +6816,7 @@
     {
      "name": "resolveSemanticMembers",
      "kind": "function",
-     "line": 324,
+     "line": 299,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6730,7 +6824,7 @@
     {
      "name": "captureSemanticDependencies",
      "kind": "function",
-     "line": 348,
+     "line": 323,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6738,7 +6832,7 @@
     {
      "name": "resolveSemanticReference",
      "kind": "function",
-     "line": 364,
+     "line": 339,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6746,7 +6840,7 @@
     {
      "name": "SemanticExpression",
      "kind": "type",
-     "line": 440,
+     "line": 415,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6754,7 +6848,7 @@
     {
      "name": "SemanticExpressionSchema",
      "kind": "const",
-     "line": 441,
+     "line": 416,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6762,7 +6856,7 @@
     {
      "name": "SemanticQuerySchema",
      "kind": "const",
-     "line": 479,
+     "line": 454,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6770,7 +6864,7 @@
     {
      "name": "SemanticQuery",
      "kind": "type",
-     "line": 483,
+     "line": 458,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6778,7 +6872,7 @@
     {
      "name": "NamedSelectionSchema",
      "kind": "const",
-     "line": 485,
+     "line": 460,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6786,7 +6880,7 @@
     {
      "name": "NamedSelection",
      "kind": "type",
-     "line": 501,
+     "line": 476,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6794,7 +6888,7 @@
     {
      "name": "evaluateNamedSelection",
      "kind": "function",
-     "line": 566,
+     "line": 541,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6802,7 +6896,7 @@
     {
      "name": "invalidateNamedSelection",
      "kind": "function",
-     "line": 663,
+     "line": 638,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6810,7 +6904,7 @@
     {
      "name": "semanticQueryDependencies",
      "kind": "function",
-     "line": 696,
+     "line": 671,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6818,7 +6912,7 @@
     {
      "name": "describeSelectionReads",
      "kind": "function",
-     "line": 725,
+     "line": 700,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6826,7 +6920,7 @@
     {
      "name": "mapSemanticGeometry",
      "kind": "function",
-     "line": 798,
+     "line": 773,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6834,7 +6928,7 @@
     {
      "name": "semanticComparisonMatrix",
      "kind": "function",
-     "line": 813,
+     "line": 788,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6842,7 +6936,7 @@
     {
      "name": "SemanticQueryRejected",
      "kind": "class",
-     "line": 1103,
+     "line": 1078,
      "members": [
       {
        "name": "issue",
@@ -6855,7 +6949,7 @@
     {
      "name": "CompiledSemanticQuery",
      "kind": "type",
-     "line": 1110,
+     "line": 1085,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6863,7 +6957,7 @@
     {
      "name": "compileSemanticQuery",
      "kind": "function",
-     "line": 1118,
+     "line": 1093,
      "members": [],
      "uses": [
       {
@@ -6880,7 +6974,7 @@
       },
       {
        "file": "src/models/base.ts",
-       "line": 115
+       "line": 79
       }
      ],
      "status": "used"
@@ -6888,7 +6982,7 @@
     {
      "name": "compileSemanticQuery",
      "kind": "function",
-     "line": 1122,
+     "line": 1097,
      "members": [],
      "uses": [
       {
@@ -6905,7 +6999,7 @@
       },
       {
        "file": "src/models/base.ts",
-       "line": 115
+       "line": 79
       }
      ],
      "status": "used"
@@ -6913,7 +7007,7 @@
     {
      "name": "compileSemanticQuery",
      "kind": "function",
-     "line": 1126,
+     "line": 1101,
      "members": [],
      "uses": [
       {
@@ -6930,7 +7024,7 @@
       },
       {
        "file": "src/models/base.ts",
-       "line": 115
+       "line": 79
       }
      ],
      "status": "used"
@@ -6938,7 +7032,7 @@
     {
      "name": "compileSemanticQuery",
      "kind": "function",
-     "line": 1129,
+     "line": 1104,
      "members": [],
      "uses": [
       {
@@ -6955,7 +7049,7 @@
       },
       {
        "file": "src/models/base.ts",
-       "line": 115
+       "line": 79
       }
      ],
      "status": "used"
@@ -6963,7 +7057,7 @@
     {
      "name": "SemanticReadScope",
      "kind": "type",
-     "line": 1254,
+     "line": 1229,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6971,7 +7065,7 @@
     {
      "name": "SemanticReader",
      "kind": "type",
-     "line": 1258,
+     "line": 1233,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -6979,7 +7073,7 @@
     {
      "name": "readSemanticView",
      "kind": "function",
-     "line": 1267,
+     "line": 1242,
      "members": [],
      "uses": [
       {
@@ -6996,7 +7090,7 @@
       },
       {
        "file": "src/models/base.ts",
-       "line": 114
+       "line": 78
       }
      ],
      "status": "used"
@@ -7004,7 +7098,7 @@
     {
      "name": "subscribeSemanticQuery",
      "kind": "function",
-     "line": 1287,
+     "line": 1262,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -7012,7 +7106,7 @@
     {
      "name": "subscribeSemanticQuery",
      "kind": "function",
-     "line": 1293,
+     "line": 1268,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -7020,7 +7114,7 @@
     {
      "name": "subscribeSemanticQuery",
      "kind": "function",
-     "line": 1299,
+     "line": 1274,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -7028,7 +7122,7 @@
     {
      "name": "OperationalQueryChange",
      "kind": "type",
-     "line": 1450,
+     "line": 1425,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -7036,7 +7130,181 @@
     {
      "name": "SemanticQueryChange",
      "kind": "type",
-     "line": 1459,
+     "line": 1434,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    }
+   ]
+  },
+  {
+   "module": "semantic-records",
+   "demo": false,
+   "exports": [
+    {
+     "name": "AuthoredAnchorSchema",
+     "kind": "const",
+     "line": 12,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticAnchorSchema",
+     "kind": "const",
+     "line": 18,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticAnchor",
+     "kind": "type",
+     "line": 19,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SelectionId",
+     "kind": "const",
+     "line": 21,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SelectionId",
+     "kind": "type",
+     "line": 22,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticBindingSchema",
+     "kind": "const",
+     "line": 24,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticBinding",
+     "kind": "type",
+     "line": 25,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticMappingSchema",
+     "kind": "const",
+     "line": 27,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticMapping",
+     "kind": "type",
+     "line": 28,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "NodeTargetSchema",
+     "kind": "const",
+     "line": 30,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SelectionTargetSchema",
+     "kind": "const",
+     "line": 35,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticTargetSchema",
+     "kind": "const",
+     "line": 41,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticTarget",
+     "kind": "type",
+     "line": 48,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticDependency",
+     "kind": "type",
+     "line": 49,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticTargetKind",
+     "kind": "type",
+     "line": 50,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "semanticDependencyKey",
+     "kind": "const",
+     "line": 51,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "semanticTargetKey",
+     "kind": "const",
+     "line": 53,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SpatialOperationSchema",
+     "kind": "const",
+     "line": 55,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SpatialOperation",
+     "kind": "type",
+     "line": 62,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticIssueSchema",
+     "kind": "const",
+     "line": 64,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
+     "name": "SemanticIssue",
+     "kind": "type",
+     "line": 81,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -7229,7 +7497,7 @@
      "uses": [
       {
        "file": "src/models/vein.ts",
-       "line": 86
+       "line": 87
       }
      ],
      "status": "used"
@@ -7242,7 +7510,7 @@
      "uses": [
       {
        "file": "src/models/vein.ts",
-       "line": 87
+       "line": 88
       }
      ],
      "status": "used"
@@ -7279,7 +7547,7 @@
      "uses": [
       {
        "file": "src/models/vein.ts",
-       "line": 86
+       "line": 87
       }
      ],
      "status": "used"
@@ -7300,7 +7568,7 @@
      "uses": [
       {
        "file": "src/models/vein.ts",
-       "line": 91
+       "line": 92
       }
      ],
      "status": "used"
@@ -7426,7 +7694,7 @@
     {
      "name": "SimulationSession",
      "kind": "type",
-     "line": 251,
+     "line": 252,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -7651,15 +7919,15 @@
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 25
+       "line": 27
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 26
+       "line": 28
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 38
+       "line": 40
       }
      ],
      "status": "used"
@@ -8072,7 +8340,7 @@
       },
       {
        "name": "anchor",
-       "used": false
+       "used": true
       },
       {
        "name": "bindProjectedGrab",
@@ -8137,7 +8405,7 @@
     {
      "name": "makeTextureAssets",
      "kind": "const",
-     "line": 56,
+     "line": 57,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -8145,7 +8413,7 @@
     {
      "name": "TextureAssets",
      "kind": "type",
-     "line": 66,
+     "line": 67,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -8153,7 +8421,7 @@
     {
      "name": "image",
      "kind": "const",
-     "line": 68,
+     "line": 69,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -8161,7 +8429,7 @@
     {
      "name": "pattern",
      "kind": "const",
-     "line": 72,
+     "line": 73,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -8311,7 +8579,7 @@
     {
      "name": "WORLD_DOCUMENT_VERSION",
      "kind": "const",
-     "line": 25,
+     "line": 30,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -8319,7 +8587,7 @@
     {
      "name": "WorldEntranceSchema",
      "kind": "const",
-     "line": 27,
+     "line": 32,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -8327,7 +8595,7 @@
     {
      "name": "WorldDocumentSchema",
      "kind": "const",
-     "line": 38,
+     "line": 43,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -8335,7 +8603,7 @@
     {
      "name": "WorldDocument",
      "kind": "type",
-     "line": 55,
+     "line": 60,
      "members": [],
      "uses": [
       {
@@ -8352,7 +8620,7 @@
     {
      "name": "WorldSource",
      "kind": "type",
-     "line": 56,
+     "line": 61,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -8360,7 +8628,7 @@
     {
      "name": "WorldNode",
      "kind": "type",
-     "line": 57,
+     "line": 62,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -8368,7 +8636,7 @@
     {
      "name": "WorldPath",
      "kind": "type",
-     "line": 58,
+     "line": 63,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -8376,7 +8644,7 @@
     {
      "name": "WorldEntrance",
      "kind": "type",
-     "line": 59,
+     "line": 64,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -8384,7 +8652,7 @@
     {
      "name": "StructuralBlocker",
      "kind": "type",
-     "line": 79,
+     "line": 84,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -8392,7 +8660,7 @@
     {
      "name": "WorldRejected",
      "kind": "class",
-     "line": 93,
+     "line": 98,
      "members": [
       {
        "name": "world",
@@ -8466,19 +8734,27 @@
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 52
+       "line": 54
       },
       {
        "file": "src/models/vein.ts",
-       "line": 52
+       "line": 53
       }
      ],
      "status": "partly"
     },
     {
+     "name": "encodeWorld",
+     "kind": "const",
+     "line": 118,
+     "members": [],
+     "uses": [],
+     "status": "unused"
+    },
+    {
      "name": "writeWorld",
      "kind": "const",
-     "line": 113,
+     "line": 119,
      "members": [],
      "uses": [
       {
@@ -8491,7 +8767,7 @@
     {
      "name": "decodeWorld",
      "kind": "function",
-     "line": 115,
+     "line": 121,
      "members": [],
      "uses": [],
      "status": "unused"
@@ -8499,7 +8775,7 @@
     {
      "name": "readWorld",
      "kind": "function",
-     "line": 133,
+     "line": 139,
      "members": [],
      "uses": [
       {
@@ -8512,7 +8788,7 @@
     {
      "name": "emptyWorld",
      "kind": "function",
-     "line": 141,
+     "line": 145,
      "members": [],
      "uses": [
       {
@@ -8521,7 +8797,7 @@
       },
       {
        "file": "src/models/breath.ts",
-       "line": 29
+       "line": 31
       },
       {
        "file": "src/models/lair.ts",
@@ -8537,11 +8813,11 @@
       },
       {
        "file": "src/models/unleash.ts",
-       "line": 37
+       "line": 39
       },
       {
        "file": "src/models/vein.ts",
-       "line": 29
+       "line": 30
       }
      ],
      "status": "used"
@@ -8644,12 +8920,12 @@
        "line": 3
       },
       {
-       "file": "src/models/base.ts",
-       "line": 80
+       "file": "src/models/trial.ts",
+       "line": 12
       },
       {
-       "file": "src/models/base.ts",
-       "line": 102
+       "file": "src/models/trial.ts",
+       "line": 34
       }
      ],
      "status": "used"
@@ -8742,7 +9018,7 @@
      "uses": [
       {
        "file": "src/levels/lair.ts",
-       "line": 178
+       "line": 181
       }
      ],
      "status": "used"
@@ -8771,11 +9047,11 @@
      "uses": [
       {
        "file": "src/levels/lair.ts",
-       "line": 38
+       "line": 40
       },
       {
        "file": "src/levels/lair.ts",
-       "line": 61
+       "line": 63
       }
      ],
      "status": "used"
@@ -8905,7 +9181,7 @@
      "uses": [
       {
        "file": "src/levels/lair.ts",
-       "line": 95
+       "line": 97
       }
      ],
      "status": "partly"

@@ -662,8 +662,10 @@ export function startPhysicalTrial(
       constraints.set(spec.id, joint);
     }
     const joined = new Map<number, string>();
-    for (const [id, constraint] of constraints)
+    for (const [id, constraint] of constraints) {
+      // SAFETY: Nape exposes the constraint id on the runtime object but not in its public type.
       joined.set((constraint as unknown as { id: number }).id, id);
+    }
 
     const listeners: unknown[] = [];
     for (const [event, interaction, phase] of [
@@ -690,14 +692,16 @@ export function startPhysicalTrial(
       space.listeners.add(listener);
     }
     const breaks = new ConstraintListener(CbEvent.BREAK, breakType, (callback) => {
+      // SAFETY: the callback carries a runtime constraint; only its numeric id is read.
       const id = joined.get((callback.constraint as unknown as { id: number }).id);
       if (id) push({ kind: "break", joint: id });
     });
     listeners.push(breaks);
     space.listeners.add(breaks);
 
-    const actor = createActor(runtimePhaseMachine);
+    const actor = createActor(runtimePhaseMachine); // PURE CHART: runtime phase has no effects.
     actor.start();
+    yield* Effect.addFinalizer(() => Effect.sync(() => actor.stop()));
     const phase = () => actor.getSnapshot().value;
     const markStale = () => {
       if (phase() !== "stale" && phase() !== "stopped") actor.send({ type: "STALE" });
@@ -875,6 +879,7 @@ export function startPhysicalTrial(
         if (decoded._tag === "Failure") return reject("fracture", "options");
         const random = seeded(seed++);
         const sites = fractureSites(
+          // SAFETY: Nape's polygon keeps its local vertices at runtime; this reads them without mutating.
           polygon as unknown as {
             readonly localVerts: {
               readonly length: number;

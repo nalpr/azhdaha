@@ -15,10 +15,15 @@ import { AttachmentRejected } from "./constraints";
 import { PointSchema } from "./spatial-affine";
 import { PathRunsSchema } from "./path-run";
 import { ReusableRecordsSchema, ReusableRejected } from "./reusable-construction";
-import { RelationshipParticipants } from "./relationship-participants";
+import { RelationshipParticipants } from "./relationship-participant-records";
 import { NamedSelectionSchema } from "./selection";
-import { AuthoredAnchorSchema, SemanticIssueSchema, SemanticTargetSchema } from "./semantic-query";
+import {
+  AuthoredAnchorSchema,
+  SemanticIssueSchema,
+  SemanticTargetSchema,
+} from "./semantic-records";
 import { DependencyRejected } from "./dependency-evaluation";
+import { parseJson } from "./json";
 import { PresentationRecordsSchema } from "./presentation";
 import { ConnectionGraphSchema } from "./connection";
 
@@ -110,7 +115,8 @@ export class WorldRejected extends Schema.TaggedError<
 const decode = Schema.decodeUnknownResult(WorldDocumentSchema);
 const encode = Schema.encodeSync(WorldDocumentSchema);
 
-export const writeWorld = (document: WorldDocument) => JSON.stringify(encode(document));
+export const encodeWorld = (document: WorldDocument) => encode(document);
+export const writeWorld = (document: WorldDocument) => JSON.stringify(encodeWorld(document));
 
 export function decodeWorld(value: unknown): WorldDocument | WorldRejected {
   if (
@@ -131,11 +137,9 @@ export function decodeWorld(value: unknown): WorldDocument | WorldRejected {
 }
 
 export function readWorld(text: string): WorldDocument | WorldRejected {
-  try {
-    return decodeWorld(JSON.parse(text));
-  } catch {
-    return new WorldRejected({ world: "", reason: "document" });
-  }
+  const parsed = parseJson(text);
+  if (parsed._tag === "Failure") return new WorldRejected({ world: "", reason: "document" });
+  return decodeWorld(parsed.success);
 }
 
 export function emptyWorld(id: string): WorldDocument {

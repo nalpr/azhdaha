@@ -4,6 +4,17 @@ import type { InstanceId, WorldPermission } from "./contracts";
 import { axisSchema, SpacingSchema, StructuralEditSchema } from "./construction-records";
 import type { AnchorOf } from "./constraints";
 import { authorizeFootprint, fixedGrant, GrantSchema, type Grant } from "./authoring-grant";
+import {
+  AuthoringEditsSchema,
+  Invocation,
+  WorldChangesSchema,
+  candidateBrand,
+  type AuthoringWorldChange,
+  type Candidate,
+  type StepEffect,
+  type ViewProposal,
+  type WorldReviewView,
+} from "./authoring-contracts";
 import { openReview, openWorldReview } from "./authoring-review";
 import { PointSchema } from "./spatial-affine";
 import { transformAt, zero } from "./spatial-affine";
@@ -24,6 +35,14 @@ import type {
 } from "./world-execution";
 
 export { grant, GrantSchema, type Grant } from "./authoring-grant";
+export {
+  Invocation,
+  type AuthoringWorldChange,
+  type Candidate,
+  type StepEffect,
+  type ViewProposal,
+  type WorldReviewView,
+} from "./authoring-contracts";
 
 const Role = Schema.NonEmptyString;
 const AxisRole = axisSchema(Role);
@@ -89,31 +108,6 @@ export type OperationInput = typeof OperationValuesSchema.Encoded;
 export type StructuralCommand = typeof StructuralCommandSchema.Type;
 
 type BoundStep = Readonly<{ edit: ConstructionEdit; intent: string }>;
-export class Invocation extends Schema.TaggedClass<Invocation, { readonly brand: unique symbol }>()(
-  "FinalBeast/Authoring/Invocation",
-  {
-    definition: OperationId,
-    version: Schema.Literal(1),
-    world: WorldId,
-    revision: Revision,
-  },
-) {}
-export type StepEffect = Readonly<{
-  intent: string;
-  changed: readonly NodeId[];
-  indirect: readonly NodeId[];
-  world: readonly WorldPermission[];
-  instances: readonly InstanceId[];
-}>;
-const candidateBrand: unique symbol = Symbol("FinalBeast/Authoring/Candidate");
-/** Inspectable proposal, not publication authority. */
-export type Candidate = Readonly<{
-  invocation: Invocation;
-  preview: Construction;
-  steps: readonly StepEffect[];
-  worlds: readonly WorldReviewView[];
-  readonly [candidateBrand]: "Candidate";
-}>;
 export type CompiledOperation = Readonly<{
   stage: (values: unknown, expected?: WorldSnapshot) => Candidate | WorldRejected;
 }>;
@@ -126,21 +120,9 @@ const decodeDefinition = Schema.decodeUnknownResult(OperationDefinitionSchema);
 const decodeValues = Schema.decodeUnknownResult(OperationValuesSchema);
 const decodeGrant = Schema.decodeResult(GrantSchema);
 const decodeStructural = Schema.decodeUnknownResult(StructuralCommandSchema);
-const Edits = Schema.Array(AuthoringEditSchema).check(Schema.isMinLength(1));
-const decodeEdits = Schema.decodeUnknownResult(Edits);
-const WorldChangeSchema = Schema.Struct({ world: WorldId, edits: Edits });
-const decodeWorldChanges = Schema.decodeUnknownResult(
-  Schema.Array(WorldChangeSchema).check(Schema.isMinLength(1)),
-);
+const decodeEdits = Schema.decodeUnknownResult(AuthoringEditsSchema);
+const decodeWorldChanges = Schema.decodeUnknownResult(WorldChangesSchema);
 const decodeGrants = Schema.decodeUnknownResult(Schema.Array(GrantSchema));
-
-export type AuthoringWorldChange = typeof WorldChangeSchema.Type;
-export type WorldReviewView = Readonly<{
-  world: WorldId;
-  revision: Revision;
-  view: Construction;
-  footprint: readonly EditFootprint[];
-}>;
 
 function grantsByWorld(grants: readonly Grant[]) {
   const decoded = decodeGrants(grants, options);
@@ -764,13 +746,6 @@ export class Authoring {
     };
   }
 }
-
-export type ViewProposal = Readonly<{
-  view: Construction;
-  worlds: readonly WorldReviewView[];
-  publish: () => WorldRejected | undefined;
-  discard: () => void;
-}>;
 
 export type ReviewedAuthoring = Readonly<{
   compile: (definition: unknown) => ReviewedOperation | WorldRejected;

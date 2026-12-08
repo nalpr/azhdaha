@@ -11,7 +11,25 @@ import {
   type Affine,
   type Point,
 } from "./spatial-affine";
-import type { WorldDocument } from "./world-document";
+import {
+  NodeTargetSchema,
+  SelectionId,
+  SemanticBindingSchema,
+  SemanticMappingSchema,
+  SelectionTargetSchema,
+  SemanticTargetSchema,
+  semanticDependencyKey,
+  semanticTargetKey,
+  type SemanticAnchor,
+  type SemanticDependency,
+  type SemanticIssue,
+  type SemanticMapping,
+  type SemanticTarget,
+  type SemanticTargetKind,
+  type SpatialOperation,
+} from "./semantic-records";
+
+export * from "./semantic-records";
 import {
   compileOperationalQuery,
   operationalKey,
@@ -21,6 +39,8 @@ import {
   type OperationalView,
 } from "./operational-query";
 import { excludeMembers, intersectMembers } from "./semantic-set";
+import type { ConstructionRecords } from "./construction-records";
+import type { Area } from "./areas";
 import {
   geometryContains,
   geometryDistance,
@@ -30,38 +50,9 @@ import {
 } from "./semantic-geometry";
 
 const Key = Schema.NonEmptyString;
-export const AuthoredAnchorSchema = Schema.Struct({
-  id: Key,
-  node: NodeId,
-  scope: NodeId,
-  point: PointSchema,
-});
-export const SemanticAnchorSchema = AuthoredAnchorSchema;
-export type SemanticAnchor = typeof SemanticAnchorSchema.Type;
-export const SelectionId = Key.pipe(Schema.brand("SelectionId"));
-export type SelectionId = typeof SelectionId.Type;
+const NodeTarget = NodeTargetSchema;
+const SelectionTarget = SelectionTargetSchema;
 
-const NodeTarget = Schema.Struct({ kind: Schema.Literal("node"), world: WorldId, id: NodeId });
-const SelectionTarget = Schema.Struct({
-  kind: Schema.Literal("selection"),
-  world: WorldId,
-  id: SelectionId,
-});
-export const SemanticTargetSchema = Schema.Union([
-  NodeTarget,
-  Schema.Struct({ kind: Schema.Literal("relationship"), world: WorldId, id: RelationshipId }),
-  Schema.Struct({ kind: Schema.Literal("anchor"), world: WorldId, id: Key }),
-  Schema.Struct({ kind: Schema.Literal("path"), world: WorldId, id: NodeId }),
-  Schema.Struct({ kind: Schema.Literal("area"), world: WorldId, id: AreaId }),
-]);
-export type SemanticTarget = typeof SemanticTargetSchema.Type;
-export type SemanticDependency = SemanticTarget | typeof SelectionTarget.Type;
-export type SemanticTargetKind = SemanticTarget["kind"];
-export const semanticDependencyKey = ({ kind, world, id }: SemanticDependency) =>
-  JSON.stringify([world, kind, id]);
-export const semanticTargetKey = semanticDependencyKey;
-
-export const SemanticBindingSchema = Schema.Literals(["exact", "name"]);
 function referenceSchema<S extends Schema.Constraint>(target: S) {
   return Schema.Struct({
     target,
@@ -82,12 +73,17 @@ export const NamedSelectionReferenceSchema = referenceSchema(SelectionTarget);
 export type SemanticReference = typeof SemanticReferenceSchema.Type;
 export type NamedSelectionReference = typeof NamedSelectionReferenceSchema.Type;
 
+type DocumentRecords = typeof ConstructionRecords.Type;
 export type SemanticWorldView = Readonly<{
-  document: Pick<WorldDocument, "id" | "nodes" | "edges" | "paths" | "areas"> &
-    Readonly<{
-      anchors?: readonly SemanticAnchor[];
-      selections?: readonly NamedSelection[];
-    }>;
+  document: Readonly<{
+    id: WorldId;
+    nodes: DocumentRecords["nodes"];
+    edges: DocumentRecords["edges"];
+    paths: DocumentRecords["paths"];
+    areas: readonly Area[];
+    anchors?: readonly SemanticAnchor[];
+    selections?: readonly NamedSelection[];
+  }>;
   poses: readonly Readonly<{ id: NodeId; matrix: Affine }>[];
   lineage?: object;
   revision?: Revision;
@@ -97,8 +93,7 @@ export type SemanticWorldView = Readonly<{
   /** Additional capabilities imposed by a read adapter; no authoring grants are implied. */
   capabilities?: (target: SemanticTarget) => readonly string[];
 }>;
-export const SemanticMappingSchema = Schema.Struct({ world: WorldId, matrix: AffineSchema });
-export type SemanticMapping = typeof SemanticMappingSchema.Type;
+
 export type SemanticView = Readonly<{
   worlds: readonly SemanticWorldView[];
   missingWorlds?: readonly WorldId[];
@@ -227,26 +222,6 @@ type Reference<D extends SemanticDependency> = Readonly<{
 }>;
 type Token = Readonly<{ generation: number | undefined; lineage: object | undefined }> | "missing";
 export type SemanticDependencies = ReadonlyMap<string, Token>;
-const SpatialOperation = Schema.Literals(["near", "within", "intersects", "distance", "axis"]);
-type SpatialOperation = typeof SpatialOperation.Type;
-export const SemanticIssueSchema = Schema.Union([
-  Schema.Struct({
-    kind: Schema.Literal("invalidated"),
-    dependency: Schema.Union([SemanticTargetSchema, SelectionTarget]),
-  }),
-  Schema.Struct({ kind: Schema.Literal("selection-cycle"), dependency: SelectionTarget }),
-  Schema.Struct({
-    kind: Schema.Literals(["unsupported-geometry", "indeterminate-geometry"]),
-    operation: SpatialOperation,
-    target: Schema.optionalKey(SemanticTargetSchema),
-    operand: Schema.optionalKey(Schema.Literals(["point", "area", "path", "polygon"])),
-  }),
-  Schema.Struct({
-    kind: Schema.Literals(["unmapped", "missing-world", "invalid-mapping", "duplicate-world"]),
-    world: WorldId,
-  }),
-]);
-export type SemanticIssue = typeof SemanticIssueSchema.Type;
 export type SemanticResult<T extends SemanticTarget = SemanticTarget> = Readonly<{
   members: readonly T[];
   issues: readonly SemanticIssue[];
@@ -1122,16 +1097,16 @@ export function compileSemanticQuery<K extends SemanticTargetKind>(source: {
 export function compileSemanticQuery(
   source: unknown,
   scope: "operational",
-): CompiledOperationalQuery | SemanticQueryRejected;
+): CompiledOperationalQuery<SemanticView> | SemanticQueryRejected;
 export function compileSemanticQuery(
   source: unknown,
 ): CompiledSemanticQuery | SemanticQueryRejected;
 export function compileSemanticQuery(
   source: unknown,
   scope?: "operational",
-): CompiledSemanticQuery | CompiledOperationalQuery | SemanticQueryRejected {
+): CompiledSemanticQuery | CompiledOperationalQuery<SemanticView> | SemanticQueryRejected {
   if (scope === "operational") {
-    const compiled = compileOperationalQuery(source, (input) => {
+    const compiled = compileOperationalQuery<SemanticView>(source, (input) => {
       const spatial = compileSemanticQuery(input);
       if (!(spatial instanceof SemanticQueryRejected)) return spatial;
     });
@@ -1293,7 +1268,7 @@ export function subscribeSemanticQuery(
 export function subscribeSemanticQuery(
   reader: SemanticReader,
   scope: SemanticReadScope,
-  query: CompiledOperationalQuery,
+  query: CompiledOperationalQuery<SemanticView>,
   receive: (result: OperationalResult, change: OperationalQueryChange) => void,
 ): () => void;
 export function subscribeSemanticQuery(
@@ -1302,13 +1277,13 @@ export function subscribeSemanticQuery(
   ...args:
     | [CompiledSemanticQuery, (result: SemanticResult, change: SemanticQueryChange) => void]
     | [
-        CompiledOperationalQuery,
+        CompiledOperationalQuery<SemanticView>,
         (result: OperationalResult, change: OperationalQueryChange) => void,
       ]
 ): () => void {
   if ("scope" in args[0]) {
     const [query, receive] = args as [
-      CompiledOperationalQuery,
+      CompiledOperationalQuery<SemanticView>,
       (result: OperationalResult, change: OperationalQueryChange) => void,
     ];
     return subscribeView(

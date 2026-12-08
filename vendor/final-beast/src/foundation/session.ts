@@ -8,7 +8,14 @@ import { grant } from "../authoring-grant";
 import type { ReviewedConstruction } from "../authoring-review";
 import { worldId, type NodeId, type WorldId, type WorldPermission } from "../contracts";
 import { localAffine, transformAt } from "../spatial-affine";
-import { emptyWorld, writeWorld, WorldRejected, type WorldDocument } from "../world-document";
+import {
+  emptyWorld,
+  encodeWorld,
+  writeWorld,
+  WorldRejected,
+  type WorldDocument,
+} from "../world-document";
+import { parseJson } from "../json";
 import { WorldExecution } from "../world-execution";
 import {
   exampleProblem,
@@ -68,7 +75,7 @@ async function readSource(path: string) {
   const file = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
   try {
     const stat = await file.stat({ bigint: true });
-    if (!stat.isFile()) throw new Error("The World source must be a regular file.");
+    if (!stat.isFile()) throw new Error("The World source must be a regular file."); // BOUNDARY: the caller converts this to WorldRefused.
     const bytes = await file.readFile();
     return {
       text: utf8.decode(bytes),
@@ -131,7 +138,10 @@ export class FoundationSession {
     try {
       sourcePath = join(await realpath(dirname(absolute)), basename(absolute));
       const { text, identity } = await readSource(sourcePath);
-      const result = Schema.decodeUnknownResult(PortableWorldSchema)(JSON.parse(text));
+      const parsed = parseJson(text);
+      if (parsed._tag === "Failure")
+        throw refusal("document", "The file is not a portable Final Beast World.");
+      const result = Schema.decodeUnknownResult(PortableWorldSchema)(parsed.success);
       if (result._tag === "Failure")
         throw refusal("document", "The file is not a portable Final Beast World.");
       const decoded = result.success;
@@ -542,7 +552,7 @@ export class FoundationSession {
       const path = join(await realpath(dirname(target)), basename(target));
       if (mode === "copy" && path === this.#path)
         return refusal("destination-changed", "The copy must have a different destination.");
-      const worlds = snapshot.worlds.map(({ document }) => JSON.parse(writeWorld(document)));
+      const worlds = snapshot.worlds.map(({ document }) => encodeWorld(document));
       const text = `${JSON.stringify(
         {
           version: 1,

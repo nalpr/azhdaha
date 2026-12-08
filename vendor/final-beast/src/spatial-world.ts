@@ -179,7 +179,7 @@ export class SpatialWorld {
   /** Register a semantic World root. Structural operands may not cross it. */
   registerBoundary(root: Container): void {
     if (root === this.root || root.destroyed || !within(root, this.root)) {
-      throw new Error("A spatial boundary must be a live descendant of the World root");
+      throw new Error("A spatial boundary must be a live descendant of the World root"); // DEFECT: a mounted boundary must be a live descendant.
     }
     this.boundaries.add(root);
   }

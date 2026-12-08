@@ -1,5 +1,7 @@
 import { Effect, Schema } from "effect";
 import { Command } from "effect/ui";
+import { SpatialPath } from "../construction-records";
+import { WorldId } from "../contracts";
 import { WorldClient } from "./client";
 import { WorldMessage } from "./messages";
 import { ReadSession } from "./queries";
@@ -10,7 +12,7 @@ import {
   ConfirmInput,
   PreviewInput,
   SessionBase,
-} from "./schema";
+} from "../foundation/schema";
 
 export class PreviewMove extends Command.Service<PreviewMove>()("final-beast/PreviewMove", {
   args: PreviewInput.mapFields(({ issuer: _, ...fields }) => fields),
@@ -27,6 +29,36 @@ export class PreviewMove extends Command.Service<PreviewMove>()("final-beast/Pre
               WorldMessage.PreviewRefused({ reason: error.detail ?? error.reason }),
           }),
         );
+    }),
+  );
+}
+
+export class PreviewPath extends Command.Service<PreviewPath>()("final-beast/PreviewPath", {
+  args: Schema.Struct({
+    path: SpatialPath,
+    world: WorldId,
+    ...SessionBase,
+  }),
+  success: WorldMessage,
+}) {
+  static readonly layer = this.toLayer(
+    Effect.gen(function* () {
+      const client = yield* WorldClient;
+      return (input) =>
+        client
+          .preview({
+            session: input.session,
+            base: input.base,
+            world: input.world,
+            edit: { kind: "path", path: input.path },
+          })
+          .pipe(
+            Effect.match({
+              onSuccess: (review) => WorldMessage.Previewed({ review }),
+              onFailure: (error) =>
+                WorldMessage.PreviewRefused({ reason: error.detail ?? error.reason }),
+            }),
+          );
     }),
   );
 }

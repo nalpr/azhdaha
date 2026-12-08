@@ -6,12 +6,26 @@ import { webAudioPresentationDevice } from "../engine";
  */
 const device = webAudioPresentationDevice(10);
 let n = 0;
-let unlocked = false;
+/**
+ * Phones: (1) iOS only counts touchend/click as a gesture that may resume audio — pointerdown is
+ * too early; (2) the ringer switch mutes Web Audio unless the page's audio session is "playback"
+ * (navigator.audioSession, Safari 17+) or an HTML media element has played; (3) the context is
+ * suspended/interrupted again when the tab is backgrounded. So keep trying on every gesture
+ * until the device reports "running", and again whenever the page comes back.
+ */
+let primed = false;
+const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 export function unlock() {
-  if (unlocked) return;
-  unlocked = true;
-  device.unlock();
+  if (device.state() === "running") return;
+  if (!primed) {
+    primed = true;
+    try { (navigator as Navigator & { audioSession?: { type: string } }).audioSession!.type = "playback"; } catch { /* not Safari */ }
+    try { const a = new Audio(SILENT); a.setAttribute("playsinline", ""); void a.play().catch(() => {}); } catch { /* no media element */ }
+  }
+  device.unlock(); // creates the context once, then resume() on every call
 }
+for (const ev of ["pointerup", "touchend", "click", "keydown"]) window.addEventListener(ev, unlock, { capture: true, passive: true });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && primed) device.unlock(); });
 export function note(frequency: number, durationMs = 260, gain = 0.16) {
   device.pulse({ id: `v${n++ % 10}`, item: "azhdaha", position: { x: 0, y: 0 }, frequency, gain, durationMs, loop: false, observation: "foreground" } as never);
 }

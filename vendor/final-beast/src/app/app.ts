@@ -7,12 +7,20 @@ import { applyAffine } from "../spatial-affine";
 import { lensAt } from "../lens";
 import { stageConstruction } from "../world-construction";
 import { WorldCanvas, cardSize, lensProjection } from "./canvas";
-import { CancelMove, ConfirmMove, PreviewMove, RefreshSession, SaveWorld } from "./commands";
+import {
+  CancelMove,
+  ConfirmMove,
+  PreviewMove,
+  PreviewPath,
+  RefreshSession,
+  SaveWorld,
+} from "./commands";
 import { layer as worldClientLayer } from "./client";
 import { WorldMessage } from "./messages";
+import { PathCanvas } from "./path-canvas";
 import { ReadSession } from "./queries";
 
-import { LensSchema, ReviewViewSchema, type Lens as Camera } from "./schema";
+import { LensSchema, ReviewViewSchema, type Lens as Camera } from "../foundation/schema";
 
 const WorldModel = Schema.Struct({
   active: Schema.NullOr(Schema.String),
@@ -79,6 +87,22 @@ const App = Html.component({
                 edit: { translate: { x: dx, y: dy } },
               },
             ],
+          }),
+        );
+      },
+      PathRequested: ($, { path, world, session, base }) => {
+        if ($.model.pending) return $.model;
+        return $.evolve({
+          active: $.model.active ?? world,
+          selected: null,
+          pending: true,
+          status: "Previewing…",
+        }).run(
+          PreviewPath.make({
+            session,
+            base,
+            world: worldId(world),
+            path,
           }),
         );
       },
@@ -202,6 +226,39 @@ const App = Html.component({
               : null;
           const document = review?.candidate ?? active.document;
           const interactive = !model.pending && !review;
+          const pathStudy =
+            document.nodes.some((node) => node.kind === "path-study") && document.paths.length > 0;
+          if (pathStudy)
+            return h.main
+              .class("world path-study")
+              .attr("data-path-study", "")
+              .attr("data-world", active.id)
+              .attr("data-sequence", String(session.sequence))
+              .attr("data-lens", JSON.stringify(model.lens))
+              .attr("data-xray", "false")
+              .attr("data-selected", "")
+              .attr("data-review", review ? "preview" : "")
+              .children(
+                h.div.class("canvas-host").onMount(
+                  PathCanvas({
+                    document,
+                    committed: active.document,
+                    world: active.id,
+                    session: session.session,
+                    base: session.sequence,
+                    interactive,
+                    review: review
+                      ? { id: review.id, session: review.session, base: review.base }
+                      : null,
+                    status: model.status,
+                    restore: model.restore,
+                  }),
+                ),
+                h.p
+                  .class("visually-hidden")
+                  .attrs({ "aria-live": "polite" })
+                  .children(model.status ?? ""),
+              );
           const construction = stageConstruction(document);
           const selected = model.selected
             ? document.nodes.find((node) => node.id === model.selected)
@@ -404,6 +461,7 @@ const App = Html.component({
       Layer.mergeAll(
         ReadSession.layer,
         PreviewMove.layer,
+        PreviewPath.layer,
         ConfirmMove.layer,
         CancelMove.layer,
         SaveWorld.layer,

@@ -63,7 +63,7 @@ export function createObservationSessions(home: WorldId) {
   const observations = {
     foreground: () => active.foreground,
     bind(world: WorldId, source: Source) {
-      if (sources.has(world)) throw new Error(`Observation source already bound: ${world}`);
+      if (sources.has(world)) throw new Error(`Observation source already bound: ${world}`); // DEFECT: one binding per World per session.
       sources.set(world, source);
       return () => {
         if (sources.get(world) === source) sources.delete(world);

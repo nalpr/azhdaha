@@ -1,14 +1,37 @@
-import { Container, Graphics } from "pixi.js";
+import { Container, Graphics, Sprite, Texture } from "pixi.js";
 import { bone, mix, void_ } from "../style/palette";
 
 /**
  * Our own neon geometry (final-beast ships no renderer-free icon kit; headless Chrome has no
  * emoji font). Everything on screen is Pixi Graphics: no images, no fonts, no words.
  */
+let glowTex: Texture | undefined;
+/** One soft radial gradient, rendered once and tinted: a glow is a single batched quad. */
+function glowTexture() {
+  if (glowTex) return glowTex;
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const x = c.getContext("2d")!;
+  const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  for (const [o, a] of [[0, 1], [0.25, 0.62], [0.5, 0.3], [0.75, 0.1], [1, 0]] as const) g.addColorStop(o, `rgba(255,255,255,${a})`);
+  x.fillStyle = g;
+  x.fillRect(0, 0, 128, 128);
+  return (glowTex = Texture.from(c));
+}
 export function glow(color: number, r: number, a = 0.5) {
-  const g = new Graphics();
-  for (let i = 8; i >= 1; i--) g.circle(0, 0, (r * i) / 8).fill({ color, alpha: (a / 8) * (1 - i / 9) * 1.6 });
-  return g;
+  const s = new Sprite(glowTexture());
+  s.anchor.set(0.5);
+  s.width = s.height = r * 2;
+  s.tint = color;
+  s.alpha = Math.min(1, a * 0.8);
+  return s;
+}
+/** Redraw a Graphics only when its inputs (`key`) changed — never rebuild geometry per frame for nothing. */
+export function redraw(g: Graphics, key: string, draw: (g: Graphics) => void) {
+  const m = g as Graphics & { __key?: string };
+  if (m.__key === key) return;
+  m.__key = key;
+  draw(g.clear());
 }
 /** A line drawn as a neon tube: wide faint halo, mid glow, white-hot core. */
 export function tube(g: Graphics, pts: { x: number; y: number }[], color: number, w = 3, closed = false) {

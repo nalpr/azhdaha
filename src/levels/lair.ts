@@ -1,7 +1,7 @@
 import { Container, Graphics } from "pixi.js";
 import { sfx } from "../kit/audio";
 import { feel, ghost } from "../kit/coach";
-import { glass, glow, icon, poly, ring, tube } from "../kit/draw";
+import { glass, glow, icon, poly, redraw, ring, tube } from "../kit/draw";
 import type { P } from "../kit/stage";
 import { ENTRY_COVERAGE, WorldNavigation, fitLens, projectLens, unprojectLens, type CameraPort, type Lens, type WorldScene } from "../engine";
 import * as M from "../models/lair";
@@ -26,13 +26,15 @@ export const lair: Level = {
     let lens: Lens = { ...HOME };
     const camera: CameraPort = { read: () => lens, write: (l) => { lens = { ...l }; }, viewport: () => viewport, zoomRange: { min: 0.6, max: 6 } };
     const clip = new Container();
-    const mask = new Graphics().roundRect(0, 0, STAGE.w, STAGE.h, 16).fill(0xffffff);
+    const mask = new Graphics().rect(0, 0, STAGE.w, STAGE.h).fill(0xffffff); // a plain rect mask lets Pixi use a scissor, not a stencil
     const cam = new Container();
     clip.addChild(mask, cam);
     clip.mask = mask;
     stage.layer.addChild(clip);
     let clock = 0;
-    const hatched = () => new Set(M.hatched(t).map((id) => id.replace("sigil-", "")));
+    // the semantic query runs once per World revision, not once per frame
+    let hRev: unknown, hSet = new Set<string>();
+    const hatched = () => { const r = t.read().revision; if (r !== hRev) { hRev = r; hSet = new Set(M.hatched(t).map((id) => id.replace("sigil-", ""))); } return hSet; };
     // ── the home World: the shrine floor with three chamber portals
     const portals = new Map<string, Container>();
     const homeScene: WorldScene = {
@@ -170,7 +172,8 @@ export const lair: Level = {
         }
         lastVisits = snap.visits.length;
       }
-      crown.clear();
+      const hk = [...hatched()].sort().join();
+      redraw(crown, `${lens.x.toFixed(1)},${lens.y.toFixed(1)},${lens.zoom.toFixed(3)},${snap.visits.length},${!!snap.transition},${hk}`, (crown) => {
       // approach meter: each portal's rim fills as its on-screen size nears the engine's ENTRY_COVERAGE
       if (snap.visits.length === 0 && !snap.transition)
         for (const ch of M.chambers) {
@@ -183,6 +186,7 @@ export const lair: Level = {
         const x = 140 + i * 60, y = 34;
         crown.poly(poly(4, 11).flatMap((p) => [x + p.x, y + p.y])).fill({ color: on ? neon[ch.hue] : deep, alpha: on ? 1 : 0.6 });
         crown.poly(poly(4, 11).flatMap((p) => [x + p.x, y + p.y])).stroke({ width: 1.5, color: neon[ch.hue] });
+      });
       });
     });
     let won = false;

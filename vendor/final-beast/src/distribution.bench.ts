@@ -64,8 +64,8 @@ function fixture(count: number, mixed: boolean) {
 
 const sizes = [25, 100, 250];
 const runs = 25;
-console.log(`Warm drag previews: 5 warmup + ${runs} measured; native Pixi transforms, no render`);
-console.log("anchors\tconstraints\tmedian ms\tp95 ms\t\tcold ms");
+type Row = { anchors: number; kind: string; median: number; p95: number; cold: number };
+const rows: Row[] = [];
 for (const size of sizes) {
   for (const mixed of [false, true]) {
     const { begin, root } = fixture(size, mixed);
@@ -82,8 +82,22 @@ for (const size of sizes) {
     drag.restore();
     root.destroy({ children: true });
     samples.sort((a, b) => a - b);
-    console.log(
-      `${size}\t${mixed ? "mixed" : "attachment"}\t\t${samples[12]!.toFixed(2)}\t\t${samples[23]!.toFixed(2)}\t\t${cold.toFixed(2)}`,
-    );
+    rows.push({
+      anchors: size,
+      kind: mixed ? "mixed" : "attachment",
+      median: samples[12]!,
+      p95: samples[23]!,
+      cold,
+    });
   }
+}
+if (process.argv.includes("--json")) {
+  console.log(JSON.stringify(rows));
+} else {
+  console.log(`Warm drag previews: 5 warmup + ${runs} measured; native Pixi transforms, no render`);
+  console.log("anchors\tconstraints\tmedian ms\tp95 ms\t\tcold ms");
+  for (const row of rows)
+    console.log(
+      `${row.anchors}\t${row.kind}\t\t${row.median.toFixed(2)}\t\t${row.p95.toFixed(2)}\t\t${row.cold.toFixed(2)}`,
+    );
 }

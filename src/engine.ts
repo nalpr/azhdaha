@@ -2,10 +2,10 @@
  * The one door into the real final-beast engine: vendored unmodified from nalpr/final-beast
  * (commit in ../vendor/FINAL_BEAST_COMMIT, every file checked by vendor/final-beast.sha256).
  * Nothing else in src/ imports the vendor tree; tools/catalog.ts maps every name below.
- * Most names come from the renderer-free surface (src/headless.ts). Physics, signals,
- * collision queries, Lens math, World navigation and the Web Audio device are documented
- * capabilities that headless.ts does not re-export (see FRICTION.md), so they come from
- * their own modules here.
+ * Since final-beast 0.1.0 every name comes from one of its three public entries:
+ * `headless` (World, authoring, queries, behavior), `runtime` (physics, signals, collision)
+ * and — for Lens and World navigation only — their own modules, because the `browser`
+ * entry also re-exports the Howler and Web Audio adapters and Azhdaha ships no audio.
  */
 // ids
 export { definitionId, definitionVersion, instanceId, nodeId, worldId, areaId } from "../vendor/final-beast/src/headless";
@@ -26,16 +26,9 @@ export { type ReusableDefinition } from "../vendor/final-beast/src/headless";
 export { makePath, type PathSpec } from "../vendor/final-beast/src/headless";
 // behavior timelines (scoped cue playback with conditions)
 export { compileBehavior, makeBehaviorTimeline, startPlayback, type CueOutcome } from "../vendor/final-beast/src/headless";
-// fixed-step physical trials: motors, fluids, sensors, materials, joints, fracture (not in headless.ts)
-export { compilePhysical, startPhysicalTrial, checkpointPhysical, type PhysicalDefinition, type PhysicalSample, type PhysicalCommand } from "../vendor/final-beast/src/physics";
-// typed signals delivered on our clock (not in headless.ts)
-export { compileSignals, openSignalNetwork, signalPoint, type SignalDelivery } from "../vendor/final-beast/src/signal";
-// collision queries: rays against placed colliders (not in headless.ts)
-export { compileColliders } from "../vendor/final-beast/src/collision-geometry";
-export { openNapeCollisionQueries } from "../vendor/final-beast/src/collision-nape";
 // Lens math (Fit / project / place) and World navigation with exact Return (Pixi-native)
 export { fitLens, projectLens, unprojectLens, type Lens } from "../vendor/final-beast/src/lens";
 export { WorldNavigation, ENTRY_COVERAGE, type WorldScene } from "../vendor/final-beast/src/world-navigation";
 export type { CameraPort } from "../vendor/final-beast/src/world";
-// Web Audio presentation device (note voices)
+// Web Audio presentation device (note voices) — its own module, so the Howler adapter never enters the bundle
 export { webAudioPresentationDevice } from "../vendor/final-beast/src/presentation-webaudio";

@@ -123,8 +123,9 @@ export function startSimulationSession<State, Input>(
     });
     if (initial instanceof SimulationRejected) return yield* initial;
 
-    const actor = createActor(runtimePhaseMachine);
+    const actor = createActor(runtimePhaseMachine); // PURE CHART: runtime phase has no effects.
     actor.start();
+    yield* Effect.addFinalizer(() => Effect.sync(() => actor.stop()));
     const phase = () => actor.getSnapshot().value;
     let tick = 0;
     let accumulator = 0;

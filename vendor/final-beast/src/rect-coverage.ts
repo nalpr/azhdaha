@@ -1,8 +1,7 @@
 import { Data, Result } from "effect";
-import type { PointData } from "pixi.js";
 
 export type Face = Readonly<{ x: number; y: number; width: number; height: number }>;
-type Point = Readonly<PointData>;
+type Point = Readonly<{ x: number; y: number }>;
 type Ring = readonly Point[];
 export type Region = Readonly<{ outside: Ring; holes: readonly Ring[] }>;
 type Edge = { readonly from: Point; readonly to: Point; readonly direction: number; used: boolean };
@@ -50,7 +49,7 @@ function trace(start: Edge, outgoing: ReadonlyMap<string, Edge[]>): Ring {
         ),
       )
       .find(Boolean);
-    if (!next) throw new Error("Rectangle coverage has an open boundary");
+    if (!next) throw new Error("Rectangle coverage has an open boundary"); // DEFECT: a closed face set cannot leave an open boundary.
     edge = next;
   }
   return vertices.filter((p, i) => {
@@ -129,7 +128,7 @@ export function rectangleCoverage(
     for (const solid of solids) {
       if ((!owner || solid.area < owner.area) && surrounds(solid.outside, sample)) owner = solid;
     }
-    if (!owner) throw new Error("Rectangle coverage has an unowned hole");
+    if (!owner) throw new Error("Rectangle coverage has an unowned hole"); // DEFECT: every traced cell has an owner.
     owner.holes.push(hole);
   }
   const coords = (ring: Ring) => ring.map(({ x, y }) => point(xs[x]!, ys[y]!));

@@ -12,6 +12,18 @@
   box-sizing: border-box;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 html,
 body,
 #app {
@@ -30,8 +42,7 @@ body,
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 42%, rgb(255 255 255 / 3%) 0%, transparent 62%), var(--canvas);
+  background: radial-gradient(circle at 50% 42%, var(--sheen) 0%, transparent 62%), var(--canvas);
 }
 
 .canvas-host {

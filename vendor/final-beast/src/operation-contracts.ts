@@ -285,6 +285,7 @@ function orderedStages(alternative: OperationAlternative) {
     alternative.stages.some(({ after }) => after.some((id) => !stages.has(id)))
   )
     return operationRejection("definition", alternative.id);
+  // SAFETY: pure compile at construction time; no services, and failure is returned as a Result.
   const compiled = Effect.runSync(
     Effect.result(
       compileDependencyEvaluation({
@@ -438,6 +439,7 @@ export function compileOperations(input: unknown): OperationLibrary | OperationR
     }
     graph.push({ id, reads: children, writes: [id] });
   }
+  // SAFETY: pure compile at construction time; no services, and failure is returned as a Result.
   const schedule = Effect.runSync(
     Effect.result(compileDependencyEvaluation({ operations: graph })),
   );
