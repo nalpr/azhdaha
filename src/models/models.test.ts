@@ -116,3 +116,36 @@ test("progress is a World document: award, save, restore, query", () => {
   const back = progress.loadScales({ getItem: (k) => store.get(k) ?? null });
   expect(progress.wonLevels(back)).toEqual([0, 3]);
 });
+
+import * as hoard from "./hoard";
+import * as forgeM from "./forge";
+import * as brood from "./brood";
+test("HOARD: overlaps (relic or wall) are refused by grid occupancy; six relics fill one heap", () => {
+  const t = hoard.hoardWorld();
+  expect(hoard.drop(t, "a", { x: hoard.BOARD.x, y: hoard.BOARD.y })).toEqual({ placed: true });
+  expect(hoard.drop(t, "c", { x: hoard.BOARD.x, y: hoard.BOARD.y })).toMatchObject({ refused: "occupied" });
+  expect(hoard.drop(t, "c", { x: hoard.BOARD.x + 3 * hoard.C, y: hoard.BOARD.y + 3 * hoard.C })).toMatchObject({ refused: "occupied" }); // runs into the wall
+  for (const [id, [c, r]] of Object.entries(hoard.solution)) hoard.drop(t, id, { x: hoard.BOARD.x + c * hoard.C, y: hoard.BOARD.y + r * hoard.C });
+  expect(hoard.won(hoard.facts(t))).toBe(true);
+});
+test("FORGE: conservation, access and stock decide each strike; three scales", () => {
+  const f = forgeM.forge();
+  expect(forgeM.strike(f, { ember: 2 })).toMatchObject({ reason: "conservation" });
+  expect(forgeM.strike(f, { bone: 3 })).toMatchObject({ reason: "access" });
+  for (let i = 0; i < 3; i++) expect(forgeM.strike(f, { ember: 1, venom: 1, cyan: 1 })).toBeUndefined();
+  expect(forgeM.won(forgeM.facts(f))).toBe(true);
+});
+test("BROOD: the simulation session warms the eggs and commits them into the World", () => {
+  const good = brood.bestRunes();
+  expect(good.length).toBeGreaterThan(0);
+  const run = (runes: number[]) => {
+    const t = brood.broodWorld();
+    const s = brood.breathe(t, runes);
+    let snap = s.advance(0);
+    for (let i = 0; i < 200 && snap.tick < brood.STEPS; i++) snap = s.advance(brood.STEP_MS);
+    s.commit(); s.close();
+    return brood.warm(t).length;
+  };
+  expect(run([0, 1])).toBeLessThan(5);
+  expect(run(good[0]!)).toBe(5);
+});

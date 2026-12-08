@@ -15,5 +15,8 @@ export const levels: readonly LevelMeta[] = [
   meta("breath", "ember", "flame", () => import("./breath").then((m) => m.breath)),
   meta("vein", "venom", "vein", () => import("./vein").then((m) => m.vein)),
   meta("lair", "violet", "egg", () => import("./lair").then((m) => m.lair)),
+  meta("hoard", "ember", "chain", () => import("./hoard").then((m) => m.hoard)),
+  meta("forge", "cyan", "spark", () => import("./forge").then((m) => m.forge)),
+  meta("brood", "venom", "rune2", () => import("./brood").then((m) => m.brood)),
   meta("unleash", "magenta", "drake", () => import("./unleash").then((m) => m.unleash)),
 ];

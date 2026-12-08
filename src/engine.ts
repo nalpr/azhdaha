@@ -32,3 +32,9 @@ export { WorldNavigation, ENTRY_COVERAGE, type WorldScene } from "../vendor/fina
 export type { CameraPort } from "../vendor/final-beast/src/world";
 // Web Audio presentation device (note voices) — its own module, so the Howler adapter never enters the bundle
 export { webAudioPresentationDevice } from "../vendor/final-beast/src/presentation-webaudio";
+// grid occupancy (four-neighbour cells, owner per cell, connected components)
+export { gridOccupancy, type Cell } from "../vendor/final-beast/src/headless";
+// resource ledgers: catalog, stores, access rights, conserving transforms
+export { stageResources, ResourceCatalogSchema, ResourceLedgerSchema, ResourceAccessSchema, ResourceRejected, availableQuanta, type ResourceLedger } from "../vendor/final-beast/src/headless";
+// deterministic fixed-step simulation sessions, committed through a checkpoint
+export { compileSimulation, startSimulationSession, SimulationRejected } from "../vendor/final-beast/src/headless";

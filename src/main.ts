@@ -3,7 +3,7 @@ import { sfx } from "./kit/audio";
 import { celebrate, coachLog, ghost } from "./kit/coach";
 import { glass, glow, icon, poly, skull, tube } from "./kit/draw";
 import { Stage, type P } from "./kit/stage";
-import { award, KEY_NAME, loadScales, saveScales, wonLevels, freshScales } from "./models/progress";
+import { award, KEY_NAME, loadScales, saveScales, setTrait, traits, wonLevels, freshScales } from "./models/progress";
 import { levels } from "./levels";
 import type { Action, Glyph } from "./levels/types";
 import { blood, bone, cyan, hex, mix, neon, void_ } from "./style/palette";
@@ -14,6 +14,7 @@ import { blood, bone, cyan, hex, mix, neon, void_ } from "./style/palette";
  * facts for the scripted proof.
  */
 const svg: Record<Glyph | "home" | "again", string> = {
+  save: `<svg viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6" fill="none" stroke-width="2.6"/><path d="M4 20h16" fill="none" stroke-width="2.6"/></svg>`,
   home: `<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>`,
   again: `<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg>`,
   play: `<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>`,
@@ -34,7 +35,7 @@ const store = (() => { try { return window.localStorage; } catch { return undefi
 let progress = loadScales(store);
 let current = -1;
 let unmount: void | (() => void);
-type Phase = "home" | "play" | "won" | "lost";
+type Phase = "home" | "play" | "won" | "lost" | "prize";
 let state: { level: number; phase: Phase; advice?: string; facts?: unknown; wins: number } = { level: -1, phase: "home", wins: 0 };
 let points: Record<string, () => P> = {};
 let factsOf: () => unknown = () => undefined;
@@ -67,7 +68,7 @@ function paintScales() {
 
 /** Home: the seven levels are vertebrae of a sleeping drake coiled across the shrine. */
 const spinePts: P[] = [
-  { x: 300, y: 170 }, { x: 150, y: 210 }, { x: 95, y: 330 }, { x: 200, y: 420 }, { x: 310, y: 500 }, { x: 225, y: 600 }, { x: 100, y: 610 },
+  { x: 300, y: 165 }, { x: 175, y: 175 }, { x: 80, y: 255 }, { x: 125, y: 360 }, { x: 245, y: 350 }, { x: 330, y: 445 }, { x: 250, y: 535 }, { x: 125, y: 520 }, { x: 75, y: 625 }, { x: 215, y: 640 },
 ];
 function home() {
   opening++;
@@ -117,9 +118,36 @@ function home() {
   });
   // warm the next level's chunk while the player looks at the coil
   if (next >= 0) setTimeout(() => void levels[next]!.load(), 400);
+  if (won.size === levels.length) {
+    // the trophy hall: the dragon seal waits by the skull; tap it to fly again
+    const seal = new Container();
+    seal.position.set(70, 95);
+    seal.addChild(glow(0xffd36b, 80, 0.55), glass(poly(6, 34, Math.PI / 6), 0xffd36b, 3, 0.75), icon("drake", 34, 0xfff2c4, 2.4));
+    L.addChild(seal);
+    stage.tick(() => { seal.rotation = Math.sin(performance.now() / 900) * 0.12; });
+    stage.taps.push({ at: () => ({ x: 70, y: 95 }), r: 44, tap: () => void prize() });
+    points.trophy = () => ({ x: 70, y: 95 });
+  }
   if (next === 0) ghost(stage, { kind: "tap", at: spinePts[0]! });
 }
 
+/** The big prize: the awakened drake flies the shrine (lazy chunk), then the dragon seal. */
+async function prize() {
+  const ticket = ++opening;
+  const { mountPrize } = await import("./prize");
+  if (ticket !== opening) return;
+  unmount?.();
+  current = -1;
+  stage.clear();
+  points = {};
+  setAction(undefined);
+  state = { ...state, level: -1, phase: "prize", advice: undefined, facts: undefined };
+  unmount = mountPrize(stage, { traits: traits(progress), won: wonLevels(progress), hues: levels.map((l) => l.hue), sigils: spinePts }, {
+    action: (a) => setAction(a),
+    done: home,
+    expose: (f) => { factsOf = f; },
+  });
+}
 let opening = 0;
 async function open(i: number) {
   const ticket = ++opening;
@@ -143,6 +171,7 @@ async function open(i: number) {
     expose: (p, f) => { points = { ...points, ...p }; if (f) factsOf = f; },
     restart: () => open(i),
     won: () => wonLevels(progress),
+    trait: (k, v) => { setTrait(progress, k, v); saveScales(progress, store); },
     win: (facts) => {
       state = { ...state, phase: "won", facts };
       award(progress, i);
@@ -150,7 +179,7 @@ async function open(i: number) {
       paintScales();
       sfx.win();
       celebrate(stage, { x: 200, y: 330 });
-      setAction(i + 1 < levels.length ? { glyph: "next", run: () => open(i + 1) } : { glyph: "next", run: home });
+      setAction(i + 1 < levels.length ? { glyph: "next", run: () => open(i + 1) } : { glyph: "next", run: () => void prize() });
     },
     lose: (advice, facts) => { state = { ...state, phase: "lost", advice, facts }; sfx.sad(); },
   });
@@ -180,6 +209,7 @@ Object.assign(window, {
     names: () => Object.keys(points),
     toScreen: (x: number, y: number) => stage.toScreen(x, y),
     open: (i: number) => open(i),
+    prize: () => prize(),
     home,
     reset: () => { store?.removeItem(KEY_NAME); progress = freshScales(); paintScales(); },
   },

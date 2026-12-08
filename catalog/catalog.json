@@ -2,15 +2,15 @@
  "engine": "nalpr/final-beast@3c6cea7",
  "totals": {
   "exports": 928,
-  "used": 49,
+  "used": 61,
   "partly": 5,
-  "unused": 874
+  "unused": 862
  },
  "values": {
   "exports": 511,
-  "used": 38,
+  "used": 48,
   "partly": 4,
-  "unused": 469
+  "unused": 459
  },
  "demos": {
   "exports": 14,
@@ -868,7 +868,7 @@
       },
       {
        "name": "subject",
-       "used": false
+       "used": true
       }
      ],
      "uses": [],
@@ -2544,6 +2544,10 @@
        "line": 36
       },
       {
+       "file": "src/models/hoard.ts",
+       "line": 64
+      },
+      {
        "file": "src/models/lair.ts",
        "line": 29
       },
@@ -3031,8 +3035,17 @@
      "kind": "type",
      "line": 3,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/hoard.ts",
+       "line": 23
+      },
+      {
+       "file": "src/models/hoard.ts",
+       "line": 42
+      }
+     ],
+     "status": "used"
     },
     {
      "name": "OccupancyRejected",
@@ -3047,8 +3060,13 @@
      "kind": "function",
      "line": 14,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/hoard.ts",
+       "line": 39
+      }
+     ],
+     "status": "used"
     }
    ]
   },
@@ -3094,15 +3112,19 @@
       },
       {
        "file": "src/levels/lair.ts",
-       "line": 110
-      },
-      {
-       "file": "src/levels/lair.ts",
-       "line": 144
+       "line": 111
       },
       {
        "file": "src/levels/lair.ts",
        "line": 145
+      },
+      {
+       "file": "src/levels/lair.ts",
+       "line": 146
+      },
+      {
+       "file": "src/prize.ts",
+       "line": 71
       }
      ],
      "status": "used"
@@ -3187,7 +3209,19 @@
      "uses": [
       {
        "file": "src/levels/lair.ts",
-       "line": 134
+       "line": 135
+      },
+      {
+       "file": "src/prize.ts",
+       "line": 71
+      },
+      {
+       "file": "src/prize.ts",
+       "line": 99
+      },
+      {
+       "file": "src/prize.ts",
+       "line": 100
       }
      ],
      "status": "used"
@@ -3200,15 +3234,19 @@
      "uses": [
       {
        "file": "src/levels/lair.ts",
-       "line": 180
-      },
-      {
-       "file": "src/levels/lair.ts",
-       "line": 197
+       "line": 181
       },
       {
        "file": "src/levels/lair.ts",
        "line": 198
+      },
+      {
+       "file": "src/levels/lair.ts",
+       "line": 199
+      },
+      {
+       "file": "src/prize.ts",
+       "line": 133
       }
      ],
      "status": "used"
@@ -3221,7 +3259,7 @@
      "uses": [
       {
        "file": "src/levels/lair.ts",
-       "line": 116
+       "line": 117
       }
      ],
      "status": "used"
@@ -3969,7 +4007,7 @@
       },
       {
        "name": "subject",
-       "used": false
+       "used": true
       },
       {
        "name": "blockers",
@@ -4353,6 +4391,14 @@
       {
        "file": "src/models/vein.ts",
        "line": 26
+      },
+      {
+       "file": "src/prize.ts",
+       "line": 50
+      },
+      {
+       "file": "src/prize.ts",
+       "line": 55
       }
      ],
      "status": "used"
@@ -4454,6 +4500,10 @@
       {
        "file": "src/models/vein.ts",
        "line": 41
+      },
+      {
+       "file": "src/prize.ts",
+       "line": 55
       }
      ],
      "status": "used"
@@ -6106,8 +6156,13 @@
      "kind": "const",
      "line": 14,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/forge.ts",
+       "line": 22
+      }
+     ],
+     "status": "used"
     },
     {
      "name": "ResourceCatalog",
@@ -6138,8 +6193,13 @@
      "kind": "const",
      "line": 120,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/forge.ts",
+       "line": 35
+      }
+     ],
+     "status": "used"
     },
     {
      "name": "ResourceCommandSchema",
@@ -6154,8 +6214,13 @@
      "kind": "const",
      "line": 180,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/forge.ts",
+       "line": 26
+      }
+     ],
+     "status": "used"
     },
     {
      "name": "ResourceAccess",
@@ -6170,8 +6235,21 @@
      "kind": "type",
      "line": 185,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/forge.ts",
+       "line": 34
+      },
+      {
+       "file": "src/models/forge.ts",
+       "line": 44
+      },
+      {
+       "file": "src/models/forge.ts",
+       "line": 53
+      }
+     ],
+     "status": "used"
     },
     {
      "name": "ResourceCommand",
@@ -6232,11 +6310,20 @@
       },
       {
        "name": "subject",
-       "used": false
+       "used": true
       }
      ],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/forge.ts",
+       "line": 49
+      },
+      {
+       "file": "src/models/forge.ts",
+       "line": 52
+      }
+     ],
+     "status": "used"
     },
     {
      "name": "allows",
@@ -6275,8 +6362,13 @@
      "kind": "function",
      "line": 393,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/forge.ts",
+       "line": 59
+      }
+     ],
+     "status": "used"
     },
     {
      "name": "changedStores",
@@ -6299,8 +6391,13 @@
      "kind": "function",
      "line": 924,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/forge.ts",
+       "line": 51
+      }
+     ],
+     "status": "used"
     }
    ]
   },
@@ -7624,8 +7721,13 @@
      "kind": "error",
      "line": 31,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/brood.ts",
+       "line": 32
+      }
+     ],
+     "status": "used"
     },
     {
      "name": "SimulationProgram",
@@ -7680,16 +7782,26 @@
      "kind": "function",
      "line": 93,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/brood.ts",
+       "line": 36
+      }
+     ],
+     "status": "used"
     },
     {
      "name": "startSimulationSession",
      "kind": "function",
      "line": 106,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/brood.ts",
+       "line": 47
+      }
+     ],
+     "status": "used"
     },
     {
      "name": "SimulationSession",
@@ -8244,7 +8356,7 @@
       },
       {
        "name": "extract",
-       "used": false
+       "used": true
       },
       {
        "name": "separate",
@@ -8733,6 +8845,10 @@
        "line": 18
       },
       {
+       "file": "src/models/progress.ts",
+       "line": 52
+      },
+      {
        "file": "src/models/unleash.ts",
        "line": 54
       },
@@ -8759,7 +8875,7 @@
      "uses": [
       {
        "file": "src/models/progress.ts",
-       "line": 21
+       "line": 27
       }
      ],
      "status": "used"
@@ -8798,6 +8914,14 @@
       {
        "file": "src/models/breath.ts",
        "line": 31
+      },
+      {
+       "file": "src/models/brood.ts",
+       "line": 18
+      },
+      {
+       "file": "src/models/hoard.ts",
+       "line": 28
       },
       {
        "file": "src/models/lair.ts",
@@ -8920,6 +9044,14 @@
        "line": 3
       },
       {
+       "file": "src/models/brood.ts",
+       "line": 37
+      },
+      {
+       "file": "src/models/progress.ts",
+       "line": 50
+      },
+      {
        "file": "src/models/trial.ts",
        "line": 12
       },
@@ -9018,7 +9150,7 @@
      "uses": [
       {
        "file": "src/levels/lair.ts",
-       "line": 181
+       "line": 182
       }
      ],
      "status": "used"
@@ -9181,7 +9313,7 @@
      "uses": [
       {
        "file": "src/levels/lair.ts",
-       "line": 97
+       "line": 98
       }
      ],
      "status": "partly"
@@ -9318,7 +9450,7 @@
       },
       {
        "name": "failure",
-       "used": false
+       "used": true
       },
       {
        "name": "stopRequested",

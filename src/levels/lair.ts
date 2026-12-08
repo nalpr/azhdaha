@@ -80,6 +80,7 @@ export const lair: Level = {
       tick: () => { for (const e of eggViews.get(ch.id) ?? []) e.rotation = Math.sin(clock * 2) * 0.05; },
       tap: (at) => {
         if (Math.hypot(at.x - 200, at.y - 350) > 90 || hatched().has(ch.id)) return;
+        if (hatched().size === 0) ctx.trait("crest", ch.hue); // the first egg you wake colours the crest
         M.hatch(t, ch.id); // committed into the lair World
         sfx.crack();
         for (const e of eggViews.get(ch.id) ?? []) paintEgg(ch, e);
