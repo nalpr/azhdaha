@@ -66,9 +66,9 @@ function paintScales() {
   state.wins = won.size;
 }
 
-/** Home: the seven levels are vertebrae of a sleeping drake coiled across the shrine. */
+/** Home: the eleven levels are vertebrae of a sleeping drake coiled across the shrine. */
 const spinePts: P[] = [
-  { x: 300, y: 165 }, { x: 175, y: 175 }, { x: 80, y: 255 }, { x: 125, y: 360 }, { x: 245, y: 350 }, { x: 330, y: 445 }, { x: 250, y: 535 }, { x: 125, y: 520 }, { x: 75, y: 625 }, { x: 215, y: 640 },
+  { x: 300, y: 160 }, { x: 180, y: 170 }, { x: 85, y: 240 }, { x: 110, y: 335 }, { x: 225, y: 345 }, { x: 330, y: 420 }, { x: 270, y: 505 }, { x: 150, y: 510 }, { x: 70, y: 580 }, { x: 150, y: 655 }, { x: 285, y: 640 },
 ];
 function home() {
   opening++;
@@ -85,7 +85,7 @@ function home() {
   const L = stage.layer;
   // the coil
   const coil = new Graphics();
-  const pts: P[] = [{ x: 380, y: 120 }, ...spinePts, { x: 30, y: 660 }];
+  const pts: P[] = [{ x: 380, y: 120 }, ...spinePts, { x: 370, y: 585 }];
   const smooth: P[] = [];
   for (let i = 0; i < pts.length - 1; i++) for (let k = 0; k < 10; k++) {
     const a = pts[Math.max(0, i - 1)]!, b = pts[i]!, c = pts[i + 1]!, d = pts[Math.min(pts.length - 1, i + 2)]!, t = k / 10;

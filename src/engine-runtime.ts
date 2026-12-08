@@ -7,3 +7,4 @@ export { compilePhysical, startPhysicalTrial, checkpointPhysical, type PhysicalD
 export { compileSignals, openSignalNetwork, signalPoint, type SignalDelivery } from "../vendor/final-beast/src/runtime";
 export { compileColliders } from "../vendor/final-beast/src/runtime";
 export { openNapeCollisionQueries } from "../vendor/final-beast/src/runtime";
+export { compileMotionSimulation, motionBinding, stageBlockingMove, MotionCollisionRejected, type MotionState, type BlockingMotion } from "../vendor/final-beast/src/runtime";

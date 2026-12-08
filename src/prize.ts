@@ -152,9 +152,9 @@ function sealCard(input: PrizeInput, c: { crest: number; scales: number; eye: nu
   wr.scale.x = -1; wl.position.set(-48, -6); wr.position.set(48, -6);
   seal.addChild(wl, wr, d);
   face.addChild(seal);
-  // ten scales, each in its level's colour, all lit
+  // eleven scales (a row of six over five), each in its level's colour
   input.hues.forEach((h, i) => {
-    const x = 30 + (i % 5) * 60, y = 296 + Math.floor(i / 5) * 40, col = neon[h];
+    const x = i < 6 ? 30 + i * 48 : 54 + (i - 6) * 48, y = i < 6 ? 296 : 334, col = neon[h];
     const on = input.won.includes(i);
     face.addChild(Object.assign(glass(poly(6, 15, Math.PI / 6), on ? col : mix(col, void_, 0.7), 2, on ? 0.8 : 0.3), { x, y }));
   });

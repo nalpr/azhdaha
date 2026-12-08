@@ -149,3 +149,28 @@ test("BROOD: the simulation session warms the eggs and commits them into the Wor
   expect(run([0, 1])).toBeLessThan(5);
   expect(run(good[0]!)).toBe(5);
 });
+
+import * as huntM from "./hunt";
+test("HUNT: a blocked glide is clipped and never committed; four clean glides catch the moth", () => {
+  const t = huntM.huntWorld(), b = huntM.blocking();
+  const fly = (d: { x: number; y: number }) => {
+    const g = huntM.glide(t, b, d);
+    let s = g.advance(0);
+    for (let i = 0; i < 40 && !s.done; i++) s = g.advance(huntM.STEP_MS * 3);
+    if (!s.hit) g.commit();
+    g.close();
+    return s;
+  };
+  expect(huntM.preview(t, b, { x: 0, y: -200 })?.hit).toBe("ledge-low");
+  expect(fly({ x: 0, y: -200 }).hit).toBe("ledge-low");
+  expect(t.at("drake")).toEqual(huntM.START);
+  for (const r of huntM.route) { const p = t.at("drake")!; expect(fly({ x: r.x - p.x, y: r.y - p.y }).hit).toBeUndefined(); }
+  expect(huntM.caught(t)).toBe(true);
+});
+test("progress: a 10-level save keeps its wins and moves its finale to the last level", () => {
+  const store = new Map<string, string>();
+  const ten = new (progress.freshScales().constructor as any)({ ...progress.freshScales().read().document, nodes: progress.freshScales().read().document.nodes.slice(0, 10) });
+  progress.award(ten, 2); progress.award(ten, 9);
+  progress.saveScales(ten, { setItem: (k, v) => store.set(k, v) });
+  expect(progress.wonLevels(progress.loadScales({ getItem: (k) => store.get(k) ?? null }))).toEqual([2, 10]);
+});

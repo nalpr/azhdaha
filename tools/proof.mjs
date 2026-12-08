@@ -205,8 +205,24 @@ async function session(tag, viewport, touch) {
   s = await until((x) => x.phase === "won", 12000);
   await won("brood", s, (f) => f.warm === 5, "all 5 eggs warm after the 48-step simulation commit");
 
-  // ── 10 UNLEASH: reusable construction, detach, breakable joints
-  await begin(9, "unleash");
+  // ── 10 HUNT: motion simulation + motion blocking
+  await begin(9, "hunt");
+  g = (await S()).ghosts;
+  await drag(await pt("drake"), await pt("up"), 12);
+  s = await until((x) => x.phase === "lost", 6000);
+  await advice("hunt", s, "blocked", g);
+  check(s.facts.rock === "ledge-low" && s.facts.at.y === 600, `${tag} hunt: blocked glide clipped at the ledge and NOT committed`, s.facts);
+  for (let k = 0; k < 6 && !(await F()).caught; k++) {
+    await drag(await pt("drake"), await pt("hop"), 12);
+    for (let j = 0; j < 60 && (await F()).flying !== false; j++) await w(100);
+    await w(150);
+    if (k === 1) await shot("10-hunt-glide");
+  }
+  s = await until((x) => x.phase === "won", 3000);
+  await won("hunt", s, (f) => f.caught && f.glides === 4, "4 clean glides committed, moth caught (semantic within)");
+
+  // ── 11 UNLEASH: reusable construction, detach, breakable joints
+  await begin(10, "unleash");
   g = (await S()).ghosts;
   { const b = await pt("body"); await drag(b, { x: b.x, y: b.y - 40 }); }
   s = await S();
@@ -226,7 +242,7 @@ async function session(tag, viewport, touch) {
   check((await F()).wings === 3, `${tag} unleash: 3 wings`, await F());
   await tap(await pt("lock"), 400);
   await act();
-  await w(2600); await shot("10-unleash-roar");
+  await w(2600); await shot("11-unleash-roar");
   s = await until(ended, 40000);
   await won("unleash", s, (f) => f.breaks === 3 && f.flew, "3 chains broke, sky sensor reached");
 
@@ -234,17 +250,17 @@ async function session(tag, viewport, touch) {
   await act();
   s = await until((x) => x.phase === "prize", 6000);
   check(s.phase === "prize", `${tag} prize: unleash win opens the dragon's flight`, s);
-  await w(5000); await shot("11-prize-flight");
+  await w(5000); await shot("12-prize-flight");
   { const f = await F(); check(f.flown > 0 && f.flown < 1 && Object.keys(f.traits).length >= 4, `${tag} prize: Lens flight in progress, shaped by ${Object.keys(f.traits).length} saved traits`, f); }
   for (let k = 0; k < 120 && !(await F()).cardShown; k++) await w(150);
-  await w(1200); await shot("12-prize-seal");
+  await w(1200); await shot("13-prize-seal");
   check((await F()).cardShown, `${tag} prize: dragon seal card shown`, await F());
   await act(); await w(800);
   check((await F()).saved > 10000, `${tag} prize: seal saved as a PNG image`, await F());
   await act(); await w(900);
   s = await S();
   check(s.phase === "home" && (await pt("trophy")), `${tag} prize: back home, trophy hall seal present`, s);
-  await shot("13-home-trophy");
+  await shot("14-home-trophy");
   await tap(await pt("trophy")); await w(1500);
   check((await S()).phase === "prize", `${tag} prize: trophy replays the flight`, await S());
   await G("home"); await w(500);
@@ -252,8 +268,8 @@ async function session(tag, viewport, touch) {
   // ── progress is a World document
   await p.reload(); await w(1800);
   s = await S();
-  check(JSON.stringify(s.scales) === "[0,1,2,3,4,5,6,7,8,9]", `${tag} all 10 scales survive reload (World document)`, s);
-  await shot("14-home-tamed");
+  check(JSON.stringify(s.scales) === "[0,1,2,3,4,5,6,7,8,9,10]", `${tag} all 11 scales survive reload (World document)`, s);
+  await shot("15-home-tamed");
   check(errs.length === 0, `${tag} no page errors`, errs);
   await ctx.close();
 }

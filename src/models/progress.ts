@@ -6,10 +6,10 @@ import { Table, node, query } from "./base";
  * (y < 50) when the level is won. Saved with writeWorld, restored with readWorld (schema
  * checked), and the won set is read back by a semantic query — never from a side flag.
  */
-export const LEVELS = 10;
+export const LEVELS = 11;
 const KEY = "azhdaha.scales.v1";
 export function freshScales() {
-  return new Table({ ...emptyWorld("azhdaha-scales"), nodes: Array.from({ length: LEVELS }, (_, i) => node(`scale-${i}`, "scale", 20 + i * 38, 100)) });
+  return new Table({ ...emptyWorld("azhdaha-scales"), nodes: Array.from({ length: LEVELS }, (_, i) => node(`scale-${i}`, "scale", 20 + i * 34, 100)) });
 }
 export function loadScales(store: Pick<Storage, "getItem"> | undefined) {
   const text = store?.getItem(KEY);
@@ -18,9 +18,10 @@ export function loadScales(store: Pick<Storage, "getItem"> | undefined) {
   if (doc instanceof WorldRejected) return freshScales();
   const old = new Table(doc);
   if (doc.nodes.filter((n) => n.kind === "scale").length === LEVELS) return old;
-  // a round-1 save (7 levels): keep its wins; its finale (6) is now level 9
+  // an older save (7 or 10 levels): keep its wins; its finale UNLEASH is now the last level
   const t = freshScales();
-  for (const i of wonLevels(old)) award(t, i === 6 ? 9 : i);
+  const finale = doc.nodes.filter((n) => n.kind === "scale").length - 1;
+  for (const i of wonLevels(old)) award(t, i === finale ? LEVELS - 1 : i);
   return t;
 }
 export function saveScales(t: Table, store: Pick<Storage, "setItem"> | undefined) {

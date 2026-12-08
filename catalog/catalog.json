@@ -2,15 +2,15 @@
  "engine": "nalpr/final-beast@3c6cea7",
  "totals": {
   "exports": 928,
-  "used": 61,
+  "used": 68,
   "partly": 5,
-  "unused": 862
+  "unused": 855
  },
  "values": {
   "exports": 511,
-  "used": 48,
+  "used": 53,
   "partly": 4,
-  "unused": 459
+  "unused": 454
  },
  "demos": {
   "exports": 14,
@@ -1383,6 +1383,10 @@
      "members": [],
      "uses": [
       {
+       "file": "src/models/hunt.ts",
+       "line": 34
+      },
+      {
        "file": "src/models/vein.ts",
        "line": 57
       }
@@ -1449,6 +1453,14 @@
      "line": 308,
      "members": [],
      "uses": [
+      {
+       "file": "src/models/hunt.ts",
+       "line": 31
+      },
+      {
+       "file": "src/models/hunt.ts",
+       "line": 33
+      },
       {
        "file": "src/models/vein.ts",
        "line": 58
@@ -2548,6 +2560,18 @@
        "line": 64
       },
       {
+       "file": "src/models/hunt.ts",
+       "line": 74
+      },
+      {
+       "file": "src/models/hunt.ts",
+       "line": 88
+      },
+      {
+       "file": "src/models/hunt.ts",
+       "line": 90
+      },
+      {
        "file": "src/models/lair.ts",
        "line": 29
       },
@@ -3443,16 +3467,38 @@
      "kind": "type",
      "line": 21,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/hunt.ts",
+       "line": 32
+      },
+      {
+       "file": "src/models/hunt.ts",
+       "line": 51
+      },
+      {
+       "file": "src/models/hunt.ts",
+       "line": 85
+      },
+      {
+       "file": "src/models/hunt.ts",
+       "line": 94
+      }
+     ],
+     "status": "used"
     },
     {
      "name": "MotionCollisionRejected",
      "kind": "error",
      "line": 35,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/hunt.ts",
+       "line": 89
+      }
+     ],
+     "status": "used"
     },
     {
      "name": "validateBlockingMotion",
@@ -3475,8 +3521,13 @@
      "kind": "function",
      "line": 134,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/hunt.ts",
+       "line": 88
+      }
+     ],
+     "status": "used"
     }
    ]
   },
@@ -3553,8 +3604,17 @@
      "kind": "type",
      "line": 72,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/hunt.ts",
+       "line": 60
+      },
+      {
+       "file": "src/models/hunt.ts",
+       "line": 72
+      }
+     ],
+     "status": "used"
     },
     {
      "name": "compileMotion",
@@ -3585,16 +3645,26 @@
      "kind": "function",
      "line": 252,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/hunt.ts",
+       "line": 59
+      }
+     ],
+     "status": "used"
     },
     {
      "name": "compileMotionSimulation",
      "kind": "function",
      "line": 264,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/hunt.ts",
+       "line": 52
+      }
+     ],
+     "status": "used"
     }
    ]
   },
@@ -4298,7 +4368,7 @@
       },
       {
        "name": "issue",
-       "used": false
+       "used": true
       },
       {
        "name": "openStore",
@@ -7037,7 +7107,7 @@
      "members": [
       {
        "name": "issue",
-       "used": false
+       "used": true
       }
      ],
      "uses": [],
@@ -7799,6 +7869,10 @@
       {
        "file": "src/models/brood.ts",
        "line": 47
+      },
+      {
+       "file": "src/models/hunt.ts",
+       "line": 59
       }
      ],
      "status": "used"
@@ -8654,6 +8728,14 @@
      "members": [],
      "uses": [
       {
+       "file": "src/models/hunt.ts",
+       "line": 74
+      },
+      {
+       "file": "src/models/hunt.ts",
+       "line": 90
+      },
+      {
        "file": "src/models/spine.ts",
        "line": 44
       }
@@ -8665,8 +8747,13 @@
      "kind": "function",
      "line": 1557,
      "members": [],
-     "uses": [],
-     "status": "unused"
+     "uses": [
+      {
+       "file": "src/models/hunt.ts",
+       "line": 86
+      }
+     ],
+     "status": "used"
     }
    ]
   },
@@ -8841,12 +8928,20 @@
        "line": 47
       },
       {
+       "file": "src/models/hunt.ts",
+       "line": 87
+      },
+      {
+       "file": "src/models/hunt.ts",
+       "line": 89
+      },
+      {
        "file": "src/models/progress.ts",
        "line": 18
       },
       {
        "file": "src/models/progress.ts",
-       "line": 52
+       "line": 53
       },
       {
        "file": "src/models/unleash.ts",
@@ -8875,7 +8970,7 @@
      "uses": [
       {
        "file": "src/models/progress.ts",
-       "line": 27
+       "line": 28
       }
      ],
      "status": "used"
@@ -8922,6 +9017,10 @@
       {
        "file": "src/models/hoard.ts",
        "line": 28
+      },
+      {
+       "file": "src/models/hunt.ts",
+       "line": 29
       },
       {
        "file": "src/models/lair.ts",
@@ -9049,7 +9148,7 @@
       },
       {
        "file": "src/models/progress.ts",
-       "line": 50
+       "line": 51
       },
       {
        "file": "src/models/trial.ts",

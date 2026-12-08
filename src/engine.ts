@@ -13,7 +13,7 @@ export { definitionId, definitionVersion, instanceId, nodeId, worldId, areaId } 
 export { emptyWorld, readWorld, writeWorld, WorldRejected, type WorldDocument } from "../vendor/final-beast/src/headless";
 export { WorldExecution, checkpoint } from "../vendor/final-beast/src/headless";
 export { transformAt } from "../vendor/final-beast/src/headless";
-export { constructionPoint, type ConstructionEdit } from "../vendor/final-beast/src/headless";
+export { constructionPoint, stageConstruction, type ConstructionEdit } from "../vendor/final-beast/src/headless";
 // reviewed authoring (grant-bound preview → confirm)
 export { Authoring, grant } from "../vendor/final-beast/src/headless";
 // semantic queries + selections (wins are read from these)
