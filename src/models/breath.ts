@@ -42,6 +42,10 @@ export function breathWorld() {
   });
 }
 const EMBER = 2, SOLID = 1, HEAD = 4;
+/** Upward velocity that cancels one step of gravity (g = 140, step 1/60 s) for parked embers. */
+const HOLD = -140 / 60;
+/** Downward speed for fracture shards, so they leave the shrine within a few steps. */
+const SHARD_FALL = 3000;
 export const definition: PhysicalDefinition = {
   id: "breath",
   version: 1,
@@ -101,8 +105,16 @@ export function breath(t: Table) {
     step() {
       tick++;
       const cmds: PhysicalCommand[] = [...queued.splice(0)];
-      for (const id of parked) cmds.push({ kind: "velocity", body: id, velocity: { x: 0, y: 0 } });
+      // Hold parked embers in the mouth against gravity. Zeroing their velocity each step still let
+      // gravity sink them ~0.04 units a step, so the launch height — and the shot — depended on
+      // how long the player waited. (A static cradle under the mouth held them, but it deflected
+      // the bank shot to the centre seal; an upward counter-velocity works without a new collider.)
+      for (const id of parked) cmds.push({ kind: "velocity", body: id, velocity: { x: 0, y: HOLD } });
       for (const id of spent) cmds.push({ kind: "velocity", body: id, velocity: { x: 0, y: 700 } });
+      // Runtime fracture leaves the seal's fragments as live bodies in the trial; they drift across
+      // the flight corridor and deflect later embers (timing-dependent misses). Sweep them straight
+      // down out of the shrine so a broken seal can never block the next shot.
+      for (const q of trial.sample.bodies) if (q.id.startsWith("@fracture/")) cmds.push({ kind: "velocity", body: q.id, velocity: { x: 0, y: SHARD_FALL } });
       const want = Math.max(-3, Math.min(3, (target - this.aim()) * 12));
       if (Math.abs(want - rate) > 1e-4) { rate = Math.abs(target - this.aim()) < 0.002 ? 0 : want; cmds.push({ kind: "motor", joint: "turn", rate }); }
       const s = trial.step(cmds);

@@ -174,3 +174,24 @@ test("progress: a 10-level save keeps its wins and moves its finale to the last 
   progress.saveScales(ten, { setItem: (k, v) => store.set(k, v) });
   expect(progress.wonLevels(progress.loadScales({ getItem: (k) => store.get(k) ?? null }))).toEqual([2, 10]);
 });
+
+test("BREATH: the same aim hits no matter how long the player waited (parked embers held, broken-seal shards swept away)", () => {
+  for (const pre of [0, 30, 100, 300, 900]) for (const gap of [0, 10, 30, 60, 120]) {
+    const t = breath.breathWorld();
+    const b = breath.breath(t);
+    for (let i = 0; i < pre; i++) b.step();
+    b.fire();
+    for (let i = 0; i < 400 && b.busy; i++) b.step(); // straight into the mist
+    for (const taps of [-10, 10, 12]) {
+      const want = taps * breath.STEP;
+      for (let k = 0; k < 40 && Math.abs(b.target - want) > 1e-6; k++) b.nudge(b.target < want ? 1 : -1);
+      while (!b.settled) b.step();
+      for (let i = 0; i < gap; i++) b.step();
+      b.fire();
+      for (let i = 0; i < 400 && b.busy; i++) b.step();
+    }
+    expect(b.fractured().sort()).toEqual(["seal-c", "seal-l", "seal-r"]);
+    expect(b.drowned().length).toBe(1);
+    b.stop();
+  }
+});

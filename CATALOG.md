@@ -632,11 +632,11 @@ Legend: ● used · ◐ partly (some public members unused — listed) · ○ un
 ## physics
 
 - ○ `PhysicalDefinitionSchema` (const, vendor/final-beast/src/physics.ts:173)
-- ● `PhysicalDefinition` (type, vendor/final-beast/src/physics.ts:181) — src/models/breath.ts:45, src/models/trial.ts:10, src/models/unleash.ts:63
+- ● `PhysicalDefinition` (type, vendor/final-beast/src/physics.ts:181) — src/models/breath.ts:49, src/models/trial.ts:10, src/models/unleash.ts:63
 - ○ `PhysicalBodySpec` (type, vendor/final-beast/src/physics.ts:182)
 - ○ `PhysicalJointSpec` (type, vendor/final-beast/src/physics.ts:183)
 - ○ `PhysicalShapeSpec` (type, vendor/final-beast/src/physics.ts:184)
-- ● `PhysicalCommand` (type, vendor/final-beast/src/physics.ts:201) — src/models/breath.ts:80, src/models/breath.ts:103, src/models/unleash.ts:87
+- ● `PhysicalCommand` (type, vendor/final-beast/src/physics.ts:201) — src/models/breath.ts:84, src/models/breath.ts:107, src/models/unleash.ts:87
 - ○ `PhysicalConfig` (type, vendor/final-beast/src/physics.ts:206)
 - ○ `PhysicalRejected` (error, vendor/final-beast/src/physics.ts:208)
 - ○ `PlacedShape` (type, vendor/final-beast/src/physics.ts:238)
